@@ -1,5 +1,5 @@
 {
- "version": "2026-11-23",
+ "version": "2026-11-28",
  "kontakt": "info@carpd.de",
  "hinweis": "Zentrale Hilfe-Texte für carpd.de/hilfe und später die App. Nur Einträge mit status \"ok\" werden angezeigt und vom Assistenten benutzt.",
  "bereiche": [
@@ -234,7 +234,7 @@
    "status": "ok",
    "de": {
     "titel": "Gewässer-Details",
-    "was": "Das Fenster zu einem Gewässer zeigt dir das Wetter jetzt, den Beißindex, den Luftdruck mit Trend, die nächsten 24 Stunden, Wetter für mehrere Tage, Sonne und Mond – und deine eigenen Fotos vom Gewässer.",
+    "was": "Das Fenster zu einem Gewässer zeigt dir das Wetter jetzt, den Beißindex, den Luftdruck mit Trend, die nächsten 24 Stunden, Wetter für mehrere Tage, Sonne und Mond – und deine eigenen Fotos vom Gewässer. An Flüssen kommen Strömung und Pegel dazu, an Seen mit Pro das Wasser vom Satelliten (Trübung, Algen).",
     "schritte": [
      "Pin auf der Karte antippen.",
      "Nach oben wischen für mehr Infos.",
@@ -246,7 +246,7 @@
    },
    "en": {
     "titel": "Water details",
-    "was": "The panel for a water shows the current weather, the bite index, air pressure with trend, the next 24 hours, a multi-day forecast, sun and moon – and your own photos of the water.",
+    "was": "The panel for a water shows the current weather, the bite index, air pressure with trend, the next 24 hours, a multi-day forecast, sun and moon – and your own photos of the water. On rivers, current and gauge are added; on lakes with Pro, water from the satellite (clarity, algae).",
     "schritte": [
      "Tap a pin on the map.",
      "Swipe up for more information.",
@@ -317,7 +317,7 @@
    "status": "ok",
    "de": {
     "titel": "Der Tab „Heute“",
-    "was": "„Heute“ zeigt dir auf einen Blick, was am Wasser wichtig ist: Gewässer in deiner Nähe, Wetter jetzt mit Wind, Beißindex, Luftdruck mit Trend, die nächsten 24 Stunden, das Wetter für mehrere Tage, die geschätzte Wassertemperatur sowie Sonne und Mond.",
+    "was": "„Heute“ zeigt dir auf einen Blick, was am Wasser wichtig ist: Gewässer in deiner Nähe, Wetter jetzt mit Wind, Beißindex, Luftdruck mit Trend, die nächsten 24 Stunden, das Wetter für mehrere Tage, die geschätzte Wassertemperatur sowie Sonne und Mond. An Flüssen kommen Strömung und Pegel dazu, an Seen mit Pro das Wasser vom Satelliten (Trübung, Algen).",
     "schritte": [
      "App öffnen – „Heute“ ist der erste Tab.",
      "Oben siehst du das nächste Gewässer oder „Du bist am Wasser“.",
@@ -328,7 +328,7 @@
    },
    "en": {
     "titel": "The “Today” tab",
-    "was": "“Today” shows what matters at the water at a glance: waters near you, current weather with wind, bite index, air pressure with trend, the next 24 hours, a multi-day forecast, the estimated water temperature, and sun and moon.",
+    "was": "“Today” shows what matters at the water at a glance: waters near you, current weather with wind, bite index, air pressure with trend, the next 24 hours, a multi-day forecast, the estimated water temperature, and sun and moon. On rivers, current and gauge are added; on lakes with Pro, water from the satellite (clarity, algae).",
     "schritte": [
      "Open the app – “Today” is the first tab.",
      "At the top you see the nearest water or “You are at the water”.",
@@ -1101,7 +1101,7 @@
    "status": "ok",
    "de": {
     "titel": "Anonyme Statistik",
-    "was": "Freiwillig kannst du Fänge anonym teilen. Daraus entstehen Gewässer-Statistiken und ein Beißindex, der aus den Fängen vieler Angler lernt. Geteilt werden Gewässer (nie dein Spot), Datum und Stunde, Fischart, Gewicht, Köder und das Wetter.",
+    "was": "Freiwillig kannst du Fänge anonym teilen. Daraus entstehen Gewässer-Statistiken und ein Beißindex, der aus den Fängen vieler Angler lernt. Geteilt werden Gewässer (nie dein Spot), Datum und Stunde, Fischart, Gewicht, Köder und das Wetter – dazu Wassertemperaturen, die du selbst gemessen hast (nur See, Tag und Grad).",
     "schritte": [
      "Mehr → Anonyme Statistik.",
      "„Ja, anonym teilen“ oder „Nein, alles bleibt auf dem Handy“.",
@@ -1112,7 +1112,7 @@
    },
    "en": {
     "titel": "Anonymous statistics",
-    "was": "You can choose to share catches anonymously. This builds water statistics and a bite index that learns from many anglers’ catches. Shared are the water (never your swim), date and hour, species, weight, bait and the weather.",
+    "was": "You can choose to share catches anonymously. This builds water statistics and a bite index that learns from many anglers’ catches. Shared are the water (never your swim), date and hour, species, weight, bait and the weather – plus water temperatures you measured yourself (only lake, day and degrees).",
     "schritte": [
      "More → Anonymous statistics.",
      "“Yes, share anonymously” or “No, keep everything on my phone”.",
@@ -1279,6 +1279,32 @@
       },
       "en": {
        "funktion": "Water temperature & wind towards your bank",
+       "frei": "–",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Strömung & Pegel an Flüssen",
+       "frei": "✓",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "Current & gauge on rivers",
+       "frei": "✓",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Wasser vom Satelliten (Trübung, Algen)",
+       "frei": "–",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "Water from the satellite (clarity, algae)",
        "frei": "–",
        "pro": "✓"
       }
@@ -1887,11 +1913,11 @@
    ],
    "de": {
     "f": "Woher kennt CarpD die Wassertemperatur?",
-    "a": "Sie ist geschätzt – aus Luft, Sonne und Wind der letzten Wochen und der Größe des Gewässers. Sie kann einige Grad abweichen. Bist du am Wasser (höchstens 100 m) oder läuft dort eine Session, tippst du in der Kachel „Wasser“ auf „Wassertemperatur messen“ und trägst deinen Wert vom Thermometer oder Echolot ein. Dann rechnet CarpD ein paar Tage mit deinem Wert und lernt danach, wie sehr die Schätzung an diesem See danebenliegt. Mit „Anonyme Statistik“ geht die Messung anonym zum Server (nur See, Tag und Grad): Haben mindestens 3 Angler an einem See gemessen, wird die Schätzung dort für alle genauer."
+    "a": "Mit CarpD Pro zeigt CarpD die Wassertemperatur. Sie ist geschätzt – aus Luft, Sonne und Wind der letzten Wochen und der Größe des Gewässers. Sie kann einige Grad abweichen. Bist du am Wasser (höchstens 100 m) oder läuft dort eine Session, tippst du in der Kachel „Wasser“ auf „Wassertemperatur messen“ und trägst deinen Wert vom Thermometer oder Echolot ein. Dann rechnet CarpD ein paar Tage mit deinem Wert und lernt danach, wie sehr die Schätzung an diesem See danebenliegt. Mit „Anonyme Statistik“ geht die Messung anonym zum Server (nur See, Tag und Grad): Haben mindestens 3 Angler an einem See gemessen, wird die Schätzung dort für alle genauer. Hast du dich vertippt, tippst du in der Kachel auf „Messung löschen“ – auch auf dem Server ist sie dann weg."
    },
    "en": {
     "f": "How does CarpD know the water temperature?",
-    "a": "It’s an estimate – from air temperature, sunshine and wind of the last few weeks and the size of the water. It can be a few degrees off. If you are at the water (within 100 m) or a session is running there, tap “Measure water temperature” in the “Water” tile and enter your value from a thermometer or echo sounder. CarpD then uses your value for a few days and afterwards learns how far off the estimate is at this lake. With “Anonymous statistics” the measurement goes to the server anonymously (only lake, day and degrees): once at least 3 anglers have measured at a lake, the estimate there gets more accurate for everyone."
+    "a": "CarpD Pro shows the water temperature. It’s an estimate – from air temperature, sunshine and wind of the last few weeks and the size of the water. It can be a few degrees off. If you are at the water (within 100 m) or a session is running there, tap “Measure water temperature” in the “Water” tile and enter your value from a thermometer or echo sounder. CarpD then uses your value for a few days and afterwards learns how far off the estimate is at this lake. With “Anonymous statistics” the measurement goes to the server anonymously (only lake, day and degrees): once at least 3 anglers have measured at a lake, the estimate there gets more accurate for everyone. If you made a typo, tap “Delete measurement” in the tile – it is then removed from the server too."
    }
   },
   {
@@ -1903,11 +1929,27 @@
    ],
    "de": {
     "f": "Woher kennt CarpD die Strömung an meinem Fluss?",
-    "a": "An Flüssen zeigt „Heute“ eine Kachel „Strömung“. An großen Flüssen (zum Beispiel Neckar, Main, Rhein, Donau, Mosel) steht dort die geschätzte Fließgeschwindigkeit in Metern pro Sekunde, berechnet aus dem aktuellen Abfluss am Pegel, der Flussbreite und dem Gefälle. Das ist ein Mittelwert über den Fluss: In der Hauptströmung ist es schneller, am Ufer und in Buhnen langsamer. Außerdem vergleicht CarpD die Wassermenge mit sonst um diese Jahreszeit („stärker als sonst“, „schwächer als sonst“) und zeigt, ob sie in den nächsten Tagen zu- oder abnimmt. Dazu gibt es einen Hinweis zu Blei und Futterplatz. An Seen gibt es keine Strömungsanzeige."
+    "a": "An Flüssen zeigen „Heute“ und das Gewässer-Fenster auf der Karte unter der Wassertemperatur eine Kachel „Strömung“. An großen Flüssen (zum Beispiel Neckar, Main, Rhein, Donau, Mosel) steht dort die geschätzte Fließgeschwindigkeit in Metern pro Sekunde, berechnet aus dem aktuellen Abfluss am Pegel, der Flussbreite und dem Gefälle. Das ist ein Mittelwert über den Fluss: In der Hauptströmung ist es schneller, am Ufer und in Buhnen langsamer. Außerdem vergleicht CarpD die Wassermenge mit sonst um diese Jahreszeit („stärker als sonst“, „schwächer als sonst“) und zeigt, ob sie in den nächsten Tagen zu- oder abnimmt. Dazu gibt es einen Hinweis zu Blei und Futterplatz. Unter „Woher kommt das?“ steht, woher die Werte kommen. An Kanälen gibt es nur Werte von Messstellen am Kanal selbst, an Seen gibt es keine Strömungsanzeige. Strömung und Pegel sind kostenlos."
    },
    "en": {
     "f": "How does CarpD know the current on my river?",
-    "a": "On rivers, “Today” shows a “Current” tile. On large rivers (for example the Rhine, Danube, Main, Moselle) it shows the estimated flow speed in metres per second, calculated from the current discharge at the gauge, the river width and the gradient. It is an average across the river: faster in the main flow, slower at the bank and behind groynes. CarpD also compares the amount of water with what is usual for the time of year (“stronger than usual”, “weaker than usual”) and shows whether it will rise or ease over the next days, plus a tip on lead and baiting. Lakes have no current display."
+    "a": "On rivers, “Today” and the water window on the map show a “Current” tile below the water temperature. On large rivers (for example the Rhine, Danube, Main, Moselle) it shows the estimated flow speed in metres per second, calculated from the current discharge at the gauge, the river width and the gradient. It is an average across the river: faster in the main flow, slower at the bank and behind groynes. CarpD also compares the amount of water with what is usual for the time of year (“stronger than usual”, “weaker than usual”) and shows whether it will rise or ease over the next days, plus a tip on lead and baiting. “Where does this come from?” shows the sources. On canals only gauges on the canal itself are used; lakes have no current display. Current and gauge are free."
+   }
+  },
+  {
+   "id": "pegel",
+   "thema": "technik",
+   "status": "ok",
+   "links": [
+    "heute"
+   ],
+   "de": {
+    "f": "Was zeigt der Pegel an meinem Fluss?",
+    "a": "An Bundeswasserstraßen in Deutschland (z. B. Rhein, Neckar, Main, Donau, Elbe, Mosel und viele Kanäle) zeigt CarpD in der Kachel „Strömung“ den Wasserstand der nächsten Messstelle am selben Gewässer (höchstens 30 km entfernt): Wasserstand in Metern, Änderung in den letzten 24 Stunden und ob er steigt, fällt oder gleich bleibt. Bei Hochwasser erscheint ganz oben eine Warnung – Karpfen stehen dann in ruhigen Bereichen wie Häfen und Buhnen, und am Ufer ist Vorsicht nötig. Die Werte kommen von PEGELONLINE der Wasserstraßen- und Schifffahrtsverwaltung des Bundes und sind ungeprüfte Rohdaten. Dein Standort wird dafür nicht verschickt. Außerhalb Deutschlands gibt es keine Pegel."
+   },
+   "en": {
+    "f": "What does the gauge on my river show?",
+    "a": "On German federal waterways (e.g. Rhine, Neckar, Main, Danube, Elbe, Moselle and many canals) CarpD shows the water level of the nearest gauge on the same water (up to 30 km away) in the “Current” tile: level in metres, change over the last 24 hours and whether it is rising, falling or steady. During a flood a warning appears at the very top – carp then hold in calm areas such as harbours and behind groynes, and take care on the bank. The values come from PEGELONLINE of the German Federal Waterways and Shipping Administration and are unchecked raw data. Your location is not sent. Outside Germany there are no gauges."
    }
   },
   {
@@ -1918,12 +1960,12 @@
     "heute"
    ],
    "de": {
-    "f": "Wie erkennt CarpD Algen im See?",
-    "a": "Mit Pro zeigt CarpD von April bis Oktober an Seen ab etwa 1,3 ha die Kachel „Algen (Satellit)“: wenig Algen, etwas Algen, viele Algen oder Algenblüte. Grundlage sind Satellitenbilder (Sentinel-2) der Seemitte, etwa alle 4–5 Tage, aber nur bei klarem Himmel – das Bild ist also oft ein paar Tage alt, das Datum steht dabei. Bei vielen Algen wird nachts der Sauerstoff knapp: Karpfen fressen dann oft am frühen Morgen und stehen flacher. An kleinen Teichen, schmalen Seen und im Winter gibt es keine Anzeige, weil die Werte dort nicht verlässlich sind."
+    "f": "Wie erkennt CarpD Trübung und Algen im See?",
+    "a": "Mit Pro zeigt CarpD an Seen ab etwa 1,3 ha die Kachel „Wasser (Satellit)“. Das ganze Jahr steht dort die Trübung: klares Wasser, Wasser angetrübt oder trübes Wasser – und ob das Wasser gerade trüber oder klarer ist als in den Wochen davor. Von April bis Oktober kommen die Algen dazu: wenig Algen, etwas Algen, viele Algen oder Algenblüte. Grundlage sind Satellitenbilder (Sentinel-2) der Seemitte, etwa alle 4–5 Tage, aber nur bei klarem Himmel – das Bild ist also oft ein paar Tage alt, das Datum steht dabei. Für die Trübung zählt die Mitte der letzten (bis zu) 3 guten Bilder, damit ein einzelnes Bild nichts verfälscht. Ist das letzte gute Bild älter als 10 Tage, gibt es keine Anzeige. Tipps für Karpfen: In klarem Wasser sind sie vorsichtiger und beißen eher nachts, in angetrübtem Wasser oft auch tagsüber, in trübem Wasser helfen stark riechende Köder. Bei vielen Algen wird nachts der Sauerstoff knapp: Karpfen fressen dann oft am frühen Morgen und stehen flacher. An kleinen Teichen und schmalen Seen gibt es keine Anzeige, weil die Werte dort nicht verlässlich sind; die Algen fehlen außerdem im Winter."
    },
    "en": {
-    "f": "How does CarpD detect algae in a lake?",
-    "a": "With Pro, from April to October CarpD shows the “Algae (satellite)” tile on lakes from about 1.3 ha: little algae, some algae, a lot of algae or algal bloom. It is based on satellite images (Sentinel-2) of the middle of the lake, about every 4–5 days but only with clear skies – so the image is often a few days old; the date is shown. With a lot of algae, oxygen gets low at night: carp then often feed early in the morning and sit shallower. Small ponds, narrow lakes and winter get no display because the values are not reliable there."
+    "f": "How does CarpD detect water clarity and algae in a lake?",
+    "a": "With Pro, CarpD shows the “Water (satellite)” tile on lakes from about 1.3 ha. All year it shows water clarity: clear water, slightly coloured or murky water – and whether the water is currently murkier or clearer than in recent weeks. From April to October algae are added: little algae, some algae, a lot of algae or algal bloom. It is based on satellite images (Sentinel-2) of the middle of the lake, about every 4–5 days but only with clear skies – so the image is often a few days old; the date is shown. For water clarity CarpD uses the middle value of the last (up to) 3 good images, so a single image cannot throw it off. If the last good image is older than 10 days, nothing is shown. Tips for carp: in clear water they are warier and tend to feed at night, in slightly coloured water often during the day too, and in murky water strong-smelling baits help. With a lot of algae, oxygen gets low at night: carp then often feed early in the morning and stay shallower. Small ponds and narrow lakes show nothing because the values are not reliable there; algae are also not shown in winter."
    }
   },
   {
@@ -2433,11 +2475,11 @@
    ],
    "de": {
     "f": "Welche Daten fließen in die anonyme Statistik?",
-    "a": "Nur Fänge auf „Statistik“ (oder „Öffentlich“), und nur wenn du die anonyme Statistik eingeschaltet hast: das Gewässer, Datum und Stunde, Fischart, Gewicht, Köder, das Wetter zu der Zeit, die Mondhelligkeit, der Beißindex und die App-Version."
+    "a": "Nur Fänge auf „Statistik“ (oder „Öffentlich“), und nur wenn du die anonyme Statistik eingeschaltet hast: das Gewässer, Datum und Stunde, Fischart, Gewicht, Köder, das Wetter zu der Zeit, die Mondhelligkeit, der Beißindex und die App-Version. Dazu Wassertemperaturen, die du am Wasser selbst gemessen hast – nur See, Tag und Grad."
    },
    "en": {
     "f": "What data goes into the anonymous statistics?",
-    "a": "Only catches set to “Statistics” (or “Public”), and only if you’ve switched on anonymous statistics: the water, date and hour, species, weight, bait, the weather at the time, moon brightness, the bite index and the app version."
+    "a": "Only catches set to “Statistics” (or “Public”), and only if you’ve switched on anonymous statistics: the water, date and hour, species, weight, bait, the weather at the time, moon brightness, the bite index and the app version. Plus water temperatures you measured yourself at the water – only lake, day and degrees."
    }
   },
   {
