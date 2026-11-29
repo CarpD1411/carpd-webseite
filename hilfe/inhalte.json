@@ -1,5 +1,5 @@
 {
- "version": "2026-11-28",
+ "version": "2026-11-29",
  "kontakt": "info@carpd.de",
  "hinweis": "Zentrale Hilfe-Texte für carpd.de/hilfe und später die App. Nur Einträge mit status \"ok\" werden angezeigt und vom Assistenten benutzt.",
  "bereiche": [
@@ -290,25 +290,25 @@
    "status": "ok",
    "de": {
     "titel": "Spots",
-    "was": "Im Spotbuch hältst du deine besten Stellen fest: Tiefe, Boden, Entfernung (auch in Wraps), Peilpunkt, Futterplan, Notiz und deinen Standplatz. Alles bleibt privat auf deinem Handy.",
+    "was": "Im Spotbuch hältst du deine besten Stellen fest: Tiefe, Boden, Entfernung (auch in Wraps), Peilpunkt, Futterplan, Notiz – und auf einer Satellitenkarte deinen Standplatz und deinen Futterplatz. Alles bleibt privat auf deinem Handy.",
     "schritte": [
      "Mehr → Meine Spots → „Neuer Spot“.",
      "Namen und Gewässer wählen, dann Tiefe, Boden und Entfernung eintragen.",
-     "„Meine Position übernehmen“ speichert deinen Standplatz.",
+     "Auf der Karte „Standplatz“ bzw. „Futterplatz“ antippen und die Nadel an die richtige Stelle ziehen. CarpD zeigt dir den Abstand dazwischen – mit „Als Entfernung übernehmen“ landet er im Feld Entfernung.",
      "In einer Session legst du eine Rute auf einen Spot – Fänge an dieser Rute landen dann beim Spot."
     ],
-    "tipp": "Ein Wrap ist einmal hin und zurück um die Wickelstäbe. CarpD rechnet Wraps in Meter um. Ohne Pro hast du 3 Spots, mit Pro unbegrenzt."
+    "tipp": "Auf der großen Karte siehst du deine Spots, sobald du nah genug heranzoomst: Standplatz mit Person, Futterplatz als Punkt, dazwischen eine Linie. Ein Wrap ist einmal hin und zurück um die Wickelstäbe. Ohne Pro hast du 3 Spots, mit Pro unbegrenzt."
    },
    "en": {
     "titel": "Swims",
-    "was": "In your swim book you save your best spots: depth, bottom, distance (also in wraps), marker point, feeding plan, note and your peg position. Everything stays private on your phone.",
+    "was": "In your swim book you save your best spots: depth, bottom, distance (also in wraps), marker point, feeding plan, note – and on a satellite map where you sit and where you bait. Everything stays private on your phone.",
     "schritte": [
      "More → My spots → “New spot”.",
      "Choose a name and water, then enter depth, bottom and distance.",
-     "“Use my position” saves where you sit.",
+     "On the map tap “Swim” or “Baited spot” and drag the pin to the right place. CarpD shows the distance between them – “Use as distance” puts it into the distance field.",
      "In a session you assign a rod to a swim – catches on that rod are then listed with the swim."
     ],
-    "tipp": "One wrap is once there and back around the distance sticks. CarpD converts wraps to metres. Without Pro you get 3 swims, with Pro unlimited."
+    "tipp": "On the big map you see your swims once you zoom in close enough: where you sit with a person, baited spot as a dot, with a line between them. One wrap is once there and back around the distance sticks. Without Pro you get 3 swims, with Pro unlimited."
    }
   },
   {
@@ -438,6 +438,33 @@
      "Use “Send test alert” to check that everything works."
     ],
     "tipp": "The thunderstorm and gale warning is free – carbon rods conduct electricity! Pressure, rain and sun-time alerts and trip and licence reminders come with Pro."
+   }
+  },
+  {
+   "id": "widgets",
+   "bereich": "wetter",
+   "status": "ok",
+   "de": {
+    "titel": "Widgets für den Startbildschirm",
+    "was": "CarpD hat zwei Widgets, jeweils in klein, mittel und groß. „CarpD Heute“ zeigt dein Gewässer mit Wassertemperatur, Luftdruck mit Trend und Wind – mittel dazu Sonne und Mond, groß zusätzlich die nächsten 12 Stunden und den Luftdruck-Verlauf. „CarpD Crew“ zeigt die neuesten Fänge deiner Crews und neue Chat-Nachrichten.",
+    "schritte": [
+     "iPhone: Startbildschirm lange drücken → „Bearbeiten“ → „Widget hinzufügen“ → CarpD.",
+     "Android: Startbildschirm lange drücken → „Widgets“ → CarpD.",
+     "Größe wählen und aufs Display ziehen.",
+     "iPhone: Antippen öffnet CarpD – beim Crew-Widget gleich den Chat."
+    ],
+    "tipp": "Die Widgets zeigen den Stand vom letzten Öffnen der App – öffne CarpD kurz, dann sind sie wieder aktuell. Beide Widgets sind kostenlos."
+   },
+   "en": {
+    "titel": "Home screen widgets",
+    "was": "CarpD has two widgets, each in small, medium and large. “CarpD Today” shows your water with water temperature, air pressure with trend and wind – medium adds sun and moon, large also the next 12 hours and the pressure curve. “CarpD Crew” shows the latest catches from your crews and new chat messages.",
+    "schritte": [
+     "iPhone: press and hold the home screen → “Edit” → “Add widget” → CarpD.",
+     "Android: press and hold the home screen → “Widgets” → CarpD.",
+     "Choose a size and drag it onto the screen.",
+     "iPhone: tapping opens CarpD – the crew widget goes straight to the chat."
+    ],
+    "tipp": "The widgets show the state from the last time you opened the app – open CarpD briefly and they are up to date again. Both widgets are free."
    }
   },
   {
@@ -884,26 +911,53 @@
    }
   },
   {
+   "id": "crew-chat",
+   "bereich": "crews",
+   "status": "ok",
+   "de": {
+    "titel": "Crew-Chat",
+    "was": "Jede Crew hat einen eigenen Chat. Dort schreibt ihr euch kurze Nachrichten, und geteilte Fänge erscheinen mit Foto direkt im Verlauf. Lesen können nur die Mitglieder der Crew.",
+    "schritte": [
+     "Oben rechts in der Kopfzeile auf das Sprechblasen-Symbol tippen (die Zahl zeigt neue Nachrichten).",
+     "Bist du in mehreren Crews, wählst du die Crew aus der Liste.",
+     "Unten schreiben und auf den Pfeil tippen.",
+     "Nachricht lange drücken: löschen (eigene), melden oder Person blockieren. Das Zahnrad oben öffnet die Crew-Einstellungen."
+    ],
+    "tipp": "Nachrichten werden nach 12 Monaten automatisch gelöscht. Crews gründen und verwalten bleibt unter Mehr → Meine Crews. Der Chat ist kostenlos."
+   },
+   "en": {
+    "titel": "Crew chat",
+    "was": "Every crew has its own chat. You send each other short messages, and shared catches appear with their photo right in the conversation. Only the crew members can read it.",
+    "schritte": [
+     "Tap the speech bubble at the top right of the header (the number shows new messages).",
+     "If you are in several crews, pick the crew from the list.",
+     "Type at the bottom and tap the arrow.",
+     "Press and hold a message: delete (your own), report or block the person. The gear at the top opens the crew settings."
+    ],
+    "tipp": "Messages are deleted automatically after 12 months. Starting and managing crews stays under More → My crews. The chat is free."
+   }
+  },
+  {
    "id": "crew-melden",
    "bereich": "crews",
    "status": "ok",
    "de": {
     "titel": "Melden, blockieren, zurückziehen",
-    "was": "Siehst du etwas, das nicht in die Crew gehört, meldest du den Fang oder blockierst die Person. Eigene geteilte Fänge kannst du jederzeit zurückziehen.",
+    "was": "Siehst du etwas, das nicht in die Crew gehört, meldest du den Fang oder die Chat-Nachricht oder blockierst die Person. Eigene geteilte Fänge kannst du jederzeit zurückziehen.",
     "schritte": [
-     "Beim Fang auf ⋯ tippen.",
-     "„Fang melden“ und Grund wählen – oder Person blockieren.",
-     "Eigenen Fang: „Aus der Crew zurückziehen“."
+     "Beim Fang auf ⋯ tippen – im Chat die Nachricht lange gedrückt halten.",
+     "„Melden“ und Grund wählen – oder Person blockieren.",
+     "Eigenen Fang: „Aus der Crew zurückziehen“. Eigene Nachricht: lange drücken → „Löschen“."
     ],
     "tipp": "Gemeldete Inhalte prüft das CarpD-Team innerhalb von 24 Stunden. Wer blockiert wird, merkt davon nichts."
    },
    "en": {
     "titel": "Reporting, blocking, withdrawing",
-    "was": "If you see something that doesn’t belong in the crew, report the catch or block the person. You can withdraw your own shared catches at any time.",
+    "was": "If you see something that doesn’t belong in the crew, report the catch or the chat message, or block the person. You can withdraw your own shared catches at any time.",
     "schritte": [
-     "Tap ⋯ on the catch.",
-     "“Report catch” and choose a reason – or block the person.",
-     "Your own catch: “Remove from crew”."
+     "Tap ⋯ on the catch – in the chat, press and hold the message.",
+     "“Report” and choose a reason – or block the person.",
+     "Your own catch: “Remove from crew”. Your own message: press and hold → “Delete”."
     ],
     "tipp": "The CarpD team reviews reports within 24 hours. A blocked person is not notified."
    }
@@ -1360,6 +1414,19 @@
        "frei": "✓",
        "pro": "✓"
       }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Widgets „CarpD Heute“ & „CarpD Crew“",
+       "frei": "✓",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "Widgets “CarpD Today” & “CarpD Crew”",
+       "frei": "✓",
+       "pro": "✓"
+      }
      }
     ]
    },
@@ -1674,6 +1741,19 @@
      {
       "status": "ok",
       "de": {
+       "funktion": "Crew-Chat mit Push-Nachrichten",
+       "frei": "✓",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "Crew chat with push notifications",
+       "frei": "✓",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
        "funktion": "Sicherung als Datei",
        "frei": "✓",
        "pro": "✓"
@@ -1757,6 +1837,22 @@
    "en": {
     "f": "Is CarpD available for iPhone and Android?",
     "a": "Yes, CarpD is available for iPhone and Android. The official launch is on 1 March 2027 – until then the test phase is running."
+   }
+  },
+  {
+   "id": "widget-aktuell",
+   "thema": "technik",
+   "status": "ok",
+   "links": [
+    "widgets"
+   ],
+   "de": {
+    "f": "Warum zeigt mein Widget alte Werte?",
+    "a": "Die Widgets bekommen ihre Werte von der App. Öffne CarpD kurz – dann sind „CarpD Heute“ und „CarpD Crew“ wieder aktuell. Unten im Widget steht, von wann die Werte sind."
+   },
+   "en": {
+    "f": "Why does my widget show old values?",
+    "a": "The widgets get their values from the app. Open CarpD briefly – then “CarpD Today” and “CarpD Crew” are up to date again. The bottom of the widget shows when the values are from."
    }
   },
   {
@@ -2885,6 +2981,38 @@
    "en": {
     "f": "What happens if the boss leaves the crew?",
     "a": "Then an admin becomes the new boss – if there is none, the member who has been there longest. If the boss is alone, the crew is deleted."
+   }
+  },
+  {
+   "id": "crew-chat-wer",
+   "thema": "crews",
+   "status": "ok",
+   "links": [
+    "crew-chat"
+   ],
+   "de": {
+    "f": "Wer kann im Crew-Chat mitlesen?",
+    "a": "Nur die Mitglieder dieser Crew – niemand sonst, auch keine anderen Crews. Nachrichten werden nach 12 Monaten automatisch gelöscht. Wer die Crew verlässt, sieht den Chat nicht mehr; seine alten Nachrichten bleiben ohne Namen stehen."
+   },
+   "en": {
+    "f": "Who can read the crew chat?",
+    "a": "Only the members of that crew – nobody else, not even other crews. Messages are deleted automatically after 12 months. Anyone who leaves the crew can no longer see the chat; their old messages stay without a name."
+   }
+  },
+  {
+   "id": "crew-chat-push",
+   "thema": "crews",
+   "status": "ok",
+   "links": [
+    "crew-chat"
+   ],
+   "de": {
+    "f": "Kann ich die Chat-Nachrichten aufs Handy abschalten?",
+    "a": "Ja: Mehr → Einstellungen → Benachrichtigungen → Crew-Nachrichten. Dann kommen weder Chat- noch Fang-Nachrichten. Den Chat siehst du trotzdem jederzeit über das Sprechblasen-Symbol oben rechts."
+   },
+   "en": {
+    "f": "Can I turn off chat notifications?",
+    "a": "Yes: More → Settings → Notifications → Crew messages. Then you get neither chat nor catch notifications. You can still open the chat at any time via the speech bubble at the top right."
    }
   },
   {

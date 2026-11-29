@@ -170,6 +170,7 @@
     licences with photos, planned trips, kit list and templates, and your settings.</p>
     <p>In your profile you can optionally add a name, photo, year of birth and gender. These also stay on your phone; your name only
     appears on shared images if you switch this on.</p>
+    <p>Widgets: if you put a CarpD widget on your home screen, the app also saves the values shown in a folder on your phone that only CarpD and its widgets can read – for “CarpD Today” the water, weather, air pressure, sun and moon; for “CarpD Crew” the latest catches shared in your crews (with a reduced photo) and the latest chat messages. None of this goes to a server. Anyone who can see your home screen can see what a widget shows. If you sign out, the app clears the crew widget.</p>
     <p>If you delete CarpD, all this data is removed from your phone.</p>
 
     <h3>6.3 Permissions</h3>
@@ -177,7 +178,7 @@
     for your location and save where a catch was made.</p>
     <p>Camera and photos: for catch photos, photos of waters and licences, and your profile photo.</p>
     <p>Notifications: weather alerts and reminders (e.g. before a trip or before a licence expires) are scheduled directly on your
-    phone – without a server. Only crew messages come via our server (see 6.9).</p>
+    phone – without a server. Only crew messages (new catches and chat) come via our server (see 6.9).</p>
     <p>All permissions are voluntary and can be changed at any time in your phone’s settings.</p>
 
     <h3>6.4 Services the app uses</h3>
@@ -253,9 +254,8 @@
     <p>If you name an unnamed lake yourself and switch on “Visible to my crew” (off by default), we store the name, the lake’s
     OpenStreetMap ID, your account number and the time for that crew. Members then see the lake with this name and your nickname
     (“named by …”) – never your swim.</p>
-    <p>If you report a catch, we store who reported which catch for what reason and receive an email so that we can review the report
-    within 24 hours. If you block someone, we store this so that you no longer see their catches and trips; the blocked person is
-    not told.</p>
+    <p>Crew chat: every crew has a chat. If you write there, we store the text (at most 1,000 characters), the crew, your account number and the time. Only the members of that crew can read it. Shared catches also appear in the chat but are not stored a second time for this. You can delete your own messages at any time; the boss and admins can delete any message in their crew. The server deletes every message automatically after 12 months. If you leave a crew, your messages stay for the others, but without your nickname and picture; “Delete account” deletes them. Only your phone remembers which messages you have already read.</p>
+    <p>If you report a catch or a chat message, we store who reported what for which reason – for a message also a copy of the text, so we can review the report even if the message has since been deleted – and receive an email (for messages including the text) so that we can review the report within 24 hours. If you block someone, we store this so that you no longer see their catches, trips and messages; the blocked person is not told.</p>
     <p>What you share in a crew is seen only by the members of that crew – no other users and not the public. The data is stored on our
     server at Supabase in Frankfurt am Main (see 6.7).</p>
     <p>Our lawful basis is the provision of the crew feature you use (Article 6(1)(b) UK GDPR). You can take a shared catch out of the
@@ -263,12 +263,10 @@
     “Delete account” removes everything linked to your account.</p>
 
     <h3>6.9 Crew messages (push)</h3>
-    <p>If you are in a crew with an account and allow notifications, you get a short message when someone in your crew shares a catch
-    (e.g. “Kreso shared a catch: 12.4 kg”). For this your phone registers a device address (push token) with our server. We store this
-    token, your account, whether it is an iPhone or Android phone, and the app language.</p>
+    <p>If you are in a crew with an account and allow notifications, you get a short message when someone in your crew shares a catch (e.g. “Kreso shared a catch: 12.4 kg”) or writes in the crew chat (e.g. “Kreso: At the lake from 6 pm”; several messages within one minute are combined). For this your phone registers a device address (push token) with our server. We store this token, your account, whether it is an iPhone or Android phone, and the app language.</p>
     <p>Our server sends the messages via Apple’s notification service (Apple Push Notification Service, Apple Inc., USA) or Google’s
     (Firebase Cloud Messaging, Google Ireland Ltd. / Google LLC, USA). Only the token and the text of the message are transmitted: the
-    crew name, the nickname of the person sharing and the weight. Never transmitted: photos, waters, swims or locations. For any access
+    crew name, the nickname of the person sharing or writing, and the weight or the beginning of the chat message (at most 140 characters). Never transmitted: photos, waters, swims or locations. For any access
     from the USA, the UK-US data bridge and standard data protection clauses apply.</p>
     <p>Our lawful basis is the provision of the crew feature you use (Article 6(1)(b) UK GDPR). You can switch off crew messages at any
     time under More → Settings → Notifications; the token is then deleted from the server immediately – likewise when you sign out and
