@@ -813,7 +813,7 @@
         }).then(function (r) { return r.json().then(function (d) { if (d.grund === 'voll' || d.grund === 'beendet') voll(); return r.ok && d.ok; }); })
           .then(function (ok) {
             if (test.classList.contains('voll')) return;
-            if (ok) { meldung(m, 'Almost done! Check your inbox and confirm the email (have a look in your spam folder too).', true); f.reset(); document.getElementById('testHinweis').classList.remove('an'); }
+            if (ok) { meldung(m, 'Almost done! Check your inbox and confirm the email – in Gmail also look under “Promotions” and in your spam folder. Nothing arrived? Just sign up again and we will resend it.', true); f.reset(); document.getElementById('testHinweis').classList.remove('an'); }
             else meldung(m, 'That did not work. Please try again later.');
           })
           .catch(function () { meldung(m, 'No connection. Please try again later.'); })
