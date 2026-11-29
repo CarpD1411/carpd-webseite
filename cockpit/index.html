@@ -198,14 +198,21 @@
       .then(function (r) { return r.text().then(function (t) { var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {} return { ok: r.ok, status: r.status, daten: j }; }); });
   }
 
+  // Nach einer Stunde läuft die Anmeldung ab und wird erneuert. Nur EINE Erneuerung gleichzeitig: Mehrere Kacheln
+  // laden parallel – erneuerten sie alle mit demselben Schlüssel, lehnt der Server die späteren ab und man war
+  // abgemeldet (29.11.2026). Abmelden nur, wenn der Server den Schlüssel wirklich ablehnt, nicht bei Funkloch.
+  var erneuerung = null;
   function gueltigeSitzung() {
     var s = sitzungLesen();
     if (!s) return Promise.resolve(null);
     if (s.bis - Date.now() > 60000) return Promise.resolve(s);
-    return anfrage('/auth/v1/token?grant_type=refresh_token', { refresh_token: s.refresh }).then(function (a) {
-      if (!a.ok || !a.daten || !a.daten.access_token) { sitzungSchreiben(null); return null; }
-      var neu = sitzungAus(a.daten); sitzungSchreiben(neu); return neu;
-    });
+    if (erneuerung) return erneuerung;
+    erneuerung = anfrage('/auth/v1/token?grant_type=refresh_token', { refresh_token: s.refresh }).then(function (a) {
+      if (a.ok && a.daten && a.daten.access_token) { var neu = sitzungAus(a.daten); sitzungSchreiben(neu); return neu; }
+      if (a.status === 400 || a.status === 401) { sitzungSchreiben(null); return null; }
+      return s; // Server kurz nicht erreichbar: angemeldet bleiben, beim nächsten Laden nochmal
+    }, function () { return s; }).then(function (x) { erneuerung = null; return x; });
+    return erneuerung;
   }
 
   // ---------- Anmelden ----------
