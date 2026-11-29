@@ -2354,6 +2354,22 @@
    }
   },
   {
+   "id": "spots-geheim",
+   "thema": "datenschutz",
+   "status": "ok",
+   "links": [
+    "spots"
+   ],
+   "de": {
+    "f": "Sieht jemand meine Spots auf der Karte?",
+    "a": "Nein. Standplatz, Futterplatz und alle anderen Spot-Angaben sind nur auf deinem Handy gespeichert. Die Karte selbst kommt von Apple bzw. Google, aber die Spot-Punkte zeichnet CarpD erst auf deinem Handy darüber – Apple und Google erfahren nicht, wo sie liegen. Teilst du einen Fang in der Crew, gehen nur Foto, Art, Gewicht, Gewässer und Tag mit – nie Spot, Koordinaten, Köder oder Notiz, und das Foto ohne Standortdaten. Auch die anonyme Statistik kennt nur den See, nicht die Stelle. In der Cloud-Sicherung liegen deine Spots privat, nur dein Konto kommt dran. Einziger Tipp: Wer einen Screenshot von der Karte teilt, zeigt seine Spots – vorher wegzoomen."
+   },
+   "en": {
+    "f": "Can anyone see my spots on the map?",
+    "a": "No. Your swim, baited spot and all other spot details are stored on your phone only. The map itself comes from Apple or Google, but CarpD draws the spot markers on top of it on your phone – Apple and Google never learn where they are. If you share a catch with your crew, only photo, species, weight, water and day are sent – never your spot, coordinates, bait or notes, and the photo without location data. The anonymous statistics only know the lake, not the place. In the cloud backup your spots are private; only your account can access them. One tip: if you share a screenshot of the map, you show your spots – zoom out first."
+   }
+  },
+  {
    "id": "was-privat",
    "thema": "datenschutz",
    "status": "ok",
@@ -3008,11 +3024,11 @@
    ],
    "de": {
     "f": "Kann ich die Chat-Nachrichten aufs Handy abschalten?",
-    "a": "Ja: Mehr → Einstellungen → Benachrichtigungen → Crew-Nachrichten. Dann kommen weder Chat- noch Fang-Nachrichten. Den Chat siehst du trotzdem jederzeit über das Sprechblasen-Symbol oben rechts."
+    "a": "Ja. Nur eine Crew: Chat öffnen → Zahnrad → „Mitteilungen aus dieser Crew“ ausschalten. Alle Crews: Mehr → Einstellungen → Benachrichtigungen → Crew-Nachrichten. Dann kommen weder Chat- noch Fang-Nachrichten. Den Chat siehst du trotzdem jederzeit über das Sprechblasen-Symbol oben rechts."
    },
    "en": {
     "f": "Can I turn off chat notifications?",
-    "a": "Yes: More → Settings → Notifications → Crew messages. Then you get neither chat nor catch notifications. You can still open the chat at any time via the speech bubble at the top right."
+    "a": "Yes. Just one crew: open the chat → gear → switch off “Notifications from this crew”. All crews: More → Settings → Notifications → Crew messages. Then you get neither chat nor catch notifications. You can still open the chat at any time via the speech bubble at the top right."
    }
   },
   {
