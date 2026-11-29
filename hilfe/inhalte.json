@@ -1123,6 +1123,33 @@
    }
   },
   {
+   "id": "zwei-geraete",
+   "bereich": "konto",
+   "status": "ok",
+   "de": {
+    "titel": "Auf zwei Geräten nutzen (Abgleich)",
+    "was": "Mit Pro kannst du CarpD auf mehreren Geräten nutzen, zum Beispiel Handy und iPad. Fänge, Sessions, Spots, Touren, Scheine und Fotos sind dann auf allen gleich – automatisch.",
+    "schritte": [
+     "Auf beiden Geräten mit demselben Konto anmelden (Mehr → Konto).",
+     "Mehr → Datensicherung → „Auf allen meinen Geräten abgleichen“ einschalten – auf jedem Gerät einmal.",
+     "Ab jetzt gleicht CarpD von selbst ab: beim Öffnen der App und etwa jede Minute, solange sie offen ist.",
+     "Ohne Netz einfach weiter eintragen – sobald wieder Netz da ist, wird abgeglichen."
+    ],
+    "tipp": "Was schon auf beiden Geräten war (z. B. nach dem Laden einer Sicherung), wird nicht doppelt angelegt. Ausschalten löscht die abgeglichenen Daten vom Server, auf deinen Geräten bleibt alles."
+   },
+   "en": {
+    "titel": "Use on two devices (sync)",
+    "was": "With Pro you can use CarpD on several devices, for example phone and iPad. Catches, sessions, swims, trips, licences and photos are then the same on all of them – automatically.",
+    "schritte": [
+     "Sign in with the same account on both devices (More → Account).",
+     "More → Backup → switch on “Sync across all my devices” – once on each device.",
+     "From now on CarpD syncs by itself: when you open the app and about every minute while it is open.",
+     "No signal? Just keep logging – it syncs as soon as you are back online."
+    ],
+    "tipp": "Entries that were already on both devices (e.g. after restoring a backup) are not duplicated. Switching sync off deletes the synced data from the server; everything stays on your devices."
+   }
+  },
+  {
    "id": "sicherung-datei",
    "bereich": "konto",
    "status": "ok",
@@ -1780,6 +1807,19 @@
      {
       "status": "ok",
       "de": {
+       "funktion": "Abgleich zwischen deinen Geräten",
+       "frei": "–",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "Sync between your devices",
+       "frei": "–",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
        "funktion": "Anonyme Statistik (freiwillig)",
        "frei": "✓",
        "pro": "✓"
@@ -2367,6 +2407,22 @@
    "en": {
     "f": "Can anyone see my spots on the map?",
     "a": "No. Your swim, baited spot and all other spot details are stored on your phone only. The map itself comes from Apple or Google, but CarpD draws the spot markers on top of it on your phone – Apple and Google never learn where they are. If you share a catch with your crew, only photo, species, weight, water and day are sent – never your spot, coordinates, bait or notes, and the photo without location data. The anonymous statistics only know the lake, not the place. In the cloud backup your spots are private; only your account can access them. One tip: if you share a screenshot of the map, you show your spots – zoom out first."
+   }
+  },
+  {
+   "id": "zwei-geraete",
+   "thema": "datenschutz",
+   "status": "ok",
+   "links": [
+    "zwei-geraete"
+   ],
+   "de": {
+    "f": "Kann ich CarpD auf Handy und iPad gleichzeitig nutzen?",
+    "a": "Ja, mit Pro: Melde dich auf beiden Geräten mit demselben Konto an und schalte unter Mehr → Datensicherung „Auf allen meinen Geräten abgleichen“ ein. Dann sind Fänge, Spots und Fotos überall gleich. Dafür liegen deine Daten privat auf unserem Server in Frankfurt – nur dein Konto kommt dran, niemand sonst sieht deine Spots. Ohne den Abgleich bleibt alles nur auf dem Handy."
+   },
+   "en": {
+    "f": "Can I use CarpD on my phone and iPad at the same time?",
+    "a": "Yes, with Pro: sign in with the same account on both devices and switch on “Sync across all my devices” under More → Backup. Catches, swims and photos are then the same everywhere. For this your data is stored privately on our server in Frankfurt – only your account can access it, nobody else sees your swims. Without sync everything stays on your phone only."
    }
   },
   {
