@@ -1135,7 +1135,7 @@
      "Ab jetzt gleicht CarpD von selbst ab: beim Öffnen der App und etwa jede Minute, solange sie offen ist.",
      "Ohne Netz einfach weiter eintragen – sobald wieder Netz da ist, wird abgeglichen."
     ],
-    "tipp": "Was schon auf beiden Geräten war (z. B. nach dem Laden einer Sicherung), wird nicht doppelt angelegt. Ausschalten löscht die abgeglichenen Daten vom Server, auf deinen Geräten bleibt alles."
+    "tipp": "Was schon auf beiden Geräten war (z. B. nach dem Laden einer Sicherung), wird nicht doppelt angelegt – im Zweifel lieber doppelt als weg. Lädst du eine ältere Sicherung, gewinnen neuere Stände deiner anderen Geräte. Packliste und Einstellungen bleiben je Gerät. Ausschalten löscht die abgeglichenen Daten samt Fotos vom Server und schaltet den Abgleich auf allen Geräten aus; auf den Geräten selbst bleibt alles."
    },
    "en": {
     "titel": "Use on two devices (sync)",
@@ -1146,7 +1146,7 @@
      "From now on CarpD syncs by itself: when you open the app and about every minute while it is open.",
      "No signal? Just keep logging – it syncs as soon as you are back online."
     ],
-    "tipp": "Entries that were already on both devices (e.g. after restoring a backup) are not duplicated. Switching sync off deletes the synced data from the server; everything stays on your devices."
+    "tipp": "Entries that were already on both devices (e.g. after restoring a backup) are not duplicated – when in doubt we keep both rather than lose one. If you restore an older backup, newer changes from your other devices win. Kit list and settings stay per device. Switching sync off deletes the synced data including photos from the server and turns sync off on all your devices; everything stays on the devices themselves."
    }
   },
   {
