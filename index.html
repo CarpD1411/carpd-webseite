@@ -285,6 +285,7 @@
     .crews li:first-child { padding-top: 0; }
     .crews li b { display: block; font-family: var(--marke); font-weight: 700; font-size: 24px; margin-bottom: 4px; }
     .crews li span { color: var(--schilf); }
+    .crews li .neu { color: var(--knopf-text); }
 
     /* Testangler */
     .test { background: radial-gradient(ellipse 50% 70% at 15% 35%, var(--schein), transparent 70%), radial-gradient(ellipse 40% 60% at 90% 80%, var(--schein-leise), transparent 70%); }
@@ -512,7 +513,7 @@
             <h3>Bleibt auf deinem Handy</h3>
             <ul>
               <li><b>Fänge mit der genauen Stelle</b><span>Bei jedem Fang entscheidest du, ob und mit wem du ihn teilst. Standard ist immer: privat.</span></li>
-              <li><b>Deine Spots</b><span>Tiefe, Boden, Entfernung in Metern oder Wraps, Peilpunkt und Futterplan.</span></li>
+              <li><b>Deine Spots</b><span>Standplatz und Futterplatz auf der Satellitenkarte, Tiefe, Boden, Entfernung in Metern oder Wraps, Peilpunkt und Futterplan. Nur du siehst sie.</span></li>
               <li><b>Fotos und Notizen</b><span>Ohne Konto geht nichts davon an einen Server. Mit Konto und Cloud-Sicherung sieht sie nur du.</span></li>
             </ul>
           </div>
@@ -551,7 +552,7 @@
 
           <div>
             <div class="phase" id="vorher">
-              <div class="karte-bild" aria-hidden="true"><span>Gewässer-Karte<small>Seen, Weiher, Flüsse und Kanäle</small></span></div>
+              <div class="handy"><img src="bilder/karte.jpg" alt="CarpD-Karte mit Satellitenbild, Standplatz und Futterplatz zweier Spots (Beispieldaten)" width="414" height="900" loading="lazy"></div>
               <div>
                 <p class="wann">Vorher</p>
                 <h3>Planen, was mitkommt.</h3>
@@ -574,6 +575,7 @@
                   <li><b>Luftdruck-Trend.</b> <span>Steigend, fallend oder stabil, über 3 Tage, 24 und 3 Stunden. Dazu Wind mit Richtungspfeil.</span></li>
                   <li><b>Beißindex.</b> <span>Wann lohnt es sich? Aus Luftdruck, Wetter, Mond und Wassertemperatur, mit der besten Zeit der nächsten 24 Stunden. Eine Schätzung, die aus deinen eigenen Bissen dazulernt.</span></li>
                   <li><b>Wassertemperatur, Sonne und Mond.</b> <span>Geschätzt für dein Gewässer, dazu Sonnenzeiten, Mondphase und Mondzeiten.</span></li>
+                  <li><b>Widgets</b><span class="neu">NEU</span> <span>Wasser, Luftdruck und Wind direkt auf dem Startbildschirm, ohne die App zu öffnen. Dazu ein Crew-Widget mit den neuesten Fängen und Nachrichten.</span></li>
                 </ul>
               </div>
             </div>
@@ -598,7 +600,7 @@
                 <h3>Sehen, was wirklich fängt.</h3>
                 <ul class="punkte">
                   <li><b>Fangbuch und Statistik.</b> <span>Größter Fisch, Fänge pro Köder, nach Luftdruck-Trend und Uhrzeit. Du siehst, was bei dir funktioniert.</span></li>
-                  <li><b>Meine Spots.</b> <span>Deine Plätze mit Entfernung in Metern oder Wraps (9 bis 13 ft) und GPS.</span></li>
+                  <li><b>Spot-Karte</b><span class="neu">NEU</span> <span>Standplatz und Futterplatz auf der Satellitenkarte setzen, CarpD misst die Entfernung, in Metern oder Wraps (9 bis 13 ft). Nur du siehst sie.</span></li>
                   <li><b>Jahresrückblick.</b> <span>Dein Karpfenjahr als Bild zum Teilen.</span></li>
                 </ul>
                 <div class="mehr-links">
@@ -637,12 +639,12 @@
       <div class="breite">
         <div class="abschnitt-kopf">
           <h2>Carp<span class="d">D</span> in 6 Minuten.</h2>
-          <p>Der große Rundgang: alle Funktionen in 24 kurzen Kapiteln, von Heute und der Gewässer-Karte bis zu Fangbuch, Planer und Rotlicht.</p>
+          <p>Der große Rundgang: alle Funktionen in 27 kurzen Kapiteln, von Heute und der Gewässer-Karte über Spot-Karte und Widgets bis zu Fangbuch, Crew-Chat und Rotlicht.</p>
         </div>
         <div class="video">
-          <video controls playsinline preload="none" poster="video/carpd-rundgang-v4.jpg">
-            <source src="video/carpd-rundgang-v4.mp4" type="video/mp4">
-            Dein Browser kann das Video nicht abspielen. <a href="video/carpd-rundgang-v4.mp4">Video herunterladen</a>.
+          <video controls playsinline preload="none" poster="video/carpd-rundgang-v5.jpg">
+            <source src="video/carpd-rundgang-v5.mp4" type="video/mp4">
+            Dein Browser kann das Video nicht abspielen. <a href="video/carpd-rundgang-v5.mp4">Video herunterladen</a>.
           </video>
         </div>
         <p class="klein-text">Musik: „Arcadia“ und „Unity“ von Kevin MacLeod (incompetech.com), Lizenz CC BY 4.0. Beispieldaten, Gewässer frei gewählt.</p>
@@ -659,6 +661,7 @@
         <ul>
           <li><b>Fänge teilen, Tight Lines geben</b><span>Foto, Art, Gewicht und Gewässer, nie dein Spot, dein Köder oder deine Montage.</span></li>
           <li><b>Wer ist wann am Wasser?</b><span>Touren in der Crew zeigen und mit „Ich bin dabei“ zusammen losziehen, Fahrgemeinschaft inklusive.</span></li>
+          <li><b>Crew-Chat<span class="neu">NEU</span></b><span>Schreiben wie im Gruppenchat, geteilte Fänge erscheinen direkt im Verlauf. Push aufs Handy, jede Crew einzeln stummschaltbar.</span></li>
           <li><b>Einladen nur per Code</b><span>Chef und Admins laden ein. Melden und Blockieren geht jederzeit.</span></li>
         </ul>
       </div>
