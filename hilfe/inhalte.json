@@ -322,6 +322,7 @@
      "App öffnen – „Heute“ ist der erste Tab.",
      "Oben siehst du das nächste Gewässer oder „Du bist am Wasser“.",
      "Mit „Anderes Gewässer wählen“ schaust du dir ein anderes Gewässer an.",
+     "Tippe auf die Kachel „Jetzt“ für mehr Details: gefühlte Temperatur, Luftfeuchte, Böen und Regenwahrscheinlichkeit.",
      "Nach unten scrollen für Luftdruck, Stunden- und Tagesvorhersage.",
      "Ganz unten auf „Heute anpassen“ tippen: Mit den Pfeilen bringst du die Kacheln in deine Reihenfolge, mit dem Schalter blendest du sie aus. „Zurücksetzen“ stellt alles wieder her."
     ],
@@ -334,6 +335,7 @@
      "Open the app – “Today” is the first tab.",
      "At the top you see the nearest water or “You are at the water”.",
      "Use “Choose another water” to look at a different water.",
+     "Tap the “Now” tile for more details: feels-like temperature, humidity, gusts and chance of rain.",
      "Scroll down for air pressure, hourly and daily forecasts.",
      "Tap “Customise Today” at the very bottom: use the arrows to put the tiles in your order and the switch to hide them. “Reset” restores everything."
     ],
@@ -346,23 +348,25 @@
    "status": "ok",
    "de": {
     "titel": "Luftdruck & Trend",
-    "was": "CarpD zeigt den Luftdruck mit Kurve und Trend: steigend, fallend oder stabil – dazu die Änderung in hPa über 3 Tage, 24 Stunden und 3 Stunden. Viele Karpfenangler achten genau darauf.",
+    "was": "CarpD zeigt den Luftdruck mit Kurve und Trend: steigend, fallend oder stabil – dazu die Änderung in hPa über 3 Tage, 24 Stunden und 3 Stunden. Mit Pro läuft die Kurve gestrichelt 5 Tage in die Vorhersage weiter, mit einem Satz wie „Ausblick 5 Tage: fällt bis Mi 15:00 auf 1018 hPa (−13)“. Viele Karpfenangler achten genau darauf.",
     "schritte": [
      "Auf „Heute“ oder im Gewässer-Fenster zur Kachel „Luftdruck“ scrollen.",
-     "Die Kurve zeigt die letzten Tage, darunter stehen die Änderungen.",
+     "Die durchgezogene Kurve zeigt die letzten 3 Tage, die gestrichelte die nächsten 5 Tage (Vorhersage). Der wichtigste Wert der Vorhersage steht als Zahl an der Kurve.",
+     "Darunter stehen die Änderungen und der Ausblick in einem Satz.",
      "Bei jedem Fang speichert CarpD Luftdruck und Trend automatisch mit."
     ],
-    "tipp": "Ohne Pro siehst du den Luftdruck der letzten 24 Stunden, mit Pro den Trend über 3 Tage."
+    "tipp": "Ohne Pro siehst du den Luftdruck der letzten 24 Stunden, mit Pro den Trend über 3 Tage und die Vorhersage für 5 Tage. Weiter voraus zeigen wir bewusst nicht – danach wird die Vorhersage zu ungenau."
    },
    "en": {
     "titel": "Air pressure & trend",
-    "was": "CarpD shows air pressure with a curve and trend: rising, falling or stable – plus the change in hPa over 3 days, 24 hours and 3 hours. Many carp anglers watch this closely.",
+    "was": "CarpD shows air pressure with a curve and trend: rising, falling or stable – plus the change in hPa over 3 days, 24 hours and 3 hours. With Pro the curve continues as a dashed line 5 days into the forecast, with a sentence like “5-day outlook: falls until Wed 15:00 to 1018 hPa (−13)”. Many carp anglers watch this closely.",
     "schritte": [
      "On “Today” or in the water panel, scroll to the “Air pressure” tile.",
-     "The curve shows the last few days, the changes are listed below.",
+     "The solid curve shows the last 3 days, the dashed one the next 5 days (forecast). The key forecast value is shown as a number on the curve.",
+     "Below are the changes and the outlook in one sentence.",
      "With every catch CarpD saves the pressure and trend automatically."
     ],
-    "tipp": "Without Pro you see the pressure of the last 24 hours, with Pro the 3-day trend."
+    "tipp": "Without Pro you see the pressure of the last 24 hours, with Pro the 3-day trend and the 5-day forecast. We deliberately don’t show further ahead – beyond that the forecast becomes too inaccurate."
    }
   },
   {
@@ -937,6 +941,37 @@
      "Press and hold a message: delete (your own), report or block the person. The gear at the top opens the crew settings."
     ],
     "tipp": "Messages are deleted automatically after 12 months. Starting and managing crews stays under Catch log → Crew → My crews. The chat is free."
+   }
+  },
+  {
+   "id": "crew-plaetze",
+   "bereich": "crews",
+   "status": "ok",
+   "de": {
+    "titel": "Crew-Plätze: gemeinsam planen",
+    "was": "In einer Crew plant ihr zusammen, wo ihr sitzt und wohin jeder seine Ruten wirft – auf der Satellitenkarte statt mit Screenshots. Ein gemeinsamer Standplatz, und jedes Mitglied setzt seine eigenen Ruten 1–4 in seiner Farbe, mit Entfernung in Metern.",
+    "schritte": [
+     "Crew öffnen (Session-Tab → Meine Crews oder Fangbuch → Crew → Meine Crews).",
+     "Unter „Gemeinsame Plätze“ auf „Neuer Platz“ tippen, Namen eingeben und das Gewässer suchen – die Karte springt hin.",
+     "Auf die Karte tippen, wo ihr sitzt (Standplatz), dann „Platz anlegen“.",
+     "Oben eine Rute wählen und auf die Karte tippen, wohin du wirfst. Die anderen setzen ihre Ruten im selben Platz.",
+     "Eigenen Spot teilen: Spot öffnen → „Mit Crew teilen“. Sein Standplatz wird der Crew-Platz, sein Futterplatz deine Rute 1.",
+     "„Als eigenen Spot übernehmen“ legt den Platz in deine privaten Spots – dort kannst du Fänge zuordnen."
+    ],
+    "tipp": "Crew-Plätze sieht nur deine Crew. Deine privaten Spots bleiben geheim – geteilt wird nur, was du ausdrücklich teilst."
+   },
+   "en": {
+    "titel": "Crew swims: plan together",
+    "was": "In a crew you plan together where you sit and where everyone casts – on the satellite map instead of screenshots. One shared peg, and every member sets their own rods 1–4 in their colour, with the distance in metres.",
+    "schritte": [
+     "Open the crew (Session tab → My crews or Catch log → Crew → My crews).",
+     "Under “Shared swims” tap “New swim”, enter a name and search for the water – the map jumps there.",
+     "Tap the map where you sit (peg), then “Create swim”.",
+     "Pick a rod at the top and tap the map where you cast. The others set their rods in the same swim.",
+     "Share your own swim: open it → “Share with crew”. Its peg becomes the crew swim, its baited spot your rod 1.",
+     "“Save as my own swim” puts the swim into your private swims – you can link catches there."
+    ],
+    "tipp": "Only your crew sees crew swims. Your private swims stay secret – only what you explicitly share is shared."
    }
   },
   {
@@ -3231,6 +3266,23 @@
    "en": {
     "f": "Can I hide or reorder the tiles on “Today”?",
     "a": "Yes. Scroll to the very bottom of “Today” and tap “Customise Today”. Use the arrows to move tiles such as bite index, air pressure or sun & moon, and the switch to hide them. “Reset” restores the original order. Water and “Start session” always stay at the top."
+   }
+  },
+  {
+   "id": "crew-plaetze-geheim",
+   "thema": "datenschutz",
+   "status": "ok",
+   "links": [
+    "crew-plaetze",
+    "spots"
+   ],
+   "de": {
+    "f": "Sieht meine Crew meine Spots?",
+    "a": "Nein. Deine Spots bleiben privat. Nur wenn du bei einem Spot ausdrücklich „Mit Crew teilen“ tippst, wird daraus ein gemeinsamer Crew-Platz – und den sieht nur diese eine Crew. Gemeinsam geplante Plätze sieht ebenfalls nur die eigene Crew."
+   },
+   "en": {
+    "f": "Does my crew see my swims?",
+    "a": "No. Your swims stay private. Only if you explicitly tap “Share with crew” on a swim does it become a shared crew swim – and only that one crew sees it. Swims planned together are also only visible to your own crew."
    }
   }
  ]
