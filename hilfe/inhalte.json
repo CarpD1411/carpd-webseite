@@ -858,10 +858,10 @@
     "schritte": [
      "Catch log → Crew → My crews.",
      "“Start a crew” and enter a name – or “Join with a code”.",
-     "As boss or admin: “Invite mates” → create an invite code and send it. The code is valid for 7 days.",
+     "As chief or admin: “Invite mates” → create an invite code and send it. The code is valid for 7 days.",
      "Agree to the crew rules the first time."
     ],
-    "tipp": "Joining is free, founding a crew comes with Pro. The boss can make members admins; admins can invite and remove normal members."
+    "tipp": "Joining is free, founding a crew comes with Pro. The chief can make members admins; admins can invite and remove normal members."
    }
   },
   {
@@ -949,29 +949,33 @@
    "status": "ok",
    "de": {
     "titel": "Crew-Plätze: gemeinsam planen",
-    "was": "In einer Crew plant ihr zusammen, wo ihr sitzt und wohin jeder seine Ruten wirft – auf der Satellitenkarte statt mit Screenshots. Ein gemeinsamer Standplatz, und jedes Mitglied setzt seine eigenen Ruten 1–4 in seiner Farbe, mit Entfernung in Metern.",
+    "was": "In einer Crew plant ihr zusammen, wo ihr sitzt und wohin jeder seine Ruten wirft – auf der großen Satellitenkarte statt mit Screenshots. Ein gemeinsamer Standplatz, und jedes Mitglied setzt seine eigenen Ruten 1–4 in seiner Farbe – mit denselben Angaben wie bei einem eigenen Spot.",
     "schritte": [
-     "Crew öffnen (Session-Tab → Meine Crews oder Fangbuch → Crew → Meine Crews).",
-     "Unter „Gemeinsame Plätze“ auf „Neuer Platz“ tippen, Namen eingeben und das Gewässer suchen – die Karte springt hin.",
-     "Auf die Karte tippen, wo ihr sitzt (Standplatz), dann „Platz anlegen“.",
-     "Oben eine Rute wählen und auf die Karte tippen, wohin du wirfst. Die anderen setzen ihre Ruten im selben Platz.",
-     "Eigenen Spot teilen: Spot öffnen → „Mit Crew teilen“. Sein Standplatz wird der Crew-Platz, sein Futterplatz deine Rute 1.",
-     "„Als eigenen Spot übernehmen“ legt den Platz in deine privaten Spots – dort kannst du Fänge zuordnen."
+     "Spots öffnen (Fahne auf der Karte oder Session-Tab → Vorbereiten → Meine Spots) und oben auf „Crew“ wechseln – oder in der Crew unter „Gemeinsame Plätze“.",
+     "„Neuer Crew-Platz“: Namen eingeben, Gewässer suchen (die Karte springt hin), auf die Karte tippen, wo ihr sitzt (Standplatz), dann „Platz anlegen“.",
+     "Die Karte füllt den Bildschirm, unten steht „Wer wirft wohin“. „Rute 1 hinzufügen“ öffnet dasselbe Fenster wie bei einem eigenen Spot: auf die Karte tippen, wohin du wirfst – die Rute sitzt genau unter deinem Finger. Entfernung (Meter oder Wraps), Tiefe, Boden, Peilpunkt, Futterplan und Notiz eintragen, dann „Rute speichern“.",
+     "Genauer zielen: in der kleinen Karte oben rechts auf das Vergrößern-Symbol tippen – in der großen Karte oben rechts wird sie wieder klein.",
+     "Standplatz verschieben: das Crew-Symbol auf der Karte antippen (oder „Mehr anzeigen“ → „Standplatz verschieben“) und auf die neue Stelle tippen. Im Rute-Fenster geht es oben über „Standplatz“. Der Standplatz gilt für die ganze Crew.",
+     "„Mehr anzeigen“: Platz umbenennen, Notiz zum Platz (z. B. Parken), Standplatz verschieben, Platz löschen.",
+     "Eigenen Spot teilen: Spot öffnen → „Mit Crew teilen“. Die Crew sieht dann Standplatz und Futterplatz (als deine Rute 1) mit allen Angaben. Nochmal teilen aktualisiert den Platz, statt ihn doppelt anzulegen.",
+     "„Als eigenen Spot übernehmen“ legt eine Rute in deine privaten Spots – dort kannst du Fänge zuordnen. In der kostenlosen Version zählt sie zu den 3 Spots."
     ],
-    "tipp": "Crew-Plätze sieht nur deine Crew. Deine privaten Spots bleiben geheim – geteilt wird nur, was du ausdrücklich teilst."
+    "tipp": "Crew-Plätze sieht nur deine Crew. Verlässt du die Crew, verschwinden deine Ruten und die Plätze aus deinen Spots; gemeinsam angelegte Plätze bleiben. Chef und Admins können unpassende Ruten entfernen. Ohne Netz siehst du den zuletzt geladenen Stand."
    },
    "en": {
     "titel": "Crew swims: plan together",
-    "was": "In a crew you plan together where you sit and where everyone casts – on the satellite map instead of screenshots. One shared peg, and every member sets their own rods 1–4 in their colour, with the distance in metres.",
+    "was": "In a crew you plan together where you sit and where everyone casts – on the big satellite map instead of screenshots. One shared peg, and every member sets their own rods 1–4 in their colour – with the same details as one of your own swims.",
     "schritte": [
-     "Open the crew (Session tab → My crews or Catch log → Crew → My crews).",
-     "Under “Shared swims” tap “New swim”, enter a name and search for the water – the map jumps there.",
-     "Tap the map where you sit (peg), then “Create swim”.",
-     "Pick a rod at the top and tap the map where you cast. The others set their rods in the same swim.",
-     "Share your own swim: open it → “Share with crew”. Its peg becomes the crew swim, its baited spot your rod 1.",
-     "“Save as my own swim” puts the swim into your private swims – you can link catches there."
+     "Open your swims (flag on the map or Session tab → Get ready → My spots) and switch to “Crew” at the top – or in the crew under “Shared swims”.",
+     "“New crew swim”: enter a name, search for the water (the map jumps there), tap the map where you sit (peg), then “Create swim”.",
+     "The map fills the screen, “Who casts where” is at the bottom. “Add rod 1” opens the same window as for one of your own swims: tap the map where you cast – the rod sits exactly under your finger. Enter distance (metres or wraps), depth, bottom, marker, feeding plan and note, then “Save rod”.",
+     "Aim more precisely: tap the enlarge symbol at the top right of the small map – at the top right of the large map it gets small again.",
+     "Move the peg: tap the crew symbol on the map (or “Show more” → “Move peg”) and tap the new place. In the rod window use “Peg” at the top. The peg counts for the whole crew.",
+     "“Show more”: rename the swim, note on the swim (e.g. parking), move peg, delete swim.",
+     "Share your own swim: open it → “Share with crew”. The crew then sees its peg and baited spot (as your rod 1) with all details. Sharing again updates the swim instead of creating a second one.",
+     "“Save as my own swim” puts a rod into your private swims – you can link catches there. In the free version it counts towards the 3 swims."
     ],
-    "tipp": "Only your crew sees crew swims. Your private swims stay secret – only what you explicitly share is shared."
+    "tipp": "Only your crew sees crew swims. If you leave the crew, your rods and the swims from your own swims disappear; swims created together stay. The chief and admins can remove unsuitable rods. Without a connection you see the last loaded state."
    }
   },
   {
@@ -3041,7 +3045,7 @@
    },
    "en": {
     "f": "How do I invite mates to my crew?",
-    "a": "As boss or admin: in the crew tap “Invite mates” → “Create invite code” and send the code via WhatsApp, SMS or mail – or read it out. The code is valid for 7 days. Your mate then taps Catch log → Crew → My crews → “Join with a code”."
+    "a": "As chief or admin: in the crew tap “Invite mates” → “Create invite code” and send the code via WhatsApp, SMS or mail – or read it out. The code is valid for 7 days. Your mate then taps Catch log → Crew → My crews → “Join with a code”."
    }
   },
   {
@@ -3088,8 +3092,8 @@
     "a": "Dann wird ein Admin neuer Chef – gibt es keinen, das Mitglied, das am längsten dabei ist. Ist der Chef allein, wird die Crew gelöscht."
    },
    "en": {
-    "f": "What happens if the boss leaves the crew?",
-    "a": "Then an admin becomes the new boss – if there is none, the member who has been there longest. If the boss is alone, the crew is deleted."
+    "f": "What happens if the chief leaves the crew?",
+    "a": "Then an admin becomes the new chief – if there is none, the member who has been there longest. If the chief is alone, the crew is deleted."
    }
   },
   {
@@ -3278,11 +3282,11 @@
    ],
    "de": {
     "f": "Sieht meine Crew meine Spots?",
-    "a": "Nein. Deine Spots bleiben privat. Nur wenn du bei einem Spot ausdrücklich „Mit Crew teilen“ tippst, wird daraus ein gemeinsamer Crew-Platz – und den sieht nur diese eine Crew. Gemeinsam geplante Plätze sieht ebenfalls nur die eigene Crew."
+    "a": "Nein. Deine Spots bleiben privat. Nur wenn du bei einem Spot ausdrücklich „Mit Crew teilen“ tippst, sieht diese eine Crew seinen Standplatz und Futterplatz mit allen Angaben – der Spot in deiner Liste bleibt trotzdem privat. Verlässt du die Crew, wird der geteilte Platz gelöscht. Gemeinsam geplante Plätze sieht ebenfalls nur die eigene Crew."
    },
    "en": {
     "f": "Does my crew see my swims?",
-    "a": "No. Your swims stay private. Only if you explicitly tap “Share with crew” on a swim does it become a shared crew swim – and only that one crew sees it. Swims planned together are also only visible to your own crew."
+    "a": "No. Your swims stay private. Only if you explicitly tap “Share with crew” on a swim does that one crew see its peg and baited spot with all details – the swim in your list still stays private. If you leave the crew, the shared swim is deleted. Swims planned together are also only visible to your own crew."
    }
   }
  ]
