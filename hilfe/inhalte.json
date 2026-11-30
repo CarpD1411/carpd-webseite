@@ -1,5 +1,5 @@
 {
- "version": "2026-11-29",
+ "version": "2026-11-30",
  "kontakt": "info@carpd.de",
  "hinweis": "Zentrale Hilfe-Texte für carpd.de/hilfe und später die App. Nur Einträge mit status \"ok\" werden angezeigt und vom Assistenten benutzt.",
  "bereiche": [
@@ -322,9 +322,10 @@
      "App öffnen – „Heute“ ist der erste Tab.",
      "Oben siehst du das nächste Gewässer oder „Du bist am Wasser“.",
      "Mit „Anderes Gewässer wählen“ schaust du dir ein anderes Gewässer an.",
-     "Nach unten scrollen für Luftdruck, Stunden- und Tagesvorhersage."
+     "Nach unten scrollen für Luftdruck, Stunden- und Tagesvorhersage.",
+     "Ganz unten auf „Heute anpassen“ tippen: Mit den Pfeilen bringst du die Kacheln in deine Reihenfolge, mit dem Schalter blendest du sie aus. „Zurücksetzen“ stellt alles wieder her."
     ],
-    "tipp": "„Session hier starten“ oben startet direkt eine Session am angezeigten Gewässer."
+    "tipp": "„Session hier starten“ oben startet direkt eine Session am angezeigten Gewässer. Gewässer und „Session starten“ bleiben beim Anpassen immer oben."
    },
    "en": {
     "titel": "The “Today” tab",
@@ -333,9 +334,10 @@
      "Open the app – “Today” is the first tab.",
      "At the top you see the nearest water or “You are at the water”.",
      "Use “Choose another water” to look at a different water.",
-     "Scroll down for air pressure, hourly and daily forecasts."
+     "Scroll down for air pressure, hourly and daily forecasts.",
+     "Tap “Customise Today” at the very bottom: use the arrows to put the tiles in your order and the switch to hide them. “Reset” restores everything."
     ],
-    "tipp": "“Start session here” at the top starts a session at the water shown."
+    "tipp": "“Start session here” at the top starts a session at the water shown. Water and “Start session” always stay at the top when you customise."
    }
   },
   {
@@ -3213,6 +3215,22 @@
    "en": {
     "f": "Do I have to enter the weather for a catch myself?",
     "a": "No. CarpD saves time, location and weather automatically – pressure with trend, wind, air and estimated water temperature. Without signal the weather is filled in later."
+   }
+  },
+  {
+   "id": "heute-anpassen",
+   "thema": "technik",
+   "status": "ok",
+   "links": [
+    "heute"
+   ],
+   "de": {
+    "f": "Kann ich die Kacheln auf „Heute“ ausblenden oder umsortieren?",
+    "a": "Ja. Scroll auf „Heute“ ganz nach unten und tippe auf „Heute anpassen“. Mit den Pfeilen verschiebst du Kacheln wie Beißindex, Luftdruck oder Sonne & Mond, mit dem Schalter blendest du sie aus. „Zurücksetzen“ stellt die ursprüngliche Reihenfolge wieder her. Gewässer und „Session starten“ bleiben immer oben."
+   },
+   "en": {
+    "f": "Can I hide or reorder the tiles on “Today”?",
+    "a": "Yes. Scroll to the very bottom of “Today” and tap “Customise Today”. Use the arrows to move tiles such as bite index, air pressure or sun & moon, and the switch to hide them. “Reset” restores the original order. Water and “Start session” always stay at the top."
    }
   }
  ]
