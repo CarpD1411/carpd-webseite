@@ -1130,7 +1130,7 @@
    "status": "ok",
    "de": {
     "titel": "Auf zwei Geräten nutzen (Abgleich)",
-    "was": "Mit Pro kannst du CarpD auf mehreren Geräten nutzen, zum Beispiel Handy und iPad. Fänge, Sessions, Spots, Touren, Scheine und Fotos sind dann auf allen gleich – automatisch.",
+    "was": "Mit Pro kannst du CarpD auf mehreren Geräten nutzen, zum Beispiel auf deinem alten und neuen Handy oder auf iPhone und Android. Fänge, Sessions, Spots, Touren, Scheine und Fotos sind dann auf allen gleich – automatisch.",
     "schritte": [
      "Auf beiden Geräten mit demselben Konto anmelden (Mehr → Konto).",
      "Mehr → Datensicherung → „Auf allen meinen Geräten abgleichen“ einschalten – auf jedem Gerät einmal.",
@@ -1141,7 +1141,7 @@
    },
    "en": {
     "titel": "Use on two devices (sync)",
-    "was": "With Pro you can use CarpD on several devices, for example phone and iPad. Catches, sessions, swims, trips, licences and photos are then the same on all of them – automatically.",
+    "was": "With Pro you can use CarpD on several devices, for example your old and new phone, or an iPhone and an Android phone. Catches, sessions, swims, trips, licences and photos are then the same on all of them – automatically.",
     "schritte": [
      "Sign in with the same account on both devices (More → Account).",
      "More → Backup → switch on “Sync across all my devices” – once on each device.",
@@ -2419,11 +2419,11 @@
     "zwei-geraete"
    ],
    "de": {
-    "f": "Kann ich CarpD auf Handy und iPad gleichzeitig nutzen?",
+    "f": "Kann ich CarpD auf zwei Geräten gleichzeitig nutzen?",
     "a": "Ja, mit Pro: Melde dich auf beiden Geräten mit demselben Konto an und schalte unter Mehr → Datensicherung „Auf allen meinen Geräten abgleichen“ ein. Dann sind Fänge, Spots und Fotos überall gleich. Dafür liegen deine Daten privat auf unserem Server in Frankfurt – nur dein Konto kommt dran, niemand sonst sieht deine Spots. Ohne den Abgleich bleibt alles nur auf dem Handy."
    },
    "en": {
-    "f": "Can I use CarpD on my phone and iPad at the same time?",
+    "f": "Can I use CarpD on two devices at the same time?",
     "a": "Yes, with Pro: sign in with the same account on both devices and switch on “Sync across all my devices” under More → Backup. Catches, swims and photos are then the same everywhere. For this your data is stored privately on our server in Frankfurt – only your account can access it, nobody else sees your swims. Without sync everything stays on your phone only."
    }
   },
