@@ -1,5 +1,5 @@
 {
- "version": "2026-11-30",
+ "version": "2026-12-01",
  "kontakt": "info@carpd.de",
  "hinweis": "Zentrale Hilfe-Texte für carpd.de/hilfe und später die App. Nur Einträge mit status \"ok\" werden angezeigt und vom Assistenten benutzt.",
  "bereiche": [
@@ -292,7 +292,7 @@
     "titel": "Spots",
     "was": "Im Spotbuch hältst du deine besten Stellen fest: Tiefe, Boden, Entfernung (auch in Wraps), Peilpunkt, Futterplan, Notiz – und auf einer Satellitenkarte deinen Standplatz und deinen Futterplatz. Alles bleibt privat auf deinem Handy.",
     "schritte": [
-     "Mehr → Meine Spots → „Neuer Spot“.",
+     "Karte → Fahnen-Knopf (Meine Spots) oder Session-Tab → Meine Spots → „Neuer Spot“.",
      "Namen und Gewässer wählen, dann Tiefe, Boden und Entfernung eintragen.",
      "Auf der Karte „Standplatz“ bzw. „Futterplatz“ antippen und die Nadel an die richtige Stelle ziehen. CarpD zeigt dir den Abstand dazwischen – mit „Als Entfernung übernehmen“ landet er im Feld Entfernung.",
      "In einer Session legst du eine Rute auf einen Spot – Fänge an dieser Rute landen dann beim Spot."
@@ -303,7 +303,7 @@
     "titel": "Swims",
     "was": "In your swim book you save your best spots: depth, bottom, distance (also in wraps), marker point, feeding plan, note – and on a satellite map where you sit and where you bait. Everything stays private on your phone.",
     "schritte": [
-     "More → My spots → “New spot”.",
+     "Map → flag button (My spots) or Session tab → My spots → “New spot”.",
      "Choose a name and water, then enter depth, bottom and distance.",
      "On the map tap “Swim” or “Baited spot” and drag the pin to the right place. CarpD shows the distance between them – “Use as distance” puts it into the distance field.",
      "In a session you assign a rod to a swim – catches on that rod are then listed with the swim."
@@ -322,6 +322,7 @@
      "App öffnen – „Heute“ ist der erste Tab.",
      "Oben siehst du das nächste Gewässer oder „Du bist am Wasser“.",
      "Mit „Anderes Gewässer wählen“ schaust du dir ein anderes Gewässer an.",
+     "Tippe auf die Kachel „Jetzt“ für mehr Details: gefühlte Temperatur, Luftfeuchte, Böen und Regenwahrscheinlichkeit.",
      "Nach unten scrollen für Luftdruck, Stunden- und Tagesvorhersage.",
      "Ganz unten auf „Heute anpassen“ tippen: Mit den Pfeilen bringst du die Kacheln in deine Reihenfolge, mit dem Schalter blendest du sie aus. „Zurücksetzen“ stellt alles wieder her."
     ],
@@ -334,6 +335,7 @@
      "Open the app – “Today” is the first tab.",
      "At the top you see the nearest water or “You are at the water”.",
      "Use “Choose another water” to look at a different water.",
+     "Tap the “Now” tile for more details: feels-like temperature, humidity, gusts and chance of rain.",
      "Scroll down for air pressure, hourly and daily forecasts.",
      "Tap “Customise Today” at the very bottom: use the arrows to put the tiles in your order and the switch to hide them. “Reset” restores everything."
     ],
@@ -346,23 +348,25 @@
    "status": "ok",
    "de": {
     "titel": "Luftdruck & Trend",
-    "was": "CarpD zeigt den Luftdruck mit Kurve und Trend: steigend, fallend oder stabil – dazu die Änderung in hPa über 3 Tage, 24 Stunden und 3 Stunden. Viele Karpfenangler achten genau darauf.",
+    "was": "CarpD zeigt den Luftdruck mit Kurve und Trend: steigend, fallend oder stabil – dazu die Änderung in hPa über 3 Tage, 24 Stunden und 3 Stunden. Mit Pro läuft die Kurve gestrichelt 5 Tage in die Vorhersage weiter, mit einem Satz wie „Ausblick 5 Tage: fällt bis Mi 15:00 auf 1018 hPa (−13)“. Viele Karpfenangler achten genau darauf.",
     "schritte": [
      "Auf „Heute“ oder im Gewässer-Fenster zur Kachel „Luftdruck“ scrollen.",
-     "Die Kurve zeigt die letzten Tage, darunter stehen die Änderungen.",
+     "Die durchgezogene Kurve zeigt die letzten 3 Tage, die gestrichelte die nächsten 5 Tage (Vorhersage). Der wichtigste Wert der Vorhersage steht als Zahl an der Kurve.",
+     "Darunter stehen die Änderungen und der Ausblick in einem Satz.",
      "Bei jedem Fang speichert CarpD Luftdruck und Trend automatisch mit."
     ],
-    "tipp": "Ohne Pro siehst du den Luftdruck der letzten 24 Stunden, mit Pro den Trend über 3 Tage."
+    "tipp": "Ohne Pro siehst du den Luftdruck der letzten 24 Stunden, mit Pro den Trend über 3 Tage und die Vorhersage für 5 Tage. Weiter voraus zeigen wir bewusst nicht – danach wird die Vorhersage zu ungenau."
    },
    "en": {
     "titel": "Air pressure & trend",
-    "was": "CarpD shows air pressure with a curve and trend: rising, falling or stable – plus the change in hPa over 3 days, 24 hours and 3 hours. Many carp anglers watch this closely.",
+    "was": "CarpD shows air pressure with a curve and trend: rising, falling or stable – plus the change in hPa over 3 days, 24 hours and 3 hours. With Pro the curve continues as a dashed line 5 days into the forecast, with a sentence like “5-day outlook: falls until Wed 15:00 to 1018 hPa (−13)”. Many carp anglers watch this closely.",
     "schritte": [
      "On “Today” or in the water panel, scroll to the “Air pressure” tile.",
-     "The curve shows the last few days, the changes are listed below.",
+     "The solid curve shows the last 3 days, the dashed one the next 5 days (forecast). The key forecast value is shown as a number on the curve.",
+     "Below are the changes and the outlook in one sentence.",
      "With every catch CarpD saves the pressure and trend automatically."
     ],
-    "tipp": "Without Pro you see the pressure of the last 24 hours, with Pro the 3-day trend."
+    "tipp": "Without Pro you see the pressure of the last 24 hours, with Pro the 3-day trend and the 5-day forecast. We deliberately don’t show further ahead – beyond that the forecast becomes too inaccurate."
    }
   },
   {
@@ -841,7 +845,7 @@
     "titel": "Crew gründen oder beitreten",
     "was": "Eine Crew ist eine geschlossene Gruppe mit höchstens 20 Mitgliedern – nur die Mitglieder sehen, was darin geteilt wird. Dafür brauchst du ein Konto mit Spitznamen.",
     "schritte": [
-     "Mehr → Meine Crews.",
+     "Fangbuch → Crew → Meine Crews.",
      "„Crew gründen“ und Namen eingeben – oder „Mit Code beitreten“.",
      "Als Chef oder Admin: „Kumpels einladen“ → Einladungs-Code erstellen und verschicken. Der Code gilt 7 Tage.",
      "Vor dem ersten Mal den Crew-Regeln zustimmen."
@@ -852,12 +856,12 @@
     "titel": "Founding or joining a crew",
     "was": "A crew is a closed group with up to 20 members – only members see what is shared in it. You need an account with a nickname.",
     "schritte": [
-     "More → My crews.",
+     "Catch log → Crew → My crews.",
      "“Start a crew” and enter a name – or “Join with a code”.",
-     "As boss or admin: “Invite mates” → create an invite code and send it. The code is valid for 7 days.",
+     "As chief or admin: “Invite mates” → create an invite code and send it. The code is valid for 7 days.",
      "Agree to the crew rules the first time."
     ],
-    "tipp": "Joining is free, founding a crew comes with Pro. The boss can make members admins; admins can invite and remove normal members."
+    "tipp": "Joining is free, founding a crew comes with Pro. The chief can make members admins; admins can invite and remove normal members."
    }
   },
   {
@@ -925,7 +929,7 @@
      "Unten schreiben und auf den Pfeil tippen.",
      "Nachricht lange drücken: löschen (eigene), melden oder Person blockieren. Das Zahnrad oben öffnet die Crew-Einstellungen."
     ],
-    "tipp": "Nachrichten werden nach 12 Monaten automatisch gelöscht. Crews gründen und verwalten bleibt unter Mehr → Meine Crews. Der Chat ist kostenlos."
+    "tipp": "Nachrichten werden nach 12 Monaten automatisch gelöscht. Crews gründen und verwalten bleibt unter Fangbuch → Crew → Meine Crews. Der Chat ist kostenlos."
    },
    "en": {
     "titel": "Crew chat",
@@ -936,7 +940,42 @@
      "Type at the bottom and tap the arrow.",
      "Press and hold a message: delete (your own), report or block the person. The gear at the top opens the crew settings."
     ],
-    "tipp": "Messages are deleted automatically after 12 months. Starting and managing crews stays under More → My crews. The chat is free."
+    "tipp": "Messages are deleted automatically after 12 months. Starting and managing crews stays under Catch log → Crew → My crews. The chat is free."
+   }
+  },
+  {
+   "id": "crew-plaetze",
+   "bereich": "crews",
+   "status": "ok",
+   "de": {
+    "titel": "Crew-Plätze: gemeinsam planen",
+    "was": "In einer Crew plant ihr zusammen, wo ihr sitzt und wohin jeder seine Ruten wirft – auf der großen Satellitenkarte statt mit Screenshots. Ein gemeinsamer Standplatz, und jedes Mitglied setzt seine eigenen Ruten 1–4 in seiner Farbe – mit denselben Angaben wie bei einem eigenen Spot.",
+    "schritte": [
+     "Spots öffnen (Fahne auf der Karte oder Session-Tab → Vorbereiten → Meine Spots) und oben auf „Crew“ wechseln – oder in der Crew unter „Gemeinsame Plätze“.",
+     "„Neuer Crew-Platz“: Namen eingeben, Gewässer suchen (die Karte springt hin), auf die Karte tippen, wo ihr sitzt (Standplatz), dann „Platz anlegen“.",
+     "Die Karte füllt den Bildschirm, unten steht „Wer wirft wohin“. „Rute 1 hinzufügen“ öffnet dasselbe Fenster wie bei einem eigenen Spot: auf die Karte tippen, wohin du wirfst – die Rute sitzt genau unter deinem Finger. Entfernung (Meter oder Wraps), Tiefe, Boden, Peilpunkt, Futterplan und Notiz eintragen, dann „Rute speichern“.",
+     "Genauer zielen: in der kleinen Karte oben rechts auf das Vergrößern-Symbol tippen – in der großen Karte oben rechts wird sie wieder klein.",
+     "Standplatz verschieben: das Crew-Symbol auf der Karte antippen (oder „Mehr anzeigen“ → „Standplatz verschieben“) und auf die neue Stelle tippen. Im Rute-Fenster geht es oben über „Standplatz“. Der Standplatz gilt für die ganze Crew.",
+     "„Mehr anzeigen“: Platz umbenennen, Notiz zum Platz (z. B. Parken), Standplatz verschieben, Platz löschen.",
+     "Eigenen Spot teilen (Pro): Spot öffnen → „Mit Crew teilen“. Die Crew sieht dann Standplatz und Futterplatz (als deine Rute 1) mit allen Angaben. Nochmal teilen aktualisiert den Platz, statt ihn doppelt anzulegen.",
+     "„Als eigenen Spot übernehmen“ legt eine Rute in deine privaten Spots – dort kannst du Fänge zuordnen. In der kostenlosen Version zählt sie zu den 3 Spots."
+    ],
+    "tipp": "Crew-Plätze sieht nur deine Crew. Verlässt du die Crew, verschwinden deine Ruten und die Plätze aus deinen Spots; gemeinsam angelegte Plätze bleiben. Chef und Admins können unpassende Ruten entfernen. Ohne Netz siehst du den zuletzt geladenen Stand. Kostenlos: alle Plätze der Crew ansehen, eigene Ruten setzen und 1 Platz selbst anlegen. Mit Pro: unbegrenzt Plätze anlegen und eigene Spots mit der Crew teilen."
+   },
+   "en": {
+    "titel": "Crew swims: plan together",
+    "was": "In a crew you plan together where you sit and where everyone casts – on the big satellite map instead of screenshots. One shared peg, and every member sets their own rods 1–4 in their colour – with the same details as one of your own swims.",
+    "schritte": [
+     "Open your swims (flag on the map or Session tab → Get ready → My spots) and switch to “Crew” at the top – or in the crew under “Shared swims”.",
+     "“New crew swim”: enter a name, search for the water (the map jumps there), tap the map where you sit (peg), then “Create swim”.",
+     "The map fills the screen, “Who casts where” is at the bottom. “Add rod 1” opens the same window as for one of your own swims: tap the map where you cast – the rod sits exactly under your finger. Enter distance (metres or wraps), depth, bottom, marker, feeding plan and note, then “Save rod”.",
+     "Aim more precisely: tap the enlarge symbol at the top right of the small map – at the top right of the large map it gets small again.",
+     "Move the peg: tap the crew symbol on the map (or “Show more” → “Move peg”) and tap the new place. In the rod window use “Peg” at the top. The peg counts for the whole crew.",
+     "“Show more”: rename the swim, note on the swim (e.g. parking), move peg, delete swim.",
+     "Share your own swim (Pro): open it → “Share with crew”. The crew then sees its peg and baited spot (as your rod 1) with all details. Sharing again updates the swim instead of creating a second one.",
+     "“Save as my own swim” puts a rod into your private swims – you can link catches there. In the free version it counts towards the 3 swims."
+    ],
+    "tipp": "Only your crew sees crew swims. If you leave the crew, your rods and the swims from your own swims disappear; swims created together stay. The chief and admins can remove unsuitable rods. Without a connection you see the last loaded state. Free: see all of the crew’s swims, set your own rods and create 1 swim yourself. With Pro: create unlimited swims and share your own swims with the crew."
    }
   },
   {
@@ -972,7 +1011,7 @@
     "titel": "Session-Planer & Touren",
     "was": "Im Session-Planer planst du Touren mit Gewässer, Termin und Wetter-Vorschau: Luftdruck beim Start mit den 3 Tagen davor, Wetter für jeden Tag und Mond beim Start. Im Kalender siehst du deine Touren, Sessions und Crew-Touren.",
     "schritte": [
-     "Mehr → Session-Planer.",
+     "Session-Tab → Session-Planer.",
      "„Tour planen“ oder einen Tag im Kalender antippen.",
      "Gewässer, Von und Bis wählen und speichern.",
      "Am Tourtag: „Session jetzt starten“."
@@ -983,7 +1022,7 @@
     "titel": "Session planner & trips",
     "was": "In the session planner you plan trips with water, dates and weather preview: pressure at the start with the 3 days before, weather for each day and moon at the start. The calendar shows your trips, sessions and crew trips.",
     "schritte": [
-     "More → Session planner.",
+     "Session tab → Session planner.",
      "“Plan trip” or tap a day in the calendar.",
      "Choose water, from and to, and save.",
      "On the day: “Start session now”."
@@ -999,7 +1038,7 @@
     "titel": "Futterrechner",
     "was": "Der Futterrechner schätzt, wie viel Boilies, Partikel und Hakenköder du für deine Session brauchst – nach Dauer, Wassertemperatur, Ruten, Futterplätzen, Gewässer, Methode und Karpfenbestand. Die Mengen kannst du in die Packliste übernehmen.",
     "schritte": [
-     "In einer Tour „Futter berechnen“ antippen (oder Mehr → Futterrechner).",
+     "In einer Tour „Futter berechnen“ antippen (oder Session-Tab → Futterrechner).",
      "Dauer, Ruten, Futterplätze und Gewässer einstellen.",
      "Mengen ansehen.",
      "„In die Packliste“ antippen."
@@ -1010,7 +1049,7 @@
     "titel": "Bait calculator",
     "was": "The bait calculator estimates how many boilies, particles and hookbaits you need for your session – by duration, water temperature, rods, baited spots, water, method and carp stock. You can add the amounts to your kit list.",
     "schritte": [
-     "Tap “Calculate bait” in a trip (or More → Bait calculator).",
+     "Tap “Calculate bait” in a trip (or Session tab → Bait calculator).",
      "Set duration, rods, baited spots and water.",
      "Look at the amounts.",
      "Tap “Add to kit list”."
@@ -1026,7 +1065,7 @@
     "titel": "Packliste",
     "was": "Wähle aus einer großen Auswahl, was du für deine Session wirklich brauchst, und hake beim Packen ab. Deine Auswahl speicherst du als Vorlage.",
     "schritte": [
-     "Mehr → Packliste.",
+     "Session-Tab → Packliste.",
      "„1. Auswählen“: antippen, was mit soll.",
      "„Packliste erstellen“.",
      "„2. Packliste“: beim Packen abhaken. „Neu packen“ entfernt alle Haken."
@@ -1037,7 +1076,7 @@
     "titel": "Kit list",
     "was": "Pick what you really need for your session from a large selection and tick it off while packing. Save your selection as a template.",
     "schritte": [
-     "More → Kit list.",
+     "Session tab → Kit list.",
      "“1. Choose”: tap what you want to take.",
      "“Create kit list”.",
      "“2. Kit list”: tick off while packing. “Pack again” clears all ticks."
@@ -1053,7 +1092,7 @@
     "titel": "Meine Scheine",
     "was": "Angelschein und Erlaubnisscheine immer dabei – als Foto mit Gültigkeit, auch ohne Netz. CarpD erinnert dich, bevor ein Schein abläuft, und der Planer warnt, wenn er zur Tour nicht mehr gilt.",
     "schritte": [
-     "Mehr → Meine Scheine → „Schein hinzufügen“.",
+     "Session-Tab → Meine Scheine → „Schein hinzufügen“.",
      "Art, Bezeichnung und Gültigkeit eintragen.",
      "„Foto des Scheins aufnehmen“."
     ],
@@ -1063,7 +1102,7 @@
     "titel": "My licences",
     "was": "Your fishing licence and permits always with you – as a photo with validity, even without signal. CarpD reminds you before a licence expires, and the planner warns you if it won’t be valid for a trip.",
     "schritte": [
-     "More → My licences → “Add licence”.",
+     "Session tab → My licences → “Add licence”.",
      "Enter type, name and validity.",
      "“Take a photo of the licence”."
     ],
@@ -1330,6 +1369,19 @@
      {
       "status": "ok",
       "de": {
+       "funktion": "„Jetzt“ im Detail (gefühlt, Böen, Feuchte, Regen)",
+       "frei": "✓",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "“Now” in detail (feels like, gusts, humidity, rain)",
+       "frei": "✓",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
        "funktion": "Wettervorhersage",
        "frei": "7 Tage",
        "pro": "14 Tage"
@@ -1345,12 +1397,12 @@
       "de": {
        "funktion": "Luftdruck",
        "frei": "24 Stunden",
-       "pro": "Trend über 3 Tage"
+       "pro": "3 Tage + Vorhersage 5 Tage"
       },
       "en": {
        "funktion": "Air pressure",
        "frei": "24 hours",
-       "pro": "3-day trend"
+       "pro": "3 days + 5-day forecast"
       }
      },
      {
@@ -1777,6 +1829,45 @@
       "en": {
        "funktion": "Crew chat with push notifications",
        "frei": "✓",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Crew-Plätze ansehen, eigene Ruten setzen",
+       "frei": "✓",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "View crew swims, set your own rods",
+       "frei": "✓",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Crew-Plätze selbst anlegen",
+       "frei": "1",
+       "pro": "unbegrenzt"
+      },
+      "en": {
+       "funktion": "Create crew swims yourself",
+       "frei": "1",
+       "pro": "unlimited"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Eigene Spots mit der Crew teilen",
+       "frei": "–",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "Share your own swims with the crew",
+       "frei": "–",
        "pro": "✓"
       }
      },
@@ -3002,11 +3093,11 @@
    ],
    "de": {
     "f": "Wie lade ich Kumpels in meine Crew ein?",
-    "a": "Als Chef oder Admin: in der Crew „Kumpels einladen“ → „Einladungs-Code erstellen“ und den Code per WhatsApp, SMS oder Mail schicken – oder vorlesen. Der Code gilt 7 Tage. Der Kumpel tippt dann Mehr → Meine Crews → „Mit Code beitreten“."
+    "a": "Als Chef oder Admin: in der Crew „Kumpels einladen“ → „Einladungs-Code erstellen“ und den Code per WhatsApp, SMS oder Mail schicken – oder vorlesen. Der Code gilt 7 Tage. Der Kumpel tippt dann Fangbuch → Crew → Meine Crews → „Mit Code beitreten“."
    },
    "en": {
     "f": "How do I invite mates to my crew?",
-    "a": "As boss or admin: in the crew tap “Invite mates” → “Create invite code” and send the code via WhatsApp, SMS or mail – or read it out. The code is valid for 7 days. Your mate then taps More → My crews → “Join with a code”."
+    "a": "As chief or admin: in the crew tap “Invite mates” → “Create invite code” and send the code via WhatsApp, SMS or mail – or read it out. The code is valid for 7 days. Your mate then taps Catch log → Crew → My crews → “Join with a code”."
    }
   },
   {
@@ -3053,8 +3144,8 @@
     "a": "Dann wird ein Admin neuer Chef – gibt es keinen, das Mitglied, das am längsten dabei ist. Ist der Chef allein, wird die Crew gelöscht."
    },
    "en": {
-    "f": "What happens if the boss leaves the crew?",
-    "a": "Then an admin becomes the new boss – if there is none, the member who has been there longest. If the boss is alone, the crew is deleted."
+    "f": "What happens if the chief leaves the crew?",
+    "a": "Then an admin becomes the new chief – if there is none, the member who has been there longest. If the chief is alone, the crew is deleted."
    }
   },
   {
@@ -3231,6 +3322,39 @@
    "en": {
     "f": "Can I hide or reorder the tiles on “Today”?",
     "a": "Yes. Scroll to the very bottom of “Today” and tap “Customise Today”. Use the arrows to move tiles such as bite index, air pressure or sun & moon, and the switch to hide them. “Reset” restores the original order. Water and “Start session” always stay at the top."
+   }
+  },
+  {
+   "id": "crew-plaetze-geheim",
+   "thema": "datenschutz",
+   "status": "ok",
+   "links": [
+    "crew-plaetze",
+    "spots"
+   ],
+   "de": {
+    "f": "Sieht meine Crew meine Spots?",
+    "a": "Nein. Deine Spots bleiben privat. Nur wenn du bei einem Spot ausdrücklich „Mit Crew teilen“ tippst, sieht diese eine Crew seinen Standplatz und Futterplatz mit allen Angaben – der Spot in deiner Liste bleibt trotzdem privat. Verlässt du die Crew, wird der geteilte Platz gelöscht. Gemeinsam geplante Plätze sieht ebenfalls nur die eigene Crew."
+   },
+   "en": {
+    "f": "Does my crew see my swims?",
+    "a": "No. Your swims stay private. Only if you explicitly tap “Share with crew” on a swim does that one crew see its peg and baited spot with all details – the swim in your list still stays private. If you leave the crew, the shared swim is deleted. Swims planned together are also only visible to your own crew."
+   }
+  },
+  {
+   "id": "crew-plaetze-pro",
+   "thema": "abo",
+   "status": "ok",
+   "links": [
+    "crew-plaetze"
+   ],
+   "de": {
+    "f": "Brauche ich Pro für Crew-Plätze?",
+    "a": "Nein. Kostenlos siehst du alle Plätze deiner Crew, setzt deine eigenen Ruten und legst 1 Platz selbst an. Mit Pro legst du unbegrenzt Plätze an und kannst deine eigenen Spots mit der Crew teilen. Eine Crew gründen geht mit Pro, beitreten kostenlos."
+   },
+   "en": {
+    "f": "Do I need Pro for crew swims?",
+    "a": "No. For free you see all of your crew’s swims, set your own rods and create 1 swim yourself. With Pro you create unlimited swims and can share your own swims with the crew. Founding a crew needs Pro, joining is free."
    }
   }
  ]
