@@ -58,6 +58,7 @@
       };
       // Englisch, wenn der Link aus einer englischen Mail kommt (&l=en)
       var en = params.get('l') === 'en';
+      var hr = params.get('l') === 'hr';
       if (en) {
         document.documentElement.lang = 'en';
         // Kopf, Links und Fußzeile auf Englisch (Links zur englischen Seite carpd.de/uk)
@@ -75,6 +76,23 @@
           testvoll: ['Sorry, already full', 'While you were confirming, the last test angler places were taken. Secure the founder price instead on carpd.de/uk – Tight Lines!'],
           fehler: ['Link invalid', 'This link has expired or has already been used. Simply sign up again on carpd.de.']
         };
+      } else if (params.get('l') === 'hr') {
+        // Kroatisch, wenn der Link aus einer kroatischen Mail kommt (&l=hr, seit 01.12.2026)
+        document.documentElement.lang = 'hr';
+        document.title = 'Potvrda – CarpD';
+        var navHr = document.querySelector('.leiste nav');
+        if (navHr) navHr.innerHTML = '<a href="hr/funkcije.html">Funkcije</a><a href="hr/cijene.html">Besplatno i Pro</a><a href="hr/#gruender">Cijena za osnivače</a>';
+        document.querySelector('.leiste .marke').setAttribute('href', 'hr/');
+        document.querySelectorAll('main a[href="index.html"]').forEach(function (l, i) { l.setAttribute('href', 'hr/'); l.textContent = i === 0 ? '← natrag na CarpD' : 'Na početnu stranicu'; });
+        var fussHr = document.querySelector('footer .breite');
+        if (fussHr) fussHr.innerHTML = '<span><strong style="color:var(--text)">Tight Lines!</strong> · <a href="hr/">carpd.de/hr</a></span><span><a href="hr/impresum.html">Impresum</a> · <a href="hr/privatnost.html">Privatnost</a></span>';
+        ergebnis = {
+          ok: ['Hvala – unutra si!', 'Tvoja e-mail adresa je potvrđena, a cijena za osnivače rezervirana. Javit ćemo ti se na pokretanju 1. 3. 2027. Tight Lines!'],
+          testok: ['Hvala – ti si tester!', 'Tvoja prijava je potvrđena. Pozivnica stiže e-mailom: za iPhone za nekoliko minuta (TestFlight), za Android u roku od 1 do 2 dana (Google Play). Pogledaj i u mapu neželjene pošte. Tight Lines!'],
+          abgemeldet: ['Odjavljen/a', 'Tvoja e-mail adresa je izbrisana. Više ti nećemo pisati.'],
+          testvoll: ['Nažalost već je puno', 'Dok si potvrđivao/la, zadnja mjesta za testere su popunjena. Umjesto toga osiguraj cijenu za osnivače na carpd.de/hr – Tight Lines!'],
+          fehler: ['Poveznica nije važeća', 'Ova poveznica je istekla ili je već iskorištena. Jednostavno se ponovno upiši na carpd.de/hr.']
+        };
       } else {
         ergebnis.ok = ['Danke – du bist dabei!', 'Deine E-Mail-Adresse ist bestätigt und dein Gründerpreis reserviert. Wir schreiben dir zum Start am 01.03.2027. Tight Lines!'];
       }
@@ -86,15 +104,19 @@
         if (nr && (s === 'ok' || s === 'testok')) {
           var n = document.createElement('p');
           n.className = 'gruender-nr';
-          n.innerHTML = (en ? 'Founder no. ' : 'Gründer Nr. ') + '<b></b>';
+          n.innerHTML = (hr ? 'Osnivač br. ' : en ? 'Founder no. ' : 'Gründer Nr. ') + '<b></b>';
           n.querySelector('b').textContent = nr;
           text.parentNode.insertBefore(n, text.nextSibling);
         }
         // iPhone und Einladungen laufen: App gleich hier holen (der Link führt auch zu TestFlight selbst)
         if (s === 'testok' && app === 'iphone') {
-          text.textContent = en ? 'Your sign-up is confirmed. Get CarpD on your iPhone now:' : 'Deine Anmeldung ist bestätigt. Hol dir CarpD jetzt auf dein iPhone:';
+          text.textContent = hr ? 'Tvoja prijava je potvrđena. Preuzmi CarpD sada na svoj iPhone:' : en ? 'Your sign-up is confirmed. Get CarpD on your iPhone now:' : 'Deine Anmeldung ist bestätigt. Hol dir CarpD jetzt auf dein iPhone:';
           var kasten = document.createElement('div');
-          kasten.innerHTML = en
+          kasten.innerHTML = hr
+            ? '<ol><li>Dodirni gumb i instaliraj <b>TestFlight</b> (besplatno, od Applea).</li><li>Zatim ponovno dodirni gumb, pa „Prihvati” i „Instaliraj”.</li></ol>' +
+              '<p><a class="knopf" href="https://testflight.apple.com/join/cXWdhEvS" rel="noopener">Instaliraj CarpD na iPhone</a></p>' +
+              '<p class="klein">Upravo si na računalu? Poveznica je i u e-mailu koji si upravo dobio/la (po potrebi pogledaj u neželjenu poštu). Otvori je na iPhoneu.</p>'
+            : en
             ? '<ol><li>Tap the button and install <b>TestFlight</b> (free, by Apple).</li><li>Then tap the button again, then “Accept” and “Install”.</li></ol>' +
               '<p><a class="knopf" href="https://testflight.apple.com/join/cXWdhEvS" rel="noopener">Install CarpD on your iPhone</a></p>' +
               '<p class="klein">On a computer right now? The link is also in the email you just received (check your spam folder if needed). Open it on your iPhone.</p>'
@@ -109,7 +131,12 @@
 
       // Aus der Mail kommt man mit ?b= / ?tb= (bestätigen) bzw. ?x= / ?tx= (abmelden) hierher.
       // Erst der Knopfdruck ruft den Server – so können Mail-Prüfprogramme nichts auslösen.
-      var frage = en ? {
+      var frage = hr ? {
+        b: ['Skoro gotovo!', 'Potvrdi jednim klikom da rezerviraš svoju cijenu za osnivače.', 'Potvrdi sada'],
+        tb: ['Skoro gotovo!', 'Potvrdi svoju prijavu za testera jednim klikom.', 'Potvrdi sada'],
+        x: ['Odjava', 'Klikni gumb i izbrisat ćemo tvoju e-mail adresu s liste čekanja. Imaj na umu: time propadaju i tvoja cijena za osnivače i kod osnivača – osim ako si ga već upisao/la u aplikaciji.', 'Odjavi se sada'],
+        tx: ['Odjava', 'Klikni gumb i izbrisat ćemo tvoju prijavu za testera. Imaj na umu: time propadaju i tvoje mjesto testera, besplatna godina CarpD Pro i kod osnivača – osim ako te aplikacija već prepoznaje kao testera.', 'Odjavi se sada']
+      } : en ? {
         b: ['Almost done!', 'Confirm with one click to reserve your founder price.', 'Confirm now'],
         tb: ['Almost done!', 'Confirm your test angler sign-up with one click.', 'Confirm now'],
         x: ['Unsubscribe', 'Click the button and we will delete your email address from the waiting list. Please note: this also cancels your founder price and your founder code – unless you have already entered it in the app.', 'Unsubscribe now'],
@@ -133,14 +160,14 @@
         knopf.hidden = false;
         knopf.addEventListener('click', function () {
           knopf.disabled = true;
-          meldung.textContent = en ? 'One moment …' : 'Einen Moment …';
+          meldung.textContent = hr ? 'Trenutak …' : en ? 'One moment …' : 'Einen Moment …';
           fetch('https://pajfamucnxdhnhrekykr.supabase.co/functions/v1/warteliste', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ aktion: aktion, token: token })
           }).then(function (r) { return r.json(); })
             .then(function (d) { zeigeErgebnis(d.s, d.nr, d.app); })
             .catch(function () {
-              meldung.textContent = en ? 'No connection. Please try again in a moment.' : 'Keine Verbindung. Bitte versuch es gleich noch einmal.';
+              meldung.textContent = hr ? 'Nema veze. Molimo pokušaj ponovno za trenutak.' : en ? 'No connection. Please try again in a moment.' : 'Keine Verbindung. Bitte versuch es gleich noch einmal.';
               knopf.disabled = false;
             });
         });
