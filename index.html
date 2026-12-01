@@ -313,7 +313,8 @@
       transition: transform var(--druck) var(--ease-out), border-color 150ms ease, color 150ms ease, background-color 150ms ease; }
     .handy-wahl input:checked + span { border-color: var(--oliv); color: var(--oliv-hell); background: var(--schein); }
     .handy-wahl input:focus-visible + span { outline: 2px solid var(--oliv-hell); outline-offset: 2px; }
-    .android-hinweis { display: none; font-size: 15px; color: var(--schilf); margin: 0; }
+    .android-hinweis { display: none; font-size: 16px; line-height: 1.4; color: var(--text); margin: 0; padding: 12px 14px; border-left: 4px solid var(--oliv); background: var(--schein-stark); border-radius: 10px; }
+    .android-hinweis b { color: var(--oliv-hell); }
     .android-hinweis.an { display: block; animation: einblenden 200ms var(--ease-out); }
     .zustimmung { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--schilf); cursor: pointer; }
     .zustimmung input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--oliv); }
@@ -713,7 +714,7 @@
                 <label><input type="radio" name="handy" value="android"><span>Android</span></label>
               </div>
             </fieldset>
-            <p class="android-hinweis" id="testHinweis">Android: Bitte die E-Mail deines Google-Kontos angeben (meist @gmail.com). Nur damit kann Google dich für den Test freischalten.</p>
+            <p class="android-hinweis" id="testHinweis"><b>Wichtig bei Android:</b> Gib oben die E-Mail an, mit der du im <b>Play Store</b> angemeldet bist (meist @gmail.com). Nur mit dieser Adresse kann Google dich für den Test freischalten. Du findest sie im Play Store, wenn du oben rechts auf dein Profilbild tippst.</p>
             <label class="zustimmung"><input type="checkbox" name="zustimmung"><span>Ich habe die <a href="datenschutz.html#testangler">Datenschutzerklärung</a> gelesen und bin einverstanden, dass ihr mich zur Testphase und zu meinem Gratisjahr und Gründerpreis per Mail kontaktiert (Abmelden jederzeit).</span></label>
             <input type="text" name="firma" tabindex="-1" autocomplete="off" class="falle" aria-hidden="true">
             <button class="knopf" type="submit">Jetzt als Testangler melden</button>
@@ -825,6 +826,12 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return meldung(m, 'Bitte prüf deine E-Mail-Adresse.');
         if (!handy) return meldung(m, 'Bitte wähl aus: iPhone oder Android.');
         if (!f.zustimmung.checked) return meldung(m, 'Bitte setz noch das Häkchen beim Datenschutz.');
+        // Android mit einer Adresse, die kein Gmail ist: einmal nachfragen – Google schaltet nur die Adresse des Google-Kontos frei
+        // (Testangler 01.12.2026 mit web.de/t-online kamen nicht in die App). Zweiter Tipp mit derselben Adresse = bestätigt.
+        if (handy === 'android' && !/@(gmail|googlemail)\.com$/i.test(email) && f.dataset.gefragt !== email) {
+          f.dataset.gefragt = email;
+          return meldung(m, 'Bist du im Play Store wirklich mit ' + email + ' angemeldet? Google schaltet dich nur mit der Adresse deines Google-Kontos frei (meist @gmail.com) – sonst kommt die Einladung nie an. Passt die Adresse, tipp einfach nochmal auf den Knopf. Sonst trag oben deine Google-Adresse ein.');
+        }
         if (VORSCHAU) return meldung(m, VORSCHAU_TEXT, true);
         var b = f.querySelector('button'); b.disabled = true; m.className = 'meldung'; m.textContent = 'Einen Moment …';
         fetch(ADRESSE, {
