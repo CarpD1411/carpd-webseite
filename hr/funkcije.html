@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funkcije aplikacije za šaranolov CarpD – dnevnik ulova, indeks zagriza, zapisnik griza</title>
+  <meta name="description" content="Sve funkcije CarpD-a detaljno objašnjene: karta voda, indeks zagriza, trend tlaka zraka, sesija sa zapisnikom griza, ulov u sekundama, dnevnik ulova, spotovi, ture, ekipe, crveno svjetlo i još mnogo toga.">
+  <meta property="og:title" content="CarpD – sve funkcije objašnjene">
+  <meta property="og:description" content="Aplikacija samo za šaranolov – što može i kako ti pomaže na vodi.">
+  <meta property="og:image" content="https://carpd.de/vorschau.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://carpd.de/hr/funkcije.html">
+  <link rel="canonical" href="https://carpd.de/hr/funkcije.html">
+  <link rel="alternate" hreflang="de" href="https://carpd.de/funktionen.html">
+  <link rel="alternate" hreflang="en-GB" href="https://carpd.de/uk/features.html">
+  <link rel="alternate" hreflang="hr" href="https://carpd.de/hr/funkcije.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="hr_HR">
+  <meta property="og:site_name" content="CarpD">
+  <meta name="twitter:card" content="summary_large_image">
+  <!--VORSCHAU-NOINDEX-->
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../seite.css">
+  <link rel="stylesheet" href="../marke.css">
+  <!-- KROATISCHE Fassung von ../funktionen.html (01.12.2026). Bei Änderungen dort auch hier und in ../uk/features.html anpassen. -->
+</head>
+<body>
+  <header class="leiste">
+    <div class="breite">
+      <a class="marke" href="index.html"><img src="../logo.svg" alt="" width="34" height="34"><span>Carp<span class="d">D</span></span></a>
+      <nav>
+        <a class="aktiv" href="funkcije.html">Funkcije</a>
+        <a href="cijene.html">Besplatno i Pro</a>
+        <a href="index.html#crews">Ekipe</a>
+        <button class="mond" type="button" data-rotlicht aria-pressed="false" title="Crveno svjetlo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Crveno svjetlo</span></button>
+        <a class="knopf klein" href="index.html#test">Postani tester</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="kopf">
+      <div class="breite">
+        <span class="plakette"><i></i> Samo za šaranolov</span>
+        <h1>Sve što Carp<span class="d">D</span> može.</h1>
+        <p>Detaljno objašnjeno – onako kako ga koristiš na vodi. Uz svaku funkciju piše je li besplatna ili treba Pro. <a href="cijene.html">Pregled: besplatno i Pro</a></p>
+        <div class="inhalt" style="justify-content:center">
+          <a href="#heute">Danas</a><a href="#karte">Karta</a><a href="#wetter">Vrijeme i indeks zagriza</a><a href="#session">Sesija</a><a href="#fang">Ulov i fotografija</a><a href="#fangbuch">Dnevnik</a><a href="#spots">Spotovi</a><a href="#planer">Planer</a><a href="#crews">Ekipe</a><a href="#nacht">Noć</a><a href="#daten">Podaci i račun</a><a href="#einstellungen">Postavke</a>
+        </div>
+      </div>
+    </div>
+
+    <section style="padding-top:10px">
+      <div class="breite schmal">
+
+        <div class="bereich" id="heute">
+          <p class="unter">Kartica „Danas”</p>
+          <h2>Stigni i odmah znaj što se događa</h2>
+          <p>CarpD preko tvoje lokacije prepoznaje najbližu vodu i bez ijednog dodira pokazuje što se upravo događa: temperaturu, oblake, kišu, vjetar sa smjerom, tlak zraka s trendom, indeks zagriza, temperaturu vode, vremena sunca i mjeseca. Nisi na vodi? Možeš odabrati bilo koju drugu vodu – na primjer da kod kuće provjeriš isplati li se vožnja za vikend.</p>
+          <ul>
+            <li><b>Sljedeća tura</b> na vrhu stranice ako si je isplanirao/la – s odbrojavanjem i tko je iz ekipe tada također na vodi.</li>
+            <li><b>Dodirni „Sada”</b> <span class="marke-frei">BESPLATNO</span>: osjećaj temperature, udari vjetra, vlažnost zraka i vjerojatnost kiše u sljedećim satima.</li>
+            <li><b>Povuci prema dolje</b> i sve se ponovno učita. Vrijeme se pamti 30 minuta kako bi bilo brzo dostupno i uz slabu mrežu.</li>
+            <li><b>Widget „CarpD Danas”</b> za početni zaslon u tri veličine: mali s vodom, trendom tlaka i vjetrom, srednji uz to sa suncem i mjesecom, veliki dodatno sa sljedećih 12 sati i krivuljom tlaka. <span class="marke-frei">BESPLATNO</span></li>
+          </ul>
+          <img class="bild-handy" src="../bilder/hr/heute.jpg" alt="CarpD zaslon Danas s vremenom, vjetrom i indeksom zagriza" width="414" height="900" loading="lazy">
+        </div>
+
+        <div class="bereich" id="karte">
+          <p class="unter">Kartica „Karta”</p>
+          <h2>479.000 voda u 13 zemalja – i bez mreže</h2>
+          <p>Jezera, ribnjaci, šljunčare, rijeke i kanali iz OpenStreetMapa, na satelitskoj karti Applea odnosno Googlea. Podaci o vodama nalaze se u aplikaciji – karta dakle radi i ondje gdje mobitel nema signala. Njemačka, Austrija, Švicarska, Francuska, Italija, Hrvatska, Slovenija, Češka, Slovačka, Poljska, Mađarska, Velika Britanija i Irska.</p>
+          <ul>
+            <li><b>Pretraga</b> po imenu vode ili mjesta, uz popis voda u isječku karte, poredan po udaljenosti.</li>
+            <li><b>Dodirni vodu</b> i otvaraju se detalji: vrijeme, tlak zraka, indeks zagriza, mjesec, sunce – te „Pokreni sesiju” i „Navigiraj”.</li>
+            <li><b>Vlastite vode</b> upiši ako tvoje jezero nedostaje ili se drukčije zove; uz to fotografije vode.</li>
+            <li><b>Napomena:</b> podaci o vodama daju se bez jamstva – uvijek vrijedi ribolovna dozvola.</li>
+          </ul>
+          <p>Besplatna je karta tvoje matične zemlje zajedno s pograničnim vodama <span class="marke-frei">BESPLATNO</span>, svih 13 zemalja dostupno je s Pro <span class="marke-pro">PRO</span>.</p>
+        </div>
+
+        <div class="bereich" id="wetter">
+          <p class="unter">Vrijeme, tlak zraka, indeks zagriza</p>
+          <h2>Brojke o kojima šaranaši pričaju desetljećima</h2>
+          <p>Vremenski podaci dolaze od Open-Meteo, po satima i za zadnja tri dana – iz toga CarpD izračunava trend tlaka zraka.</p>
+          <ul>
+            <li><b>Trend tlaka zraka</b> s promjenom u hPa za 24 i 3 sata: raste, pada, stabilan <span class="marke-frei">BESPLATNO</span>. S Pro krivulja za 3 dana i <b>prognoza za 5 dana</b> s izgledom, na primjer „raste do pet 09:00 na 1039 hPa (+9)” <span class="marke-pro">PRO</span>.</li>
+            <li><b>Vjetar</b> sa strelicom smjera i – kad odrediš svoju obalu – „vjetar prema obali” ili „vjetar od obale”.</li>
+            <li><b>Prognoza vremena</b> po satima za 24 sata i po danima za 7 dana <span class="marke-frei">BESPLATNO</span> ili 14 dana <span class="marke-pro">PRO</span>.</li>
+            <li><b>Temperatura vode</b> <span class="marke-pro">PRO</span>: procijenjena iz temperature zraka zadnjih tjedana, ovisno o veličini vode – sa savjetom o količini hrane.</li>
+            <li><b>Voda sa satelita</b> <span class="marke-pro">PRO</span>: mutnoća i alge za jezera od 1,3 ha sa snimaka EU satelita Sentinel-2 – bez prijenosa tvoje lokacije.</li>
+            <li><b>Struja i vodostaj</b> <span class="marke-frei">BESPLATNO</span>: na rijekama procijenjena struja u usporedbi s uobičajenom, na njemačkim saveznim plovnim putovima i vodostaj najbliže mjerne postaje.</li>
+            <li><b>Indeks zagriza</b>: broj od 0 do 100 iz trenda tlaka zraka, vjetra, naoblake, temperature, doba dana i mjeseca. Besplatno vidiš vrijednost za sada <span class="marke-frei">BESPLATNO</span>; s Pro najbolje vrijeme u sljedeća 24 sata s obrazloženjem, na primjer „od 23 sata, 6 sati – tlak polako pada, noć” <span class="marke-pro">PRO</span>. Iskreno: to je procjena prema pravilima iz iskustva, a ne jamstvo. S vremenom indeks uči iz ulova koje svi ribolovci anonimno dijele.</li>
+            <li><b>Sunce i mjesec</b>: izlazak i zalazak, mjesečeva mijena, izlazak i zalazak mjeseca.</li>
+          </ul>
+          <img class="bild-handy" src="../bilder/hr/luftdruck.jpg" alt="CarpD: tlak zraka 1030 hPa s krivuljom zadnja 3 dana i prognozom za 5 dana, izgled „raste do ned 09:00 na 1040 hPa” (primjer)" width="414" height="900" loading="lazy">
+        </div>
+
+        <div class="bereich" id="session">
+          <p class="unter">Kartica „Sesija”</p>
+          <h2>Zapisnik griza jednim palcem</h2>
+          <p>„Pokreni sesiju” predlaže najbližu vodu. Imenuješ štapove, upišeš mamac i spot – gotovo. Od sada sat teče, a za svaki štap postoje tri velika gumba: <b>Ulov</b> (griz), <b>Promašaj</b>, <b>Izgubljena</b>. Svaki dodir sprema vrijeme i vremenske uvjete u tom trenutku. Šest sekundi možeš poništiti dodir – ako je palac noću bio prebrz.</p>
+          <ul>
+            <li><b>Vremenska crta</b> svih grizova i ulova u sesiji, najnoviji na vrhu.</li>
+            <li><b>Redak s indeksom zagriza</b> s najboljim vremenom noći, i bez mreže iz zapamćene prognoze.</li>
+            <li><b>Podsjetnik za dohranu</b> nakon griza, ako koristiš kalkulator hrane.</li>
+            <li><b>Završi sesiju</b> sa sažetkom – a ako je zaboraviš završiti, CarpD predlaže vjerojatno vrijeme kraja.</li>
+            <li>2 štapa <span class="marke-frei">BESPLATNO</span>, 4 štapa <span class="marke-pro">PRO</span>. Naknadno upisivanje cijelih sesija <span class="marke-pro">PRO</span>.</li>
+          </ul>
+          <img class="bild-handy" src="../bilder/hr/session.jpg" alt="CarpD sesija s tri štapa i gumbima Ulov, Promašaj i Izgubljena (primjer)" width="414" height="900" loading="lazy">
+        </div>
+
+        <div class="bereich" id="fang">
+          <p class="unter">Upis ulova i fotografija ulova</p>
+          <h2>Riba je na podlozi – deset sekundi kasnije je u dnevniku</h2>
+          <p>Težina s velikim gumbima plus i minus (kg ili lb), dodirni vrstu (ogledalac, ljuskaš, linijaš, golać, amur, ostalo), štap, mamac, montažu, bilješku. Vrijeme, mjesto i vremenske uvjete CarpD sprema automatski – ako ulov pripada zadnjem grizu, štap je već unaprijed odabran. Upisivanje je uvijek bez ograničenja, u obje verzije.</p>
+          <ul>
+            <li><b>Fotografija ulova sa samookidačem</b> <span class="marke-pro">PRO</span>: odbrojavanje 3, 5 ili 10 sekundi sa zvučnim signalom, zatim serija fotografija – ti izabereš najbolju. Bez Pro fotografiraš bez odbrojavanja.</li>
+            <li><b>Dijeljenje</b> kao slika s malim CarpD vodenim žigom <span class="marke-frei">BESPLATNO</span>; s Pro vodeni žig možeš isključiti <span class="marke-pro">PRO</span>.</li>
+            <li><b>Vidljivost</b> za svaki ulov: privatno (zadano), anonimno za statistiku ili u ekipi. Tvoja točna lokacija nikad ne napušta mobitel.</li>
+            <li><b>Naknadni upis</b>: ulov za prošlu sesiju možeš dodati u bilo kojem trenutku, s fotografijom iz aplikacije Fotografije – 10 ulova <span class="marke-frei">BESPLATNO</span>, neograničeno <span class="marke-pro">PRO</span>.</li>
+          </ul>
+        </div>
+
+        <div class="bereich" id="fangbuch">
+          <p class="unter">Kartica „Dnevnik”</p>
+          <h2>Tvoj dnevnik ulova, tvoja statistika, tvoj pregled godine</h2>
+          <p>Svi ulovi po mjesecima, s fotografijom, težinom, vrstom, vodom, mamcem i vremenskim uvjetima pri ulovu. Filtar po godini, vodi i vrsti. Uz to pregled sesija s trajanjem, ulovima i grizovima.</p>
+          <ul>
+            <li><b>Dnevnik ulova</b>: svi ulovi vidljivi, detalji zadnjih 30 dana <span class="marke-frei">BESPLATNO</span>, svi detalji <span class="marke-pro">PRO</span>.</li>
+            <li><b>Jednostavna statistika</b> <span class="marke-frei">BESPLATNO</span>: ulovi, sesije, najveća riba s fotografijom.</li>
+            <li><b>Detaljna statistika</b> <span class="marke-pro">PRO</span>: ulovi po mamcu i montaži, prema trendu tlaka zraka, prema dobu dana, prema temperaturi vode, prema vjetru prema obali. Vidiš što kod tebe stvarno lovi.</li>
+            <li><b>Pregled godine</b> <span class="marke-frei">BESPLATNO</span>: šarani godine, ukupna težina, sati na vodi, omiljeni mamac, najbolji mjesec, najbolje doba dana – kao slika za dijeljenje.</li>
+            <li><b>Profil</b> s rekordima, imenom i fotografijom – sve dobrovoljno, ostaje na mobitelu.</li>
+          </ul>
+          <img class="bild-handy" src="../bilder/hr/dnevnik.jpg" alt="CarpD dnevnik ulova s fotografijama, težinom i vrstom (primjer)" width="414" height="900" loading="lazy">
+        </div>
+
+        <div class="bereich" id="spots">
+          <p class="unter">Moji spotovi</p>
+          <h2>Svako mjesto s dubinom, dnom i namotajima</h2>
+          <p>Za svaku vodu tvoji spotovi: pozicija i mjesto hranjenja na satelitskoj karti (CarpD mjeri udaljenost između njih i po želji je preuzima), dubina, vrsta dna (mulj, šljunak, školjke …), udaljenost u metrima ili namotajima s duljinom tvog štapa (9 do 13 ft), orijentir, plan hranjenja i bilješka. Kartu možeš povećati na cijeli zaslon – tada poziciju i mjesto hranjenja dodirneš točno tamo gdje pripadaju. Na velikoj karti tvoji spotovi pojavljuju se čim dovoljno približiš – samo na tvom mobitelu. CarpD ti pokazuje koliko si riba ulovio/la na kojem spotu. Pri pokretanju sesije za svaki štap odabireš spot – tako dnevnik kasnije zna gdje je što bilo.</p>
+          <p>3 spota <span class="marke-frei">BESPLATNO</span>, neograničeno <span class="marke-pro">PRO</span>. Tvoji spotovi ostaju privatni – dijeli se samo ono što sam/a podijeliš sa svojom ekipom. Podijeli spot s ekipom <span class="marke-pro">PRO</span>: ondje postaje mjesto ekipe.</p>
+        </div>
+
+        <div class="bereich" id="planer">
+          <p class="unter">Kartica „Sesija” → Priprema – i tijekom sesije</p>
+          <h2>Ture, kalendar, popis za pakiranje, kalkulator hrane, dozvole</h2>
+          <ul>
+            <li><b>Planiranje tura</b>: voda, datum, vrijeme, trajanje – s prognozom vremena za taj dan čim je dostupna. 1 tura <span class="marke-frei">BESPLATNO</span>, neograničeno <span class="marke-pro">PRO</span>.</li>
+            <li><b>Kalendar s mjesečnim prikazom</b> <span class="marke-pro">PRO</span>: tvoje ture, dosadašnje sesije i ture tvoje ekipe na prvi pogled.</li>
+            <li><b>Podsjetnici</b> <span class="marke-pro">PRO</span>: večer prije (voda, vrijeme početka, popis za pakiranje) i 2 sata prije početka. Uz to provjera dozvola: upozorenje ako dozvola istječe prije ture.</li>
+            <li><b>Popis za pakiranje</b> <span class="marke-frei">BESPLATNO</span> za odkvačiti s napretkom; više predložaka (dnevna sesija, 48 sati, zima …) <span class="marke-pro">PRO</span>.</li>
+            <li><b>Kalkulator hrane</b>: koliko boilija i partikla za ovu turu? Procjene prema temperaturi vode, danima i štapovima, raspodjela na prvu večer, dohranu i rezervu – i uči iz tvog odgovora na „Koliko je ostalo?”. Isprobaj jednom <span class="marke-frei">BESPLATNO</span>, zatim <span class="marke-pro">PRO</span>.</li>
+            <li><b>Moje dozvole</b>: ribolovna iskaznica i dozvole s fotografijom i datumom isteka. 1 dozvola <span class="marke-frei">BESPLATNO</span>, više s podsjetnikom prije isteka <span class="marke-pro">PRO</span>. Fotografija ne zamjenjuje original – pri kontroli vrijedi prava dozvola.</li>
+          </ul>
+        </div>
+
+        <div class="bereich" id="crews">
+          <p class="unter">Zajednica</p>
+          <h2>Ekipe: tvoji prijatelji, nitko drugi</h2>
+          <p>Ekipa je zatvorena grupa do 20 ljudi. Samo članovi vide ulove – ništa nije javno. Za svaki ulov odlučuješ hoće li se i kada pojaviti u ekipi: odmah, nakon kraja sesije (zadano) ili 3, 7 ili 14 dana kasnije. Tako nitko ne zna gdje upravo sjediš.</p>
+          <ul>
+            <li><b>Feed ekipe</b> u dnevniku: fotografije, težina, daj „Tight Lines”.</li>
+            <li><b>Mjesta ekipe</b>: planirajte zajedno tko kamo baca. Zajednička pozicija na satelitskoj karti (i na cijelom zaslonu), svatko postavlja svoje štapove 1 do 4 u svojoj boji – dodirni gdje štap treba ležati, CarpD mjeri metre. Uz to dubina, dno, orijentir i plan hranjenja kao kod vlastitog spota. Postavljanje štapova i pregled svih mjesta <span class="marke-frei">BESPLATNO</span>, 1 mjesto sam/a stvoriti <span class="marke-frei">BESPLATNO</span>, neograničeno <span class="marke-pro">PRO</span>. Bez mreže vidiš zadnje stanje. Ako netko napusti ekipu, nestaju njegovi štapovi i mjesta iz njegovih spotova.</li>
+            <li><b>Chat ekipe</b> <span class="marke-frei">BESPLATNO</span>: piši poruke, podijeljeni ulovi pojavljuju se izravno u razgovoru. Obavijesti na mobitel, svaku ekipu možeš zasebno utišati. Poruke se brišu nakon 12 mjeseci.</li>
+            <li><b>Widget „CarpD Crew”</b> <span class="marke-frei">BESPLATNO</span>: najnoviji ulovi tvojih ekipa s fotografijom i nove poruke na početnom zaslonu.</li>
+            <li><b>Zaštita fotografije</b> <span class="marke-pro">PRO</span>: zamuti pozadinu da nitko ne prepozna spot na obali. Podaci o lokaciji uvijek se uklanjaju iz fotografije.</li>
+            <li><b>Pridruživanje</b> poveznicom pozivnice <span class="marke-frei">BESPLATNO</span>, osnivanje i upravljanje <span class="marke-pro">PRO</span>. Pozvani dobivaju 1 mjesec Pro za isprobavanje.</li>
+            <li>Dijeljenje ulova: 3 mjesečno <span class="marke-frei">BESPLATNO</span>, neograničeno <span class="marke-pro">PRO</span>. Prikaz vlastitih tura u ekipi <span class="marke-pro">PRO</span>.</li>
+            <li>Treba račun (Apple, Google ili kod e-mailom). Drugi vide samo nadimak i profilnu sliku – tvoje pravo ime samo ako to dopustiš.</li>
+          </ul>
+          <img class="bild-handy" src="../bilder/hr/crew-plaetze.jpg" alt="CarpD mjesto ekipe „Westufer”: zajednička pozicija i dva štapa s udaljenošću na satelitskoj karti (primjer)" width="414" height="900" loading="lazy">
+        </div>
+
+        <div class="bereich" id="nacht">
+          <p class="unter">Za noć</p>
+          <h2>Crveno svjetlo, veliki gumbi, upozorenja</h2>
+          <ul>
+            <li><b>Način rada s crvenim svjetlom</b>: cijela aplikacija crveno na crnom, i karta i fotografije zatamnjene. Isključeno, automatski noću (od zalaska do izlaska sunca) ili uvijek uključeno – jednim dodirom gore desno.</li>
+            <li><b>Veliki gumbi</b>, malo tipkanja, velike brojke – za mokre ruke i umorne oči.</li>
+            <li><b>Upozorenje na grmljavinu i oluju</b> <span class="marke-frei">BESPLATNO</span>: sat vremena unaprijed na mobitel – karbonski štapovi provode struju. U sesiji vrijedi za tvoju vodu, inače za tvoju lokaciju.</li>
+            <li><b>Obavijesti</b> <span class="marke-pro">PRO</span>: nagla promjena tlaka (4 hPa u 6 sati), kiša 30 minuta unaprijed, izlazak i zalazak sunca, dohrana. Svaku obavijest možeš zasebno uključiti i isključiti.</li>
+          </ul>
+          <img class="bild-handy" src="../bilder/hr/rotlicht.jpg" alt="CarpD sesija u načinu rada s crvenim svjetlom" width="414" height="900" loading="lazy">
+        </div>
+
+        <div class="bereich" id="daten">
+          <p class="unter">Podaci i račun</p>
+          <h2>Sve ostaje na tvom mobitelu – osim ako ne želiš drukčije</h2>
+          <ul>
+            <li><b>Račun nije potreban.</b> Ulovi, sesije, spotovi i fotografije spremaju se lokalno na mobitelu. Sve radi offline; ako pri upisu nedostaju vremenski podaci, CarpD ih učita kasnije.</li>
+            <li><b>Sigurnosna kopija kao datoteka</b> <span class="marke-frei">BESPLATNO</span>: jedna datoteka sa svime, i s fotografijama – u iCloud Drive, Google Drive ili AirDropom na novi mobitel. CarpD te podsjeti nakon 30 dana bez sigurnosne kopije.</li>
+            <li><b>Spremanje u oblak</b> <span class="marke-pro">PRO</span>: automatski nakon svake sesije, s fotografijama, prenosivo na novi mobitel. Server u Frankfurtu.</li>
+            <li><b>Anonimno dijeljenje</b> <span class="marke-frei">BESPLATNO</span>, dobrovoljno: voda, datum, sat, vrsta, težina, mamac i vrijeme – nikad tvoje ime, nikad tvoj spot, nikad fotografije. Iz toga nastaje statistika voda i bolji indeks zagriza za sve.</li>
+            <li><b>Račun</b> (Apple, Google ili kod e-mailom) samo za ekipe i spremanje u oblak. Brisanje u bilo kojem trenutku u aplikaciji.</li>
+          </ul>
+        </div>
+
+        <div class="bereich" id="einstellungen">
+          <p class="unter">Postavke</p>
+          <h2>Tvoj jezik, tvoje jedinice</h2>
+          <ul>
+            <li><b>10 jezika</b>: njemački, engleski, francuski, talijanski, hrvatski, slovenski, češki, slovački, poljski, mađarski.</li>
+            <li><b>Jedinice</b>: kg ili lb, metri ili stope, °C ili °F, km/h ili mph.</li>
+            <li><b>Izgled</b>: tamni, svijetli ili kao mobitel – plus crveno svjetlo.</li>
+            <li><b>Obavijesti</b> zasebno podesive, „samo u sesiji” ili „uvijek”.</li>
+            <li><b>Povratne informacije</b> izravno iz aplikacije – s već upisanom verzijom i modelom mobitela.</li>
+          </ul>
+        </div>
+
+        <div class="aufruf">
+          <h2>Koliko to košta?</h2>
+          <p class="neben">Sve za vodu je besplatno. Pro: 49,99 € godišnje ili 5,99 € mjesečno, 1 mjesec besplatno.</p>
+          <a class="knopf" href="cijene.html">Usporedi besplatno i Pro</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="breite">
+      <span><strong style="color:var(--text)">Tight Lines!</strong> · <a href="index.html">Početna</a> · <a href="cijene.html">Besplatno i Pro</a> · Podaci o vodama © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap suradnici</a> · Pretraga mjesta: <a href="https://www.geoapify.com/">Powered by Geoapify</a></span>
+      <span><a href="impresum.html">Impresum</a> · <a href="privatnost.html">Privatnost</a> · <a href="uvjeti.html">Uvjeti korištenja</a></span>
+    </div>
+  </footer>
+  <script src="../rotlicht.js"></script>
+<script src="../zaehler.js" defer></script>
+</body>
+</html>

@@ -169,6 +169,8 @@ footer a { color: var(--neben); }
   .preise { grid-template-columns: 1fr; }
   .tabelle th, .tabelle td { padding: 11px 10px; font-size: 15px; }
   .tabelle td:first-child { width: 46%; }
+  /* Lange Wörter („Wasserzeichen abschaltbar“, „neograničeno“) dürfen umbrechen – sonst wird die Seite auf 360 px zu breit (01.12.2026) */
+  .tabelle th, .tabelle td { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
 }
 @media (max-width: 520px) {
   body { font-size: 17px; }
