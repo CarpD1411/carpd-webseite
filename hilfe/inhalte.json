@@ -1,5 +1,5 @@
 {
- "version": "2026-11-30",
+ "version": "2026-12-01",
  "kontakt": "info@carpd.de",
  "hinweis": "Zentrale Hilfe-Texte für carpd.de/hilfe und später die App. Nur Einträge mit status \"ok\" werden angezeigt und vom Assistenten benutzt.",
  "bereiche": [
@@ -957,10 +957,10 @@
      "Genauer zielen: in der kleinen Karte oben rechts auf das Vergrößern-Symbol tippen – in der großen Karte oben rechts wird sie wieder klein.",
      "Standplatz verschieben: das Crew-Symbol auf der Karte antippen (oder „Mehr anzeigen“ → „Standplatz verschieben“) und auf die neue Stelle tippen. Im Rute-Fenster geht es oben über „Standplatz“. Der Standplatz gilt für die ganze Crew.",
      "„Mehr anzeigen“: Platz umbenennen, Notiz zum Platz (z. B. Parken), Standplatz verschieben, Platz löschen.",
-     "Eigenen Spot teilen: Spot öffnen → „Mit Crew teilen“. Die Crew sieht dann Standplatz und Futterplatz (als deine Rute 1) mit allen Angaben. Nochmal teilen aktualisiert den Platz, statt ihn doppelt anzulegen.",
+     "Eigenen Spot teilen (Pro): Spot öffnen → „Mit Crew teilen“. Die Crew sieht dann Standplatz und Futterplatz (als deine Rute 1) mit allen Angaben. Nochmal teilen aktualisiert den Platz, statt ihn doppelt anzulegen.",
      "„Als eigenen Spot übernehmen“ legt eine Rute in deine privaten Spots – dort kannst du Fänge zuordnen. In der kostenlosen Version zählt sie zu den 3 Spots."
     ],
-    "tipp": "Crew-Plätze sieht nur deine Crew. Verlässt du die Crew, verschwinden deine Ruten und die Plätze aus deinen Spots; gemeinsam angelegte Plätze bleiben. Chef und Admins können unpassende Ruten entfernen. Ohne Netz siehst du den zuletzt geladenen Stand."
+    "tipp": "Crew-Plätze sieht nur deine Crew. Verlässt du die Crew, verschwinden deine Ruten und die Plätze aus deinen Spots; gemeinsam angelegte Plätze bleiben. Chef und Admins können unpassende Ruten entfernen. Ohne Netz siehst du den zuletzt geladenen Stand. Kostenlos: alle Plätze der Crew ansehen, eigene Ruten setzen und 1 Platz selbst anlegen. Mit Pro: unbegrenzt Plätze anlegen und eigene Spots mit der Crew teilen."
    },
    "en": {
     "titel": "Crew swims: plan together",
@@ -972,10 +972,10 @@
      "Aim more precisely: tap the enlarge symbol at the top right of the small map – at the top right of the large map it gets small again.",
      "Move the peg: tap the crew symbol on the map (or “Show more” → “Move peg”) and tap the new place. In the rod window use “Peg” at the top. The peg counts for the whole crew.",
      "“Show more”: rename the swim, note on the swim (e.g. parking), move peg, delete swim.",
-     "Share your own swim: open it → “Share with crew”. The crew then sees its peg and baited spot (as your rod 1) with all details. Sharing again updates the swim instead of creating a second one.",
+     "Share your own swim (Pro): open it → “Share with crew”. The crew then sees its peg and baited spot (as your rod 1) with all details. Sharing again updates the swim instead of creating a second one.",
      "“Save as my own swim” puts a rod into your private swims – you can link catches there. In the free version it counts towards the 3 swims."
     ],
-    "tipp": "Only your crew sees crew swims. If you leave the crew, your rods and the swims from your own swims disappear; swims created together stay. The chief and admins can remove unsuitable rods. Without a connection you see the last loaded state."
+    "tipp": "Only your crew sees crew swims. If you leave the crew, your rods and the swims from your own swims disappear; swims created together stay. The chief and admins can remove unsuitable rods. Without a connection you see the last loaded state. Free: see all of the crew’s swims, set your own rods and create 1 swim yourself. With Pro: create unlimited swims and share your own swims with the crew."
    }
   },
   {
@@ -1369,6 +1369,19 @@
      {
       "status": "ok",
       "de": {
+       "funktion": "„Jetzt“ im Detail (gefühlt, Böen, Feuchte, Regen)",
+       "frei": "✓",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "“Now” in detail (feels like, gusts, humidity, rain)",
+       "frei": "✓",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
        "funktion": "Wettervorhersage",
        "frei": "7 Tage",
        "pro": "14 Tage"
@@ -1384,12 +1397,12 @@
       "de": {
        "funktion": "Luftdruck",
        "frei": "24 Stunden",
-       "pro": "Trend über 3 Tage"
+       "pro": "3 Tage + Vorhersage 5 Tage"
       },
       "en": {
        "funktion": "Air pressure",
        "frei": "24 hours",
-       "pro": "3-day trend"
+       "pro": "3 days + 5-day forecast"
       }
      },
      {
@@ -1816,6 +1829,45 @@
       "en": {
        "funktion": "Crew chat with push notifications",
        "frei": "✓",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Crew-Plätze ansehen, eigene Ruten setzen",
+       "frei": "✓",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "View crew swims, set your own rods",
+       "frei": "✓",
+       "pro": "✓"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Crew-Plätze selbst anlegen",
+       "frei": "1",
+       "pro": "unbegrenzt"
+      },
+      "en": {
+       "funktion": "Create crew swims yourself",
+       "frei": "1",
+       "pro": "unlimited"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Eigene Spots mit der Crew teilen",
+       "frei": "–",
+       "pro": "✓"
+      },
+      "en": {
+       "funktion": "Share your own swims with the crew",
+       "frei": "–",
        "pro": "✓"
       }
      },
@@ -3287,6 +3339,22 @@
    "en": {
     "f": "Does my crew see my swims?",
     "a": "No. Your swims stay private. Only if you explicitly tap “Share with crew” on a swim does that one crew see its peg and baited spot with all details – the swim in your list still stays private. If you leave the crew, the shared swim is deleted. Swims planned together are also only visible to your own crew."
+   }
+  },
+  {
+   "id": "crew-plaetze-pro",
+   "thema": "abo",
+   "status": "ok",
+   "links": [
+    "crew-plaetze"
+   ],
+   "de": {
+    "f": "Brauche ich Pro für Crew-Plätze?",
+    "a": "Nein. Kostenlos siehst du alle Plätze deiner Crew, setzt deine eigenen Ruten und legst 1 Platz selbst an. Mit Pro legst du unbegrenzt Plätze an und kannst deine eigenen Spots mit der Crew teilen. Eine Crew gründen geht mit Pro, beitreten kostenlos."
+   },
+   "en": {
+    "f": "Do I need Pro for crew swims?",
+    "a": "No. For free you see all of your crew’s swims, set your own rods and create 1 swim yourself. With Pro you create unlimited swims and can share your own swims with the crew. Founding a crew needs Pro, joining is free."
    }
   }
  ]

@@ -183,3 +183,7 @@ footer a { color: var(--neben); }
   .knopf:active, .mond:active, .sprachwahl:active { transform: none; }
   .mond svg { transition: none; }
 }
+
+/* Handy-Bild in einem Abschnitt (Funktionen-Seite) */
+.bild-handy { display: block; width: min(250px, 68%); height: auto; margin: 22px auto 8px; border-radius: 32px; border: 9px solid #1c1c1c;
+  filter: var(--bild-filter); transition: filter var(--farbe) ease; }
