@@ -23,7 +23,7 @@ var GRUENDER = {
   // Kroatische Seite: Mails gibt es auf dem Server noch nicht auf Kroatisch → solange 'en' schicken
   // (sonst kämen deutsche Mails). Auf 'hr' stellen, sobald Funktion warteliste/testmail kroatisch können.
   // Beim Umstellen auf 'hr' auch den Zusatz „(zasad na engleskom)” streichen: hier in T.hr.klein und in hr/index.html (Testformular).
-  hrMailSprache: 'en',
+  hrMailSprache: 'hr', // seit 02.12.2026 (carpd.de/hr live, kroatische Mails auf dem Server)
   server: 'https://pajfamucnxdhnhrekykr.supabase.co/functions/v1/warteliste'
 };
 
@@ -122,7 +122,7 @@ var GRUENDER = {
       geraet: 'Tvoj mobitel', land: 'Tvoja zemlja', de: 'Njemačka', uk: 'Engleska',
       zustimmung: 'Želim primati informacije o CarpD-u i svojoj osnivačkoj cijeni e-mailom (odjava u bilo kojem trenutku). Više u <a href="{d}#warteliste">izjavi o privatnosti</a>.',
       senden: 'Osiguraj osnivačku cijenu',
-      klein: 'Dobit ćeš e-mail za potvrdu (zasad na engleskom). Osnivačku cijenu dobivaju samo potvrđene e-mail adrese.',
+      klein: 'Dobit ćeš e-mail za potvrdu. Osnivačku cijenu dobivaju samo potvrđene e-mail adrese.',
       danke: 'Na listi si! Još potvrdi svoju e-mail adresu – u Gmailu pogledaj i pod „Promocije” i u mapi neželjene pošte. Na pokretanju 1. 3. 2027. poslat ćemo ti osnivačku cijenu e-mailom. Savjet: u aplikaciju se prijavi istom e-mail adresom.',
       vorschau: 'Pregled: ovdje bi se sada poslao e-mail za potvrdu. Ništa nije poslano.',
       fEmail: 'Provjeri svoju e-mail adresu.',
