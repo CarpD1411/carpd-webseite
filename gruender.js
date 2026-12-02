@@ -22,6 +22,7 @@ var GRUENDER = {
   },
   // Kroatische Seite: Mails gibt es auf dem Server noch nicht auf Kroatisch → solange 'en' schicken
   // (sonst kämen deutsche Mails). Auf 'hr' stellen, sobald Funktion warteliste/testmail kroatisch können.
+  // Beim Umstellen auf 'hr' auch den Zusatz „(zasad na engleskom)” streichen: hier in T.hr.klein und in hr/index.html (Testformular).
   hrMailSprache: 'en',
   server: 'https://pajfamucnxdhnhrekykr.supabase.co/functions/v1/warteliste'
 };
@@ -104,38 +105,39 @@ var GRUENDER = {
       datenschutz: 'uk/privacy.html'
     },
     hr: {
-      titel: 'Nisi dobio mjesto testera? Osiguraj cijenu za osnivače.',
-      titelVorn: 'Osiguraj CarpD cijenu za osnivače.',
+      titel: 'Nema više mjesta za testere? Osiguraj osnivačku cijenu.',
+      titelVorn: 'Osiguraj CarpD osnivačku cijenu.',
       einleitung: 'Upiši se na listu čekanja prije pokretanja i dobij CarpD Pro trajno povoljnije.',
       proJahr: 'godišnje',
       statt: 'umjesto',
       monatHinweis: function (p) { return 'redovno ' + p.jahr + ' od pokretanja · ili ' + p.monatImJahr + ' uz mjesečno plaćanje (12 × ' + p.monat + ')'; },
       preisFolgt: 'Cijena uskoro',
-      punkte: ['Dok god ti pretplata traje', 'Značka osnivača u aplikaciji', 'Samo za listu čekanja – samo do pokretanja'],
+      punkte: ['Dok god ti pretplata traje', 'Osnivačka značka u aplikaciji', 'Samo za listu čekanja – samo do pokretanja'],
       gratis: 'Počinje s 1 mjesecom besplatno',
-      knopf: 'Osiguraj cijenu za osnivače',
+      knopf: 'Osiguraj osnivačku cijenu',
       bedingungen: 'Uvjeti',
-      formTitel: 'Osiguraj cijenu za osnivače',
+      formTitel: 'Osiguraj osnivačku cijenu',
       email: 'Tvoja e-mail adresa', emailPh: 'tvoj@email.hr',
       vorname: 'Ime', optional: '(neobavezno)', vornamePh: 'Ivan',
       geraet: 'Tvoj mobitel', land: 'Tvoja zemlja', de: 'Njemačka', uk: 'Engleska',
-      zustimmung: 'Želim primati informacije o CarpD-u i svojoj cijeni za osnivače e-mailom (odjava u bilo kojem trenutku). Više u <a href="{d}#warteliste">izjavi o privatnosti</a>.',
-      senden: 'Osiguraj cijenu za osnivače',
-      klein: 'Dobit ćeš e-mail za potvrdu. Cijenu za osnivače dobivaju samo potvrđene e-mail adrese.',
-      danke: 'Upisan si! Molimo potvrdi još svoju e-mail adresu – u Gmailu pogledaj i pod „Promocije” i u mapi neželjene pošte. Na pokretanju 1. 3. 2027. poslat ćemo ti cijenu za osnivače e-mailom. Savjet: u aplikaciju se prijavi istom e-mail adresom.',
+      zustimmung: 'Želim primati informacije o CarpD-u i svojoj osnivačkoj cijeni e-mailom (odjava u bilo kojem trenutku). Više u <a href="{d}#warteliste">izjavi o privatnosti</a>.',
+      senden: 'Osiguraj osnivačku cijenu',
+      klein: 'Dobit ćeš e-mail za potvrdu (zasad na engleskom). Osnivačku cijenu dobivaju samo potvrđene e-mail adrese.',
+      danke: 'Na listi si! Još potvrdi svoju e-mail adresu – u Gmailu pogledaj i pod „Promocije” i u mapi neželjene pošte. Na pokretanju 1. 3. 2027. poslat ćemo ti osnivačku cijenu e-mailom. Savjet: u aplikaciju se prijavi istom e-mail adresom.',
       vorschau: 'Pregled: ovdje bi se sada poslao e-mail za potvrdu. Ništa nije poslano.',
-      fEmail: 'Molimo provjeri svoju e-mail adresu.',
-      fHaken: 'Molimo označi kvačicu.',
-      fServer: 'Nije uspjelo. Molimo pokušaj ponovno kasnije.',
-      fNetz: 'Nema veze. Molimo pokušaj ponovno kasnije.',
+      fEmail: 'Provjeri svoju e-mail adresu.',
+      fHaken: 'Označi još kvačicu.',
+      fServer: 'Nije uspjelo. Pokušaj ponovno kasnije.',
+      fNetz: 'Nema mreže. Pokušaj ponovno kasnije.',
       moment: 'Trenutak …',
-      beendet: 'Akcija cijene za osnivače je završena. Hvala svim osnivačima!',
-      geschlossen: 'Lista čekanja je zatvorena – CarpD je pokrenut! Tko se upisao prije pokretanja, cijenu za osnivače može još do 15. 3. 2027. aktivirati u aplikaciji (Više → CarpD Pro).',
+      beendet: 'Akcija osnivačke cijene je završena. Hvala svim osnivačima!',
+      geschlossen: 'Lista čekanja je zatvorena – CarpD je pokrenut! Tko se upisao/la prije pokretanja, osnivačku cijenu može još do 15. 3. 2027. aktivirati u aplikaciji (Više → CarpD Pro).',
       testVoll: 'Sva mjesta su popunjena',
       testBeendet: 'Prijava testera je završena',
-      testZuText: 'Hvala na interesu! Osiguraj sada cijenu za osnivače.',
-      kopfKnopf: 'Cijena za osnivače',
-      werbungVorab: 'Cijena za osnivače – samo do pokretanja:', werbungTitel: 'CarpD Pro za {p}', werbungJahr: 'godišnje.',
+      testZuText: 'Hvala na interesu! Osiguraj sada osnivačku cijenu.',
+      kopfKnopf: 'Osnivačka cijena',
+      aufruf: 'CarpD se pokreće {d} Upiši se sada na listu čekanja i osiguraj osnivačku cijenu.',
+      werbungVorab: 'Osnivačka cijena – samo do pokretanja:', werbungTitel: 'CarpD Pro za {p}', werbungJahr: 'godišnje.',
       datenschutz: 'privatnost.html'
     }
   };
@@ -178,15 +180,15 @@ var GRUENDER = {
       ]
     },
     hr: {
-      titel: 'CarpD Pro cijena za osnivače',
+      titel: 'CarpD Pro osnivačka cijena',
       punkte: [
-        'CarpD Pro po cijeni za osnivače od 39,99 € godišnje umjesto redovnih 49,99 € godišnje odnosno 5,99 € mjesečno (12 × 5,99 € = 71,88 € godišnje).',
-        'Cijena za osnivače vrijedi dok god ti pretplata traje bez prekida – uz moguće prilagodbe od strane App Storea odnosno Google Playa zbog promjena poreza ili tečaja.',
+        'CarpD Pro po osnivačkoj cijeni od 39,99 € godišnje umjesto redovnih 49,99 € godišnje odnosno 5,99 € mjesečno (12 × 5,99 € = 71,88 € godišnje).',
+        'Osnivačka cijena vrijedi dok god ti pretplata traje bez prekida – uz moguće prilagodbe od strane App Storea odnosno Google Playa zbog promjena poreza ili tečaja.',
         'Pretplata se produžuje prema uvjetima App Storea odnosno Google Playa dok je ne otkažeš.',
         'Uključuje status osnivača (značku) u aplikaciji dok je pretplata za osnivače aktivna.',
-        'Ako otkažeš ili ti pretplata istekne, cijena za osnivače i status osnivača prestaju. Kasnija pretplata moguća je samo po tada važećoj redovnoj cijeni.',
-        'Lista čekanja: cijenu za osnivače moguće je aktivirati samo do uključivo 15. 3. 2027. i samo s e-mail adresom potvrđenom na listi čekanja.',
-        'Testeri: dobivaju 1 godinu CarpD Pro besplatno. Nakon toga mogu bez roka aktivirati cijenu za osnivače. Besplatna godina se ne produžuje automatski i ništa ne košta.',
+        'Ako otkažeš ili ti pretplata istekne, osnivačka cijena i status osnivača prestaju. Kasnija pretplata moguća je samo po tada važećoj redovnoj cijeni.',
+        'Lista čekanja: osnivačku cijenu moguće je aktivirati samo do uključivo 15. 3. 2027. i samo s e-mail adresom potvrđenom na listi čekanja.',
+        'Testeri: dobivaju 1 godinu CarpD Pro besplatno. Nakon toga mogu bez roka aktivirati osnivačku cijenu. Besplatna godina se ne produžuje automatski i ništa ne košta.',
         'Pretplata za osnivače počinje s 1 mjesecom besplatno.',
         'Aktivacija, plaćanje i otkazivanje idu preko App Storea odnosno Google Playa. Otkazati možeš u bilo kojem trenutku u postavkama trgovine.',
         'Zakonska prava (npr. pravo na odustanak) ostaju netaknuta.'
@@ -225,7 +227,7 @@ var GRUENDER = {
     ziel.innerHTML =
       '<div class="breite gp">' +
         '<div class="gp-text">' +
-          '<p class="gp-marke">Carp<span class="d">D</span> Pro · ' + ({ en: 'Founder price', hr: 'Cijena za osnivače' }[sp] || 'Gründerpreis') + '</p>' +
+          '<p class="gp-marke">Carp<span class="d">D</span> Pro · ' + ({ en: 'Founder price', hr: 'Osnivačka cijena' }[sp] || 'Gründerpreis') + '</p>' +
           '<h2>' + esc(vorn ? t.titelVorn : t.titel) + '</h2>' +
           '<p class="gp-einleitung">' + esc(t.einleitung) + '</p>' +
           preisBlock(sp) +
