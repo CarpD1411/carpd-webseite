@@ -63,6 +63,7 @@ var GRUENDER = {
       testBeendet: 'Testangler-Anmeldung beendet',
       testZuText: 'Danke für euer Interesse! Sichere dir jetzt den Gründerpreis.',
       kopfKnopf: 'Gründerpreis sichern',
+      aufruf: 'CarpD startet am {d}. Trag dich jetzt in die Warteliste ein und sichere dir den Gründerpreis.',
       werbungVorab: 'Founder price – until launch only:', werbungTitel: 'CarpD Pro for {p}', werbungJahr: 'a year.',
       werbungVorab: 'Gründerpreis – nur bis zum Start:', werbungTitel: 'CarpD Pro für {p}', werbungJahr: 'im Jahr.',
       datenschutz: 'datenschutz.html'
@@ -99,6 +100,7 @@ var GRUENDER = {
       testBeendet: 'Test angler sign-up closed',
       testZuText: 'Thanks for your interest! Secure the founder price now.',
       kopfKnopf: 'Secure founder price',
+      aufruf: 'CarpD launches on {d}. Join the waiting list now and secure the founder price.',
       datenschutz: 'uk/privacy.html'
     },
     hr: {
@@ -327,8 +329,33 @@ var GRUENDER = {
     }
   }
 
+  // Datum für Texte („01.03.2027“ / „1 March 2027“ / „1. 3. 2027.“) – Fristen bleiben oben in GRUENDER
+  function datumText(sp, iso) {
+    var d = iso.split('-');
+    if (sp === 'en') return +d[2] + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+d[1] - 1] + ' ' + d[0];
+    if (sp === 'hr') return +d[2] + '. ' + (+d[1]) + '. ' + d[0] + '.';
+    return d[2] + '.' + d[1] + '.' + d[0];
+  }
+
   // ---------- Start ----------
   window.CarpDGruender = {
+    // Unterseiten (Funktionen, Preise): Testangler-Knöpfe nach dem Stichtag umstellen – wie auf der Startseite.
+    // Ab wechselAb: Knopf → „Gründerpreis sichern“ (Startseite #gruender), Aufruf-Text [data-test-aufruf] → Warteliste.
+    // Ab dem Start (launch): Testangler-Knöpfe und Aufruf ausblenden. Nur nach Datum, ohne Server-Anfrage.
+    knoepfe: function (opt) {
+      var sp = opt && (opt.sprache === 'en' || opt.sprache === 'hr') ? opt.sprache : 'de';
+      var t = T[sp] || T.de, p = phase(VORSCHAU && suche.has('voll'));
+      if (p === 'unten') return;
+      document.documentElement.setAttribute('data-gruender', p);
+      var vorn = p === 'vorn';
+      document.querySelectorAll('a[href="index.html#test"]').forEach(function (a) {
+        if (vorn) { a.setAttribute('href', 'index.html#gruender'); a.textContent = t.kopfKnopf; } else a.style.display = 'none';
+      });
+      document.querySelectorAll('[data-test-aufruf]').forEach(function (el) {
+        if (vorn) el.textContent = t.aufruf.replace('{d}', datumText(sp, GRUENDER.launch)); else el.style.display = 'none';
+      });
+    },
+
     starten: function (opt) {
       var ziel = document.getElementById('gruender');
       if (!ziel) return;
