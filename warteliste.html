@@ -8,7 +8,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="seite.css">
   <link rel="stylesheet" href="marke.css">
-  <style>.gruender-nr { font-family: var(--marke); font-weight: 600; font-size: 24px; color: var(--neben); margin: 18px 0; } .gruender-nr b { font-weight: 700; font-size: 64px; color: var(--oliv); margin-left: 8px; }</style>
+  <style>.app-knopf { min-height: 64px; font-size: 22px; width: 100%; max-width: 420px; } .play-link { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; } .play-link code { font-size: 15px; overflow-wrap: anywhere; padding: 10px 12px; border-radius: 12px; background: var(--flaeche, rgba(127,127,127,.12)); color: var(--text); } .gruender-nr { font-family: var(--marke); font-weight: 600; font-size: 24px; color: var(--neben); margin: 18px 0; } .gruender-nr b { font-weight: 700; font-size: 64px; color: var(--oliv); margin-left: 8px; }</style>
 </head>
 <body class="unterseite-schein">
   <header class="leiste">
@@ -51,9 +51,9 @@
       // Ergebnis-Texte (nach dem Knopfdruck bzw. über ?s= aus alten Links)
       var ergebnis = {
         ok: ['Danke – du bist dabei!', 'Deine E-Mail-Adresse ist bestätigt. Wir schreiben dir, sobald CarpD im App Store und bei Google Play ist (geplant am 01.03.2027). Tight Lines!'],
-        testok: ['Danke – du bist Testangler!', 'Deine Anmeldung ist bestätigt. Deine Einladung kommt per Mail: fürs iPhone in wenigen Minuten (TestFlight), für Android innerhalb von 1 bis 2 Tagen (Google Play). Schau auch im Spam-Ordner nach. Tight Lines!'],
+        testok: ['Danke – du bist Testangler!', 'Du bist dabei. Deine Einladung kommt per Mail: fürs iPhone in wenigen Minuten (TestFlight), für Android innerhalb von 1 bis 2 Tagen (Google Play). Schau auch im Spam-Ordner nach. Tight Lines!'],
         abgemeldet: ['Abgemeldet', 'Deine E-Mail-Adresse ist gelöscht. Wir schreiben dir nicht mehr.'],
-        testvoll: ['Leider schon voll', 'Während du bestätigt hast, sind die letzten Testangler-Plätze vergeben worden. Sichere dir stattdessen den Gründerpreis auf carpd.de/gruender – Tight Lines!'],
+        testvoll: ['Leider schon voll', 'Gerade eben sind die letzten Testangler-Plätze vergeben worden. Sichere dir stattdessen den Gründerpreis auf carpd.de/gruender – Tight Lines!'],
         fehler: ['Link ungültig', 'Dieser Link ist abgelaufen oder wurde schon benutzt. Trag dich auf der Startseite einfach noch einmal ein.']
       };
       // Sprache: &sprache=de|en|hr (Abmelde-Links der Mails) oder &l=en|hr (ältere Links) – ohne Angabe Deutsch
@@ -72,9 +72,9 @@
         if (fuss) fuss.innerHTML = '<span><strong style="color:var(--text)">Tight Lines!</strong> · <a href="uk/">carpd.de/uk</a></span><span><a href="hilfe/?lang=en">Help &amp; FAQ</a> · <a href="uk/legal.html">Legal notice</a> · <a href="uk/privacy.html">Privacy</a></span>';
         ergebnis = {
           ok: ['Thanks – you are in!', 'Your email address is confirmed and your founder price is reserved. We will email you at launch on 1 March 2027. Tight Lines!'],
-          testok: ['Thanks – you are a test angler!', 'Your sign-up is confirmed. Your invitation arrives by email: on iPhone within a few minutes (TestFlight), on Android within 1 to 2 days (Google Play). Please check your spam folder too. Tight lines!'],
+          testok: ['Thanks – you are a test angler!', 'You’re in. Your invitation arrives by email: on iPhone within a few minutes (TestFlight), on Android within 1 to 2 days (Google Play). Please check your spam folder too. Tight lines!'],
           abgemeldet: ['Unsubscribed', 'Your email address has been deleted. We will not email you again.'],
-          testvoll: ['Sorry, already full', 'While you were confirming, the last test angler places were taken. Secure the founder price instead on carpd.de/uk – Tight Lines!'],
+          testvoll: ['Sorry, already full', 'The last test angler places have just been taken. Secure the founder price instead on carpd.de/uk – Tight Lines!'],
           fehler: ['Link no longer valid', 'This link has expired or has already been used. Simply sign up again at carpd.de/uk.']
         };
       } else if (hr) {
@@ -89,9 +89,9 @@
         if (fussHr) fussHr.innerHTML = '<span><strong style="color:var(--text)">Bistro!</strong> · <a href="hr/">carpd.de/hr</a></span><span><a href="hr/impresum.html">Impresum</a> · <a href="hr/privatnost.html">Privatnost</a></span>';
         ergebnis = {
           ok: ['Hvala – na listi si!', 'Tvoja e-mail adresa je potvrđena, a osnivačka cijena rezervirana. Javit ćemo ti se na pokretanju 1. 3. 2027. Bistro!'],
-          testok: ['Hvala – sada si tester!', 'Tvoja prijava je potvrđena. Pozivnica stiže e-mailom: za iPhone za nekoliko minuta (TestFlight), za Android u roku od 1 do 2 dana (Google Play). Pogledaj i u mapu neželjene pošte. Bistro!'],
+          testok: ['Hvala – sada si tester!', 'Unutra si. Pozivnica stiže e-mailom: za iPhone za nekoliko minuta (TestFlight), za Android u roku od 1 do 2 dana (Google Play). Pogledaj i u mapu neželjene pošte. Bistro!'],
           abgemeldet: ['Odjava je gotova', 'Tvoja e-mail adresa je izbrisana. Više ti nećemo pisati.'],
-          testvoll: ['Nažalost, već je popunjeno', 'Dok si potvrđivao/la, zadnja mjesta za testere su popunjena. Umjesto toga osiguraj osnivačku cijenu na carpd.de/hr – Bistro!'],
+          testvoll: ['Nažalost, već je popunjeno', 'Upravo su popunjena zadnja mjesta za testere. Umjesto toga osiguraj osnivačku cijenu na carpd.de/hr – Bistro!'],
           fehler: ['Poveznica više ne vrijedi', 'Ova poveznica je istekla ili je već iskorištena. Jednostavno se ponovno upiši na carpd.de/hr.']
         };
       } else {
@@ -111,20 +111,50 @@
         }
         // iPhone und Einladungen laufen: App gleich hier holen (der Link führt auch zu TestFlight selbst)
         if (s === 'testok' && app === 'iphone') {
-          text.textContent = hr ? 'Tvoja prijava je potvrđena. Preuzmi CarpD sada na svoj iPhone:' : en ? 'Your sign-up is confirmed. Get CarpD on your iPhone now:' : 'Deine Anmeldung ist bestätigt. Hol dir CarpD jetzt auf dein iPhone:';
+          text.textContent = hr ? 'Unutra si. Preuzmi CarpD sada na svoj iPhone:' : en ? 'You’re in. Get CarpD on your iPhone now:' : 'Du bist dabei. Hol dir CarpD jetzt auf dein iPhone:';
           var kasten = document.createElement('div');
           kasten.innerHTML = hr
             ? '<ol><li>Dodirni gumb i instaliraj <b>TestFlight</b> (besplatno, od Applea).</li><li>Zatim ponovno dodirni gumb, pa „Prihvati” i „Instaliraj”.</li></ol>' +
-              '<p><a class="knopf" href="https://testflight.apple.com/join/cXWdhEvS" rel="noopener">Instaliraj CarpD na iPhone</a></p>' +
+              '<p><a class="knopf app-knopf" href="https://testflight.apple.com/join/cXWdhEvS" rel="noopener">Preuzmi aplikaciju sada (TestFlight)</a></p>' +
               '<p class="klein">Upravo si na računalu? Poveznica je i u e-mailu koji si upravo dobio/la (po potrebi pogledaj u neželjenu poštu). Otvori je na iPhoneu.</p>'
             : en
             ? '<ol><li>Tap the button and install <b>TestFlight</b> (free, by Apple).</li><li>Then tap the button again, then “Accept” and “Install”.</li></ol>' +
-              '<p><a class="knopf" href="https://testflight.apple.com/join/cXWdhEvS" rel="noopener">Install CarpD on your iPhone</a></p>' +
+              '<p><a class="knopf app-knopf" href="https://testflight.apple.com/join/cXWdhEvS" rel="noopener">Get the app now (TestFlight)</a></p>' +
               '<p class="klein">On a computer right now? The link is also in the email you just received (check your spam folder if needed). Open it on your iPhone.</p>'
             : '<ol><li>Tippe auf den Knopf und installiere <b>TestFlight</b> (kostenlos, von Apple).</li><li>Tippe danach noch einmal auf den Knopf, dann auf „Akzeptieren“ und „Installieren“.</li></ol>' +
-            '<p><a class="knopf" href="https://testflight.apple.com/join/cXWdhEvS" rel="noopener">CarpD auf dem iPhone installieren</a></p>' +
+            '<p><a class="knopf app-knopf" href="https://testflight.apple.com/join/cXWdhEvS" rel="noopener">App jetzt laden (TestFlight)</a></p>' +
             '<p class="klein">Bist du gerade am Computer? Der Link steht auch in der Mail, die du gerade bekommen hast (schau notfalls im Spam-Ordner). Öffne ihn auf dem iPhone.</p><p><a href="testplan.html">Was soll ich testen? Zum kurzen Testplan</a></p>';
-          text.parentNode.insertBefore(kasten, knopf.parentNode);
+          text.parentNode.insertBefore(kasten, text.nextSibling);
+        }
+        // Android (seit 02.12.2026, Anmeldung ohne Bestätigungs-Link): Google muss erst freischalten. Derselbe Link wie in der
+        // Einladungs-Mail der Funktion testmail (Test-Teilnahme bei Google Play) – zum Merken/Kopieren.
+        if (s === 'testok' && app === 'android') {
+          var PLAY = 'https://play.google.com/apps/testing/de.carpd.app';
+          text.textContent = hr
+            ? 'Unutra si. U roku od 1 do 2 dana te odobravamo. Tada aplikaciju možeš preuzeti ovdje:'
+            : en
+            ? 'You’re in. We’ll unlock you within 1 to 2 days. Then you can get the app here:'
+            : 'Du bist dabei. In 1–2 Tagen schalten wir dich frei. Dann kannst du die App hier laden:';
+          var kastenA = document.createElement('div');
+          kastenA.innerHTML =
+            '<div class="play-link"><code></code><button type="button" class="knopf klein leer"></button></div>' +
+            '<p class="klein"></p>' + (!hr && !en ? '<p><a href="testplan.html">Was soll ich testen? Zum kurzen Testplan</a></p>' : '');
+          var link = document.createElement('a');
+          link.href = PLAY; link.rel = 'noopener'; link.textContent = PLAY;
+          kastenA.querySelector('code').appendChild(link);
+          var kopieren = kastenA.querySelector('button');
+          var kopierText = hr ? 'Kopiraj poveznicu' : en ? 'Copy link' : 'Link kopieren';
+          kopieren.textContent = kopierText;
+          kopieren.addEventListener('click', function () {
+            var fertig = function () { kopieren.textContent = hr ? 'Kopirano ✓' : en ? 'Copied ✓' : 'Kopiert ✓'; setTimeout(function () { kopieren.textContent = kopierText; }, 2500); };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PLAY).then(fertig, function () {});
+          });
+          kastenA.querySelector('p.klein').textContent = hr
+            ? 'Vrijedi tek nakon odobrenja – prije toga Google javlja grešku. Otvori poveznicu na mobitelu s Google računom čiju si adresu upisao/la. Poveznicu ti šaljemo i e-mailom čim te odobrimo (po potrebi pogledaj u neželjenu poštu).'
+            : en
+            ? 'It only works once you’re unlocked – before that Google shows an error. Open it on your phone with the Google account whose address you signed up with. We’ll also email you the link as soon as you’re unlocked (check your spam folder if needed).'
+            : 'Er funktioniert erst nach der Freischaltung – vorher zeigt Google einen Fehler. Öffne ihn auf dem Handy mit dem Google-Konto, dessen Adresse du angegeben hast. Wir schicken dir den Link auch per Mail, sobald du freigeschaltet bist (schau notfalls im Spam-Ordner).';
+          text.parentNode.insertBefore(kastenA, text.nextSibling);
         }
         knopf.hidden = true;
         meldung.textContent = '';
@@ -173,7 +203,10 @@
             });
         });
       } else if (params.get('s')) {
-        zeigeErgebnis(params.get('s'));
+        // Testangler-Formular (seit 02.12.2026 ohne Bestätigungs-Link) leitet mit ?s=testok&nr=…&app=iphone|android hierher
+        var nrPar = /^\d{1,6}$/.test(params.get('nr') || '') ? params.get('nr') : null;
+        var appPar = /^(iphone|android)$/.test(params.get('app') || '') ? params.get('app') : null;
+        zeigeErgebnis(params.get('s'), nrPar, appPar);
       }
     })();
   </script>

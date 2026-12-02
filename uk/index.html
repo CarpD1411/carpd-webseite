@@ -676,8 +676,8 @@
           <h2>Test anglers wanted.</h2>
           <p class="leise gross" style="margin-top:22px">100 spots for anglers in England: test CarpD <strong style="color:var(--text)">now</strong> on iPhone or Android. As a thank you, you get <strong style="color:var(--text)">1 year of CarpD Pro free, with all features</strong>.</p>
           <ol class="schritte">
-            <li><div><b>Sign up</b><span>Enter your email, choose your phone and confirm the email we send you.</span></div></li>
-            <li><div><b>Invitation</b><span>iPhone: a few minutes after you confirm, via TestFlight. Android: within 1 to 2 days, via Google Play.</span></div></li>
+            <li><div><b>Sign up</b><span>Enter your email and choose your phone – that’s it, you’re in straight away.</span></div></li>
+            <li><div><b>Get the app</b><span>iPhone: right after you sign up, via TestFlight. Android: within 1 to 2 days, via Google Play.</span></div></li>
             <li><div><b>Fish and give feedback</b><span>Use CarpD on your sessions and tell us right in the app what works and what is missing.</span></div></li>
           </ol>
         </div>
@@ -701,7 +701,7 @@
             <input type="text" name="firma" tabindex="-1" autocomplete="off" class="falle" aria-hidden="true">
             <button class="knopf" type="submit">Become a test angler</button>
             <p id="testMeldung" class="meldung" role="status"></p>
-            <p class="klein-text" style="margin:0">You will receive an email to confirm. Questions? <a href="mailto:test@carpd.de">test@carpd.de</a></p>
+            <p class="klein-text" style="margin:0">No confirmation email: your sign-up counts straight away. Questions? <a href="mailto:test@carpd.de">test@carpd.de</a></p>
             <p class="nicht-testen">Don’t want to test? <a href="#gruender">Join the waiting list and get the founder price</a></p>
           </form>
 
@@ -789,7 +789,6 @@
     })();
 
     function meldung(m, text, gut) { m.className = 'meldung'; void m.offsetWidth; m.className = 'meldung zeigen ' + (gut ? 'gut' : 'schlecht'); m.textContent = text; }
-    var VORSCHAU_TEXT = 'Preview: the confirmation email would be sent now. Nothing was sent.';
 
     // Testangler-Formular (wie auf carpd.de, inkl. Quelle aus der Werbung)
     (function () {
@@ -816,15 +815,25 @@
           f.dataset.gefragt = email;
           return meldung(m, 'Are you really signed in to the Play Store with ' + email + '? Google can only unlock you with the email of your Google account (usually @gmail.com) – otherwise the invitation never arrives. If the address is right, just tap the button again. If not, enter your Google address above.');
         }
-        if (VORSCHAU) return meldung(m, VORSCHAU_TEXT, true);
+        // Seit 02.12.2026 ohne Bestätigungs-Mail: Die Anmeldung gilt sofort, danach direkt die Ergebnis-Seite
+        // (iPhone: Knopf zu TestFlight, Android: Link zu Google Play). Vorschau: Ergebnis-Seite mit Beispiel-Nummer.
+        function ergebnisSeite(d) {
+          var app = d.app || (handy === 'android' ? 'android' : '');
+          return '/warteliste.html?s=testok' + (/^\d{1,6}$/.test(String(d.nr || '')) ? '&nr=' + d.nr : '') + (app ? '&app=' + app : '') + '&sprache=en';
+        }
+        if (VORSCHAU) { location.href = ergebnisSeite({ nr: 12, app: handy === 'iphone' ? 'iphone' : '' }); return; }
         var b = f.querySelector('button'); b.disabled = true; m.className = 'meldung'; m.textContent = 'One moment …';
         fetch(ADRESSE, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ liste: 'test', email: email, handy: handy, quelle: quelle, medium: medium, kanal: kanal, land: 'UK', sprache: 'en', firma: f.firma.value })
-        }).then(function (r) { return r.json().then(function (d) { if (d.grund === 'voll' || d.grund === 'beendet') voll(); return r.ok && d.ok; }); })
-          .then(function (ok) {
+          body: JSON.stringify({ liste: 'test', email: email, handy: handy, einwilligung: true, quelle: quelle, medium: medium, kanal: kanal, land: 'UK', sprache: 'en', firma: f.firma.value })
+        }).then(function (r) { return r.json().then(function (d) { if (d.grund === 'voll' || d.grund === 'beendet') voll(); d.ok = r.ok && d.ok; return d; }); })
+          .then(function (d) {
             if (test.classList.contains('voll')) return;
-            if (ok) { meldung(m, 'Almost done! Check your inbox and confirm the email – in Gmail also look under “Promotions” and in your spam folder. Nothing arrived? Just sign up again and we will resend it.', true); f.reset(); document.getElementById('testHinweis').classList.remove('an'); }
+            if (d.ok && d.s === 'testok') { location.href = ergebnisSeite(d); return; }
+            // Übergang: Server noch in der alten Fassung (mit Bestätigungs-Mail)
+            if (d.ok) { meldung(m, 'Almost done! Check your inbox and confirm the email – in Gmail also look under “Promotions” and in your spam folder.', true); f.reset(); document.getElementById('testHinweis').classList.remove('an'); }
+            else if (d.grund === 'viel') meldung(m, 'A lot of sign-ups are coming in right now. Please try again in an hour.');
+            else if (d.grund === 'einwilligung') meldung(m, 'Please tick the privacy box.');
             else meldung(m, 'That did not work. Please try again later.');
           })
           .catch(function () { meldung(m, 'No connection. Please try again later.'); })
