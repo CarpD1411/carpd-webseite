@@ -693,8 +693,8 @@
           <h2>Traže se testeri.</h2>
           <p class="leise gross" style="margin-top:22px">Testiraj CarpD <strong style="color:var(--text)">odmah</strong> na iPhoneu ili Androidu. Kao zahvalu dobivaš <strong style="color:var(--text)">1 godinu CarpD Pro besplatno, sa svim funkcijama</strong>.</p>
           <ol class="schritte">
-            <li><div><b>Prijavi se</b><span>Upiši svoj e-mail, odaberi mobitel i potvrdi naš e-mail.</span></div></li>
-            <li><div><b>Pozivnica</b><span>iPhone: nekoliko minuta nakon potvrde, preko TestFlighta. Android: u roku od 1 do 2 dana, preko Google Playa.</span></div></li>
+            <li><div><b>Prijavi se</b><span>Upiši svoj e-mail i odaberi mobitel – i to je to, odmah si unutra.</span></div></li>
+            <li><div><b>Preuzmi aplikaciju</b><span>iPhone: odmah nakon prijave, preko TestFlighta. Android: u roku od 1 do 2 dana, preko Google Playa.</span></div></li>
             <li><div><b>Lovi i javi nam</b><span>Koristi CarpD na svojim kampanjama i reci nam izravno u aplikaciji što je dobro, a što nedostaje.</span></div></li>
           </ol>
         </div>
@@ -718,7 +718,7 @@
             <input type="text" name="firma" tabindex="-1" autocomplete="off" class="falle" aria-hidden="true">
             <button class="knopf" type="submit">Prijavi se kao tester</button>
             <p id="testMeldung" class="meldung" role="status"></p>
-            <p class="klein-text" style="margin:0">Dobit ćeš e-mail za potvrdu (zasad na engleskom). Pitanja? <a href="mailto:test@carpd.de">test@carpd.de</a></p>
+            <p class="klein-text" style="margin:0">Bez e-maila za potvrdu: tvoja prijava vrijedi odmah. Pitanja? <a href="mailto:test@carpd.de">test@carpd.de</a></p>
             <p class="nicht-testen">Ne želiš testirati? <a href="#gruender">Upiši se na listu čekanja i osiguraj osnivačku cijenu</a></p>
           </form>
 
@@ -802,7 +802,6 @@
     })();
 
     function meldung(m, text, gut) { m.className = 'meldung'; void m.offsetWidth; m.className = 'meldung zeigen ' + (gut ? 'gut' : 'schlecht'); m.textContent = text; }
-    var VORSCHAU_TEXT = 'Pregled: ovdje bi se sada poslao e-mail za potvrdu. Ništa nije poslano.';
 
     // Testangler-Formular (wie ../index.html; Land HR, Mail-Sprache aus gruender.js → GRUENDER.hrMailSprache)
     (function () {
@@ -823,16 +822,26 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return meldung(m, 'Provjeri svoju e-mail adresu.');
         if (!handy) return meldung(m, 'Odaberi: iPhone ili Android.');
         if (!f.zustimmung.checked) return meldung(m, 'Označi još kvačicu za privatnost.');
-        if (VORSCHAU) return meldung(m, VORSCHAU_TEXT, true);
+        // Seit 02.12.2026 ohne Bestätigungs-Mail (wie ../index.html): Anmeldung gilt sofort, danach direkt die Ergebnis-Seite
+        // auf Kroatisch (iPhone: Knopf zu TestFlight, Android: Link zu Google Play). Vorschau: Ergebnis-Seite mit Beispiel-Nummer.
+        function ergebnisSeite(d) {
+          var app = d.app || (handy === 'android' ? 'android' : '');
+          return '/warteliste.html?s=testok' + (/^\d{1,6}$/.test(String(d.nr || '')) ? '&nr=' + d.nr : '') + (app ? '&app=' + app : '') + '&sprache=hr';
+        }
+        if (VORSCHAU) { location.href = ergebnisSeite({ nr: 12, app: handy === 'iphone' ? 'iphone' : '' }); return; }
         var b = f.querySelector('button'); b.disabled = true; m.className = 'meldung'; m.textContent = 'Trenutak …';
         var sprache = (window.GRUENDER && GRUENDER.hrMailSprache) || 'en';
         fetch(ADRESSE, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ liste: 'test', email: email, handy: handy, quelle: quelle, medium: medium, kanal: kanal, land: 'HR', sprache: sprache, firma: f.firma.value })
-        }).then(function (r) { return r.json().then(function (d) { if (d.grund === 'voll' || d.grund === 'beendet') voll(); return r.ok && d.ok; }); })
-          .then(function (ok) {
+          body: JSON.stringify({ liste: 'test', email: email, handy: handy, einwilligung: true, quelle: quelle, medium: medium, kanal: kanal, land: 'HR', sprache: sprache, firma: f.firma.value })
+        }).then(function (r) { return r.json().then(function (d) { if (d.grund === 'voll' || d.grund === 'beendet') voll(); d.ok = r.ok && d.ok; return d; }); })
+          .then(function (d) {
             if (test.classList.contains('voll')) return;
-            if (ok) { meldung(m, 'Skoro gotovo! Pogledaj svoj sandučić i potvrdi e-mail – u Gmailu i pod „Promocije” i u mapi neželjene pošte. Ništa nije stiglo? Jednostavno se upiši ponovno pa ćemo poslati e-mail još jednom.', true); f.reset(); document.getElementById('testHinweis').classList.remove('an'); }
+            if (d.ok && d.s === 'testok') { location.href = ergebnisSeite(d); return; }
+            // Übergang: Server noch in der alten Fassung (mit Bestätigungs-Mail)
+            if (d.ok) { meldung(m, 'Skoro gotovo! Pogledaj svoj sandučić i potvrdi e-mail – u Gmailu i pod „Promocije” i u mapi neželjene pošte.', true); f.reset(); document.getElementById('testHinweis').classList.remove('an'); }
+            else if (d.grund === 'viel') meldung(m, 'Upravo stiže jako puno prijava. Pokušaj ponovno za sat vremena.');
+            else if (d.grund === 'einwilligung') meldung(m, 'Označi još kvačicu za privatnost.');
             else meldung(m, 'Nije uspjelo. Pokušaj ponovno kasnije.');
           })
           .catch(function () { meldung(m, 'Nema mreže. Pokušaj ponovno kasnije.'); })
