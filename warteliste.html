@@ -56,10 +56,11 @@
         testvoll: ['Leider schon voll', 'Gerade eben sind die letzten Testangler-Plätze vergeben worden. Sichere dir stattdessen den Gründerpreis auf carpd.de/gruender – Tight Lines!'],
         fehler: ['Link ungültig', 'Dieser Link ist abgelaufen oder wurde schon benutzt. Trag dich auf der Startseite einfach noch einmal ein.']
       };
-      // Sprache: &sprache=de|en|hr (Abmelde-Links der Mails) oder &l=en|hr (ältere Links) – ohne Angabe Deutsch
+      // Sprache: &sprache=de|en|hr|it (Abmelde-Links der Mails) oder &l=en|hr|it (ältere Links) – ohne Angabe Deutsch
       var sprache = (params.get('sprache') || params.get('l') || 'de').toLowerCase();
       var en = sprache === 'en';
       var hr = sprache === 'hr';
+      var it = sprache === 'it';
       if (en) {
         document.documentElement.lang = 'en';
         // Kopf, Links und Fußzeile auf Englisch (Links zur englischen Seite carpd.de/uk)
@@ -94,6 +95,23 @@
           testvoll: ['Nažalost, već je popunjeno', 'Upravo su popunjena zadnja mjesta za testere. Umjesto toga osiguraj osnivačku cijenu na carpd.de/hr – Bistro!'],
           fehler: ['Poveznica više ne vrijedi', 'Ova poveznica je istekla ili je već iskorištena. Jednostavno se ponovno upiši na carpd.de/hr.']
         };
+      } else if (it) {
+        // Italienisch, wenn der Link aus einer italienischen Mail kommt (&sprache=it bzw. &l=it)
+        document.documentElement.lang = 'it';
+        document.title = 'Conferma – CarpD';
+        var navIt = document.querySelector('.leiste nav');
+        if (navIt) navIt.innerHTML = '<a href="it/funzioni.html">Funzioni</a><a href="it/prezzi.html">Gratis e Pro</a><a href="it/#gruender">Prezzo fondatore</a>';
+        document.querySelector('.leiste .marke').setAttribute('href', 'it/');
+        document.querySelectorAll('main a[href="index.html"]').forEach(function (l, i) { l.setAttribute('href', 'it/'); l.textContent = i === 0 ? '← torna a CarpD' : 'Alla pagina iniziale'; });
+        var fussIt = document.querySelector('footer .breite');
+        if (fussIt) fussIt.innerHTML = '<span><strong style="color:var(--text)">Tight Lines!</strong> · <a href="it/">carpd.de/it</a></span><span><a href="it/note-legali.html">Note legali</a> · <a href="it/privacy.html">Privacy</a></span>';
+        ergebnis = {
+          ok: ['Grazie – ci sei!', 'Il tuo indirizzo e-mail è confermato e il tuo prezzo fondatore è riservato. Ti scriveremo al lancio, il 1º marzo 2027. Tight Lines!'],
+          testok: ['Grazie – ora fai parte dei tester!', 'Ci sei. L’invito arriva via e-mail: per iPhone tra pochi minuti (TestFlight), per Android entro 1–2 giorni (Google Play). Controlla anche la cartella spam. Tight Lines!'],
+          abgemeldet: ['Disiscrizione completata', 'Il tuo indirizzo e-mail è stato cancellato. Non ti scriveremo più.'],
+          testvoll: ['Peccato, è già tutto pieno', 'Gli ultimi posti da tester sono appena stati assegnati. Assicurati invece il prezzo fondatore su carpd.de/it – Tight Lines!'],
+          fehler: ['Link non più valido', 'Questo link è scaduto o è già stato usato. Iscriviti di nuovo su carpd.de/it.']
+        };
       } else {
         ergebnis.ok = ['Danke – du bist dabei!', 'Deine E-Mail-Adresse ist bestätigt und dein Gründerpreis reserviert. Wir schreiben dir zum Start am 01.03.2027. Tight Lines!'];
       }
@@ -105,18 +123,22 @@
         if (nr && (s === 'ok' || s === 'testok')) {
           var n = document.createElement('p');
           n.className = 'gruender-nr';
-          n.innerHTML = (hr ? 'Osnivač br. ' : en ? 'Founder no. ' : 'Gründer Nr. ') + '<b></b>';
+          n.innerHTML = (hr ? 'Osnivač br. ' : it ? 'Fondatore n. ' : en ? 'Founder no. ' : 'Gründer Nr. ') + '<b></b>';
           n.querySelector('b').textContent = nr;
           text.parentNode.insertBefore(n, text.nextSibling);
         }
         // iPhone und Einladungen laufen: App gleich hier holen (der Link führt auch zu TestFlight selbst)
         if (s === 'testok' && app === 'iphone') {
-          text.textContent = hr ? 'Unutra si. Preuzmi CarpD sada na svoj iPhone:' : en ? 'You’re in. Get CarpD on your iPhone now:' : 'Du bist dabei. Hol dir CarpD jetzt auf dein iPhone:';
+          text.textContent = hr ? 'Unutra si. Preuzmi CarpD sada na svoj iPhone:' : it ? 'Ci sei. Scarica subito CarpD sul tuo iPhone:' : en ? 'You’re in. Get CarpD on your iPhone now:' : 'Du bist dabei. Hol dir CarpD jetzt auf dein iPhone:';
           var kasten = document.createElement('div');
           kasten.innerHTML = hr
             ? '<ol><li>Dodirni gumb i instaliraj <b>TestFlight</b> (besplatno, od Applea).</li><li>Zatim ponovno dodirni gumb, pa „Prihvati” i „Instaliraj”.</li></ol>' +
               '<p><a class="knopf app-knopf" href="https://testflight.apple.com/join/cXWdhEvS" rel="noopener">Preuzmi aplikaciju sada (TestFlight)</a></p>' +
               '<p class="klein">Upravo si na računalu? Poveznica je i u e-mailu koji si upravo dobio/la (po potrebi pogledaj u neželjenu poštu). Otvori je na iPhoneu.</p>'
+            : it
+            ? '<ol><li>Tocca il pulsante e installa <b>TestFlight</b> (gratis, di Apple).</li><li>Poi tocca di nuovo il pulsante, quindi «Accetta» e «Installa».</li></ol>' +
+              '<p><a class="knopf app-knopf" href="https://testflight.apple.com/join/cXWdhEvS" rel="noopener">Scarica l’app ora (TestFlight)</a></p>' +
+              '<p class="klein">Sei al computer? Il link è anche nell’e-mail che hai appena ricevuto (se serve, guarda nello spam). Aprilo sull’iPhone.</p>'
             : en
             ? '<ol><li>Tap the button and install <b>TestFlight</b> (free, by Apple).</li><li>Then tap the button again, then “Accept” and “Install”.</li></ol>' +
               '<p><a class="knopf app-knopf" href="https://testflight.apple.com/join/cXWdhEvS" rel="noopener">Get the app now (TestFlight)</a></p>' +
@@ -132,25 +154,29 @@
           var PLAY = 'https://play.google.com/apps/testing/de.carpd.app';
           text.textContent = hr
             ? 'Unutra si. U roku od 1 do 2 dana te odobravamo. Tada aplikaciju možeš preuzeti ovdje:'
+            : it
+            ? 'Ci sei. Entro 1–2 giorni ti diamo l’accesso. Poi puoi scaricare l’app qui:'
             : en
             ? 'You’re in. We’ll unlock you within 1 to 2 days. Then you can get the app here:'
             : 'Du bist dabei. In 1–2 Tagen schalten wir dich frei. Dann kannst du die App hier laden:';
           var kastenA = document.createElement('div');
           kastenA.innerHTML =
             '<div class="play-link"><code></code><button type="button" class="knopf klein leer"></button></div>' +
-            '<p class="klein"></p>' + (!hr && !en ? '<p><a href="testplan.html">Was soll ich testen? Zum kurzen Testplan</a></p>' : '');
+            '<p class="klein"></p>' + (!hr && !it && !en ?'<p><a href="testplan.html">Was soll ich testen? Zum kurzen Testplan</a></p>' : '');
           var link = document.createElement('a');
           link.href = PLAY; link.rel = 'noopener'; link.textContent = PLAY;
           kastenA.querySelector('code').appendChild(link);
           var kopieren = kastenA.querySelector('button');
-          var kopierText = hr ? 'Kopiraj poveznicu' : en ? 'Copy link' : 'Link kopieren';
+          var kopierText = hr ? 'Kopiraj poveznicu' : it ? 'Copia link' : en ? 'Copy link' : 'Link kopieren';
           kopieren.textContent = kopierText;
           kopieren.addEventListener('click', function () {
-            var fertig = function () { kopieren.textContent = hr ? 'Kopirano ✓' : en ? 'Copied ✓' : 'Kopiert ✓'; setTimeout(function () { kopieren.textContent = kopierText; }, 2500); };
+            var fertig = function () { kopieren.textContent = hr ? 'Kopirano ✓' : it ? 'Copiato ✓' : en ? 'Copied ✓' : 'Kopiert ✓'; setTimeout(function () { kopieren.textContent = kopierText; }, 2500); };
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PLAY).then(fertig, function () {});
           });
           kastenA.querySelector('p.klein').textContent = hr
             ? 'Vrijedi tek nakon odobrenja – prije toga Google javlja grešku. Otvori poveznicu na mobitelu s Google računom čiju si adresu upisao/la. Poveznicu ti šaljemo i e-mailom čim te odobrimo (po potrebi pogledaj u neželjenu poštu).'
+            : it
+            ? 'Funziona solo dopo che ti abbiamo dato l’accesso – prima Google mostra un errore. Aprilo sul telefono con l’account Google il cui indirizzo hai indicato. Ti mandiamo il link anche via e-mail appena l’accesso è attivo (se serve, guarda nello spam).'
             : en
             ? 'It only works once you’re unlocked – before that Google shows an error. Open it on your phone with the Google account whose address you signed up with. We’ll also email you the link as soon as you’re unlocked (check your spam folder if needed).'
             : 'Er funktioniert erst nach der Freischaltung – vorher zeigt Google einen Fehler. Öffne ihn auf dem Handy mit dem Google-Konto, dessen Adresse du angegeben hast. Wir schicken dir den Link auch per Mail, sobald du freigeschaltet bist (schau notfalls im Spam-Ordner).';
@@ -167,6 +193,11 @@
         tb: ['Skoro gotovo!', 'Potvrdi svoju prijavu za testera jednim klikom.', 'Potvrdi sada'],
         x: ['Odjava', 'Klikni gumb i izbrisat ćemo tvoju e-mail adresu s liste čekanja. Imaj na umu: time propadaju i tvoja osnivačka cijena i osnivački kod – osim ako si kod već upisao/la u aplikaciji ili te aplikacija već prepoznaje kao osnivača.', 'Odjavi se sada'],
         tx: ['Odjava', 'Klikni gumb i izbrisat ćemo tvoju prijavu za testera. Imaj na umu: time propadaju i tvoje mjesto testera, besplatna godina CarpD Pro i osnivački kod – osim ako te aplikacija već prepoznaje kao testera.', 'Odjavi se sada']
+      } : it ? {
+        b: ['Ci siamo quasi!', 'Conferma con un clic per riservare il tuo prezzo fondatore.', 'Conferma ora'],
+        tb: ['Ci siamo quasi!', 'Conferma con un clic la tua iscrizione come tester.', 'Conferma ora'],
+        x: ['Disiscrizione', 'Clicca il pulsante e cancelliamo il tuo indirizzo e-mail dalla lista d’attesa. Attenzione: così perdi anche il prezzo fondatore e il codice fondatore – a meno che tu non abbia già inserito il codice nell’app o che l’app ti riconosca già come fondatore.', 'Disiscriviti ora'],
+        tx: ['Disiscrizione', 'Clicca il pulsante e cancelliamo la tua iscrizione come tester. Attenzione: così perdi anche il posto da tester, l’anno gratis di CarpD Pro e il codice fondatore – a meno che l’app non ti riconosca già come tester.', 'Disiscriviti ora']
       } : en ? {
         b: ['Almost done!', 'Confirm with one click to reserve your founder price.', 'Confirm now'],
         tb: ['Almost done!', 'Confirm your test angler sign-up with one click.', 'Confirm now'],
@@ -191,14 +222,14 @@
         knopf.hidden = false;
         knopf.addEventListener('click', function () {
           knopf.disabled = true;
-          meldung.textContent = hr ? 'Trenutak …' : en ? 'One moment …' : 'Einen Moment …';
+          meldung.textContent = hr ? 'Trenutak …' : it ? 'Un momento …' : en ? 'One moment …' : 'Einen Moment …';
           fetch('https://pajfamucnxdhnhrekykr.supabase.co/functions/v1/warteliste', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ aktion: aktion, token: token })
           }).then(function (r) { return r.json(); })
             .then(function (d) { zeigeErgebnis(d.s, d.nr, d.app); })
             .catch(function () {
-              meldung.textContent = hr ? 'Nema mreže. Pokušaj ponovno za trenutak.' : en ? 'No connection. Please try again in a moment.' : 'Keine Verbindung. Bitte versuch es gleich noch einmal.';
+              meldung.textContent = hr ? 'Nema mreže. Pokušaj ponovno za trenutak.' : it ? 'Nessuna connessione. Riprova tra un attimo.' : en ? 'No connection. Please try again in a moment.' : 'Keine Verbindung. Bitte versuch es gleich noch einmal.';
               knopf.disabled = false;
             });
         });
@@ -211,7 +242,7 @@
     })();
   </script>
   <script src="gruender.js"></script>
-  <script>if (!/[?&](sprache|l)=(en|hr)\b/i.test(location.search)) CarpDGruender.knoepfe({ sprache: 'de' });</script>
+  <script>if (!/[?&](sprache|l)=(en|hr|it)\b/i.test(location.search)) CarpDGruender.knoepfe({ sprache: 'de' });</script>
   <script src="rotlicht.js"></script>
 <script src="zaehler.js" defer></script>
 </body>

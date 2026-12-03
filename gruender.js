@@ -18,12 +18,18 @@ var GRUENDER = {
     // so dass nach Steuer mindestens so viel übrig bleibt wie in Deutschland. null = „Preis in £ folgt“.
     en: { gruender: '£34.99', jahr: '£44.99', monat: '£4.99', monatImJahr: '£59.88' },
     // Kroatien (Euro, wie Deutschland – Seite carpd.de/hr/, 01.12.2026)
-    hr: { gruender: '39,99 €', jahr: '49,99 €', monat: '5,99 €', monatImJahr: '71,88 €' }
+    hr: { gruender: '39,99 €', jahr: '49,99 €', monat: '5,99 €', monatImJahr: '71,88 €' },
+    // Italien (Euro, wie Deutschland – Seite carpd.de/it/, 03.12.2026)
+    it: { gruender: '39,99 €', jahr: '49,99 €', monat: '5,99 €', monatImJahr: '71,88 €' }
   },
   // Kroatische Seite: Mails gibt es auf dem Server noch nicht auf Kroatisch → solange 'en' schicken
   // (sonst kämen deutsche Mails). Auf 'hr' stellen, sobald Funktion warteliste/testmail kroatisch können.
   // Beim Umstellen auf 'hr' auch den Zusatz „(zasad na engleskom)” streichen: hier in T.hr.klein und in hr/index.html (Testformular).
   hrMailSprache: 'hr', // seit 02.12.2026 (carpd.de/hr live, kroatische Mails auf dem Server)
+  // Italienische Seite (carpd.de/it, gebaut 03.12.2026). Mails auf Italienisch – setzt SQL 085 + die fünf
+  // Mail-Funktionen aus Zweig italienisch-mails voraus. Diese Seite NIE vorher live schalten (sonst schlagen
+  // italienische Anmeldungen fehl). Notfalls 'en' – dann bekämen Italiener englische UK-Mails mit £-Preisen.
+  itMailSprache: 'it',
   server: 'https://pajfamucnxdhnhrekykr.supabase.co/functions/v1/warteliste'
 };
 
@@ -139,6 +145,42 @@ var GRUENDER = {
       aufruf: 'CarpD se pokreće {d} Upiši se sada na listu čekanja i osiguraj osnivačku cijenu.',
       werbungVorab: 'Osnivačka cijena – samo do pokretanja:', werbungTitel: 'CarpD Pro za {p}', werbungJahr: 'godišnje.',
       datenschutz: 'privatnost.html'
+    },
+    it: {
+      titel: 'Posti da tester esauriti? Assicurati il prezzo fondatore.',
+      titelVorn: 'Assicurati il prezzo fondatore di CarpD.',
+      einleitung: 'Iscriviti alla lista d’attesa prima del lancio e avrai CarpD Pro a un prezzo più basso finché resti abbonato.',
+      proJahr: 'all’anno',
+      statt: 'invece di',
+      monatHinweis: function (p) { return 'prezzo normale ' + p.jahr + ' dal lancio · oppure ' + p.monatImJahr + ' con pagamento mensile (12 × ' + p.monat + ')'; },
+      preisFolgt: 'Prezzo in arrivo',
+      punkte: ['Finché il tuo abbonamento continua', 'Badge da fondatore nell’app', 'Solo per la lista d’attesa – solo fino al lancio'],
+      gratis: 'Si parte con 1 mese gratis',
+      knopf: 'Assicurati il prezzo fondatore',
+      bedingungen: 'Condizioni',
+      formTitel: 'Assicurati il prezzo fondatore',
+      email: 'Il tuo indirizzo e-mail', emailPh: 'tuo@email.it',
+      vorname: 'Nome', optional: '(facoltativo)', vornamePh: 'Marco',
+      geraet: 'Il tuo telefono', land: 'Il tuo paese', de: 'Germania', uk: 'Inghilterra',
+      zustimmung: 'Voglio ricevere via e-mail informazioni su CarpD e sul mio prezzo fondatore (disiscrizione in qualsiasi momento). Maggiori dettagli nell’<a href="{d}#warteliste">informativa sulla privacy</a>.',
+      senden: 'Assicurati il prezzo fondatore',
+      klein: 'Riceverai un’e-mail di conferma. Il prezzo fondatore spetta solo agli indirizzi confermati.',
+      danke: 'Sei dentro! Ora conferma il tuo indirizzo e-mail – su Gmail guarda anche in «Promozioni» e nella cartella spam. Al lancio, il 1º marzo 2027, ti invieremo il tuo prezzo fondatore via e-mail. Nell’app accedi preferibilmente con lo stesso indirizzo e-mail.',
+      vorschau: 'Anteprima: qui verrebbe inviata l’e-mail di conferma. Non è stato inviato nulla.',
+      fEmail: 'Controlla il tuo indirizzo e-mail.',
+      fHaken: 'Spunta la casella.',
+      fServer: 'Non ha funzionato. Riprova più tardi.',
+      fNetz: 'Nessuna connessione. Riprova più tardi.',
+      moment: 'Un momento …',
+      beendet: 'L’offerta prezzo fondatore è terminata. Grazie a tutti i fondatori!',
+      geschlossen: 'La lista d’attesa è chiusa – CarpD è disponibile! Chi si è iscritto prima del lancio può ancora attivare il prezzo fondatore nell’app fino al 15 marzo 2027 (Altro → CarpD Pro).',
+      testVoll: 'Tutti i posti sono stati assegnati',
+      testBeendet: 'Iscrizioni dei tester chiuse',
+      testZuText: 'Grazie per l’interesse! Assicurati ora il prezzo fondatore.',
+      kopfKnopf: 'Prezzo fondatore',
+      aufruf: 'CarpD parte il {d}. Iscriviti ora alla lista d’attesa e assicurati il prezzo fondatore.',
+      werbungVorab: 'Prezzo fondatore – solo fino al lancio:', werbungTitel: 'CarpD Pro a {p}', werbungJahr: 'all’anno.',
+      datenschutz: 'privacy.html'
     }
   };
 
@@ -193,6 +235,21 @@ var GRUENDER = {
         'Aktivacija, plaćanje i otkazivanje idu preko App Storea odnosno Google Playa. Otkazati možeš u bilo kojem trenutku u postavkama trgovine.',
         'Zakonska prava (npr. pravo na odustanak) ostaju netaknuta.'
       ]
+    },
+    it: {
+      titel: 'Prezzo fondatore CarpD Pro',
+      punkte: [
+        'CarpD Pro al prezzo fondatore di 39,99 € all’anno invece del prezzo normale di 49,99 € all’anno o 5,99 € al mese (12 × 5,99 € = 71,88 € all’anno).',
+        'Il prezzo fondatore vale finché il tuo abbonamento continua senza interruzioni – salvo adeguamenti da parte di App Store o Google Play dovuti a variazioni fiscali o di cambio.',
+        'L’abbonamento si rinnova secondo le condizioni di App Store o Google Play finché non lo disdici.',
+        'Include lo status di fondatore (badge) nell’app finché l’abbonamento fondatore è attivo.',
+        'Se disdici o il tuo abbonamento scade, il prezzo fondatore e lo status di fondatore decadono. Un abbonamento successivo è possibile solo al prezzo normale allora in vigore.',
+        'Lista d’attesa: il prezzo fondatore può essere attivato solo fino al 15 marzo 2027 compreso e solo con l’indirizzo e-mail confermato nella lista d’attesa.',
+        'Tester: ricevono 1 anno di CarpD Pro gratis. Dopo possono attivare il prezzo fondatore senza scadenza. L’anno gratuito non si rinnova automaticamente e non costa nulla.',
+        'L’abbonamento fondatore parte con 1 mese gratis.',
+        'Attivazione, pagamento e disdetta avvengono tramite App Store o Google Play. Puoi disdire in qualsiasi momento nelle impostazioni dello store.',
+        'Restano salvi i diritti previsti dalla legge (ad es. il diritto di recesso).'
+      ]
     }
   };
 
@@ -227,7 +284,7 @@ var GRUENDER = {
     ziel.innerHTML =
       '<div class="breite gp">' +
         '<div class="gp-text">' +
-          '<p class="gp-marke">Carp<span class="d">D</span> Pro · ' + ({ en: 'Founder price', hr: 'Osnivačka cijena' }[sp] || 'Gründerpreis') + '</p>' +
+          '<p class="gp-marke">Carp<span class="d">D</span> Pro · ' + ({ en: 'Founder price', hr: 'Osnivačka cijena', it: 'Prezzo fondatore' }[sp] || 'Gründerpreis') + '</p>' +
           '<h2>' + esc(vorn ? t.titelVorn : t.titel) + '</h2>' +
           '<p class="gp-einleitung">' + esc(t.einleitung) + '</p>' +
           preisBlock(sp) +
@@ -245,8 +302,8 @@ var GRUENDER = {
             '<fieldset><legend>' + esc(t.geraet) + '</legend><div class="handy-wahl">' +
               '<label><input type="radio" name="handy" value="iphone"><span>iPhone</span></label>' +
               '<label><input type="radio" name="handy" value="android"><span>Android</span></label></div></fieldset>' +
-            // Kroatische Seite: kein Länder-Knopf (Land = HR, wird unten mitgeschickt)
-            (sp === 'hr' ? '' : '<fieldset><legend>' + esc(t.land) + '</legend><div class="handy-wahl">' +
+            // Kroatische und italienische Seite: kein Länder-Knopf (Land = HR bzw. IT, wird unten mitgeschickt)
+            (sp === 'hr' || sp === 'it' ? '' : '<fieldset><legend>' + esc(t.land) + '</legend><div class="handy-wahl">' +
               '<label><input type="radio" name="land" value="DE"' + (sp === 'de' ? ' checked' : '') + '><span>' + esc(t.de) + '</span></label>' +
               '<label><input type="radio" name="land" value="UK"' + (sp === 'en' ? ' checked' : '') + '><span>' + esc(t.uk) + '</span></label></div></fieldset>') +
             '<label class="zustimmung"><input type="checkbox" name="zustimmung"><span>' + t.zustimmung.replace('{d}', pfad + t.datenschutz) + '</span></label>' +
@@ -272,8 +329,9 @@ var GRUENDER = {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           gruender: true, einwilligung: true, email: email, vorname: f.vorname.value.trim(),
-          handy: wahl('handy'), land: sp === 'hr' ? 'HR' : wahl('land'), kanal: kanal, quelle: quelle,
-          sprache: sp === 'hr' ? GRUENDER.hrMailSprache : sp, firma: f.firma.value
+          handy: wahl('handy'), land: sp === 'hr' ? 'HR' : sp === 'it' ? 'IT' : wahl('land'), kanal: kanal,
+          quelle: quelle === 'webseite' && (sp === 'it' || sp === 'hr') ? 'webseite-' + sp : quelle,
+          sprache: sp === 'hr' ? GRUENDER.hrMailSprache : sp === 'it' ? GRUENDER.itMailSprache : sp, firma: f.firma.value
         })
       }).then(function (r) { return r.json().then(function (d) { return r.ok && d.ok; }); })
         .then(function (ok) {
@@ -336,6 +394,7 @@ var GRUENDER = {
     var d = iso.split('-');
     if (sp === 'en') return +d[2] + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+d[1] - 1] + ' ' + d[0];
     if (sp === 'hr') return +d[2] + '. ' + (+d[1]) + '. ' + d[0] + '.';
+    if (sp === 'it') return (+d[2] === 1 ? '1º' : +d[2]) + ' ' + ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'][+d[1] - 1] + ' ' + d[0];
     return d[2] + '.' + d[1] + '.' + d[0];
   }
 
@@ -345,7 +404,7 @@ var GRUENDER = {
     // Ab wechselAb: Knopf → „Gründerpreis sichern“ (Startseite #gruender), Aufruf-Text [data-test-aufruf] → Warteliste.
     // Ab dem Start (launch): Testangler-Knöpfe und Aufruf ausblenden. Nur nach Datum, ohne Server-Anfrage.
     knoepfe: function (opt) {
-      var sp = opt && (opt.sprache === 'en' || opt.sprache === 'hr') ? opt.sprache : 'de';
+      var sp = opt && (opt.sprache === 'en' || opt.sprache === 'hr' || opt.sprache === 'it') ? opt.sprache : 'de';
       var t = T[sp] || T.de, p = phase(VORSCHAU && suche.has('voll'));
       if (p === 'unten') return;
       document.documentElement.setAttribute('data-gruender', p);
@@ -361,7 +420,7 @@ var GRUENDER = {
     starten: function (opt) {
       var ziel = document.getElementById('gruender');
       if (!ziel) return;
-      var sp = opt && (opt.sprache === 'en' || opt.sprache === 'hr') ? opt.sprache : 'de';
+      var sp = opt && (opt.sprache === 'en' || opt.sprache === 'hr' || opt.sprache === 'it') ? opt.sprache : 'de';
       var pfad = (opt && opt.pfad) || '';
       var festOffen = !!(opt && opt.offen);
       // Vorschau: ?voll tut so, als wären alle Testangler-Plätze weg

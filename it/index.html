@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CarpD – l’app per il carpfishing con registro catture, indice di abboccata e mappa delle acque</title>
+  <meta name="description" content="CarpD è l’app solo per il carpfishing: registro catture, indice di abboccata, tendenza della pressione, mappa delle acque, registro delle partenze, crew e luce rossa per la notte. I tuoi spot restano segreti. Per iPhone e Android.">
+  <meta property="og:title" content="CarpD – La tua acqua. I tuoi dati. Il tuo prossimo pesce.">
+  <meta property="og:description" content="L’app solo per il carpfishing. Provala ora gratis – iPhone e Android.">
+  <meta property="og:image" content="https://carpd.de/vorschau.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://carpd.de/it/">
+  <link rel="canonical" href="https://carpd.de/it/">
+  <link rel="alternate" hreflang="de" href="https://carpd.de/">
+  <link rel="alternate" hreflang="en-GB" href="https://carpd.de/uk/">
+  <link rel="alternate" hreflang="hr" href="https://carpd.de/hr/">
+  <link rel="alternate" hreflang="it" href="https://carpd.de/it/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="CarpD">
+  <meta name="twitter:card" content="summary_large_image">
+  <!--VORSCHAU-NOINDEX-->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "name": "CarpD",
+        "url": "https://carpd.de/it/",
+        "description": "L’app solo per il carpfishing: mappa delle acque, meteo, tendenza della pressione, indice di abboccata, registro delle partenze, registro catture con statistiche, crew e luce rossa per la notte. Gli spot restano privati.",
+        "applicationCategory": "SportsApplication",
+        "operatingSystem": "iOS, Android",
+        "inLanguage": ["de", "en", "fr", "it", "pl", "cs", "sk", "sl", "hu", "hr"],
+        "image": "https://carpd.de/vorschau.png?v=2",
+        "offers": [
+          { "@type": "Offer", "name": "CarpD gratis", "price": "0", "priceCurrency": "EUR" },
+          { "@type": "Offer", "name": "CarpD Pro (anno)", "price": "49.99", "priceCurrency": "EUR" },
+          { "@type": "Offer", "name": "CarpD Pro (mese)", "price": "5.99", "priceCurrency": "EUR" }
+        ],
+        "publisher": { "@id": "https://carpd.de/#firma" }
+      },
+      { "@type": "Organization", "@id": "https://carpd.de/#firma", "name": "CarpD", "url": "https://carpd.de/", "logo": "https://carpd.de/apple-touch-icon.png" },
+      { "@type": "WebSite", "name": "CarpD", "url": "https://carpd.de/it/", "inLanguage": "it" }
+    ]
+  }
+  </script>
+  <meta name="theme-color" content="#0B0B0B">
+  <!-- ITALIENISCHE STARTSEITE (03.12.2026, Euro). Inhalt wie ../index.html – bei Änderungen dort auch hier anpassen.
+       Markierungen: IT-BILD / IT-VIDEO = noch deutsche bzw. englische Bilder/Videos, (Mails seit 03.12. italienisch – Seite nur zusammen mit den Mail-Funktionen live schalten). -->
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <style>
+    /* Keine fremden Schriften, keine Tracker, keine Cookies – alles kommt von carpd.de */
+    @font-face { font-family: "Barlow Semi Condensed"; src: url("../schrift/BarlowSemiCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Barlow Semi Condensed"; src: url("../schrift/BarlowSemiCondensed-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+    :root {
+      --nacht: #0B0B0B;
+      --ufer: #14150F;
+      --linie: #2A2C22;
+      --text: #F2F2F2;
+      --schilf: #A3A3A3;
+      --oliv: #8A9A3B;
+      --oliv-hell: #A8BA4A;
+      --knopf-text: #0B0B0B;
+      --marke: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+      --schrift: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --bild-filter: none;
+      /* Grüne Schattierung – im Rotlicht automatisch rot, weil alles aus --oliv gemischt wird */
+      --schein-stark: color-mix(in srgb, var(--oliv) 26%, transparent);
+      --schein: color-mix(in srgb, var(--oliv) 14%, transparent);
+      --schein-leise: color-mix(in srgb, var(--oliv) 7%, transparent);
+      /* Bewegung (nach Emil Kowalski): kräftiges ease-out für Reaktionen, ruhiges ease für Farbwechsel */
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --druck: 160ms;
+      --farbe: 400ms;
+    }
+    /* Rotlicht-Modus: die ganze Seite wie die App nachts – Rot auf Schwarz, kein Weiß */
+    body.rot {
+      --ufer: #1A0605;
+      --linie: #3A0F0C;
+      --text: #E0342B;
+      --schilf: #B3271F;
+      --oliv: #E0342B;
+      --oliv-hell: #FF4A3D;
+      --bild-filter: grayscale(1) brightness(.5) sepia(1) hue-rotate(-50deg) saturate(6);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--nacht); color: var(--text);
+      font-family: var(--schrift); font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+      transition: color var(--farbe) ease, background-color var(--farbe) ease;
+    }
+    section, [id] { scroll-margin-top: 84px; }
+    button, a, summary, label { -webkit-tap-highlight-color: transparent; }
+    a { color: var(--oliv-hell); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color var(--farbe) ease, text-decoration-color 150ms ease; }
+    @media (hover: hover) and (pointer: fine) { a:hover { text-decoration-color: transparent; } }
+    :focus-visible { outline: 2px solid var(--oliv-hell); outline-offset: 3px; }
+    img { max-width: 100%; }
+    .breite { max-width: 1160px; margin: 0 auto; padding: 0 24px; position: relative; }
+    h1, h2, h3 { font-family: var(--marke); font-weight: 700; line-height: 1; margin: 0; }
+    h2 { font-size: clamp(42px, 6vw, 76px); letter-spacing: -.5px; }
+    h3 { font-size: 28px; }
+    p { margin: 0 0 1em; }
+    .leise { color: var(--schilf); }
+    .gross { font-size: 20px; }
+    .d { color: var(--oliv); text-shadow: 0 0 22px var(--schein-stark); transition: color var(--farbe) ease; }
+    .neu { display: inline-block; vertical-align: .35em; margin-left: 8px; padding: 2px 8px; border-radius: 6px; background: var(--oliv); color: var(--knopf-text); font-family: var(--marke); font-weight: 700; font-size: 13px; line-height: 1.3; letter-spacing: .3px; box-shadow: 0 0 14px var(--schein-stark); transition: background-color var(--farbe) ease; }
+
+    .vorschau-hinweis { background: #3A3200; color: #FFE58A; font-size: 14px; text-align: center; padding: 6px 12px; }
+
+    /* Kopfzeile */
+    .kopf { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--nacht) 86%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--linie); }
+    .kopf .breite { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .marke { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--marke); font-weight: 700; font-size: 26px; }
+    .marke img { width: 36px; height: 36px; filter: var(--bild-filter); transition: filter var(--farbe) ease; }
+    .kopf nav { display: flex; align-items: center; gap: 22px; }
+    .kopf nav a:not(.knopf) { color: var(--schilf); text-decoration: none; font-family: var(--marke); font-weight: 600; font-size: 19px; }
+    @media (hover: hover) and (pointer: fine) { .kopf nav a:not(.knopf):hover { color: var(--text); } }
+
+    .knopf {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 56px; padding: 0 28px; border: 0; border-radius: 16px; cursor: pointer;
+      background: var(--oliv); color: var(--knopf-text); text-decoration: none;
+      font-family: var(--marke); font-weight: 700; font-size: 22px;
+      box-shadow: 0 10px 30px -10px var(--schein-stark), inset 0 1px 0 rgba(255,255,255,.18);
+      transition: transform var(--druck) var(--ease-out), background-color var(--farbe) ease, box-shadow 200ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) { .knopf:hover { background: var(--oliv-hell); box-shadow: 0 14px 36px -10px var(--schein-stark), inset 0 1px 0 rgba(255,255,255,.22); } }
+    .knopf:active, .mond:active, .schalter:active, .handy-wahl span:active { transform: scale(0.97); }
+    .knopf:disabled { opacity: .6; cursor: default; transform: none; }
+    .knopf.klein { min-height: 44px; padding: 0 18px; font-size: 19px; border-radius: 12px; white-space: nowrap; }
+    .knopf.rand { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--linie); }
+    @media (hover: hover) and (pointer: fine) { .knopf.rand:hover { background: var(--schein-leise); box-shadow: inset 0 0 0 1.5px var(--oliv); } }
+    .mond {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+      border-radius: 12px; border: 1.5px solid var(--linie); background: transparent; color: var(--text);
+      font-family: var(--marke); font-weight: 600; font-size: 18px; cursor: pointer;
+      transition: transform var(--druck) var(--ease-out), border-color var(--farbe) ease, background-color var(--farbe) ease, color var(--farbe) ease;
+    }
+    .mond svg { width: 18px; height: 18px; fill: currentColor; transition: transform 300ms var(--ease-out); }
+    body.rot .mond { border-color: var(--oliv); background: var(--ufer); }
+    body.rot .mond svg { transform: rotate(-25deg); }
+
+    /* ---------- Start ---------- */
+    .start { padding: 72px 0 96px; position: relative; overflow: hidden;
+      background:
+        radial-gradient(ellipse 48% 58% at 80% 28%, var(--schein-stark), transparent 70%),
+        radial-gradient(ellipse 60% 45% at 0% 100%, var(--schein-leise), transparent 70%); }
+    .start .breite { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: start; }
+    h1 { font-size: clamp(76px, 12vw, 168px); line-height: .86; letter-spacing: -2px; margin: 0 0 28px; }
+    .slogan { font-family: var(--marke); font-weight: 600; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.25; margin: 0 0 26px; }
+    .slogan > span { display: block; }
+    .start .einleitung { font-size: 20px; max-width: 34em; color: var(--schilf); }
+    .start .einleitung strong { color: var(--text); font-weight: 600; }
+    .aufruf { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; margin: 34px 0 20px; }
+    .termine { font-size: 16px; color: var(--schilf); margin: 0; }
+    .eckdaten { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 30px 0 0; padding: 22px 0 0; border-top: 1px solid var(--linie); list-style: none; font-size: 16px; color: var(--schilf); }
+    .eckdaten b { font-family: var(--marke); font-weight: 700; font-size: 22px; color: var(--oliv-hell); margin-right: 6px; }
+
+
+    /* Großer Bildschirm: rechts oben, ganz sichtbar beim Öffnen der Seite (höchstens so hoch wie das Fenster) */
+    .handy-film { display: flex; justify-content: flex-end; align-self: start; margin-top: 0; margin-right: 24px; }
+    .handy-film video { width: auto; height: min(640px, calc(100svh - 150px)); max-width: 100%; display: block; filter: var(--bild-filter);
+      /* weicher Rand nur im schwarzen Bereich um das Handy – kein sichtbarer Kasten auf dem Hintergrund */
+      -webkit-mask-image: linear-gradient(#0000, #000 4%, #000 96%, #0000), linear-gradient(90deg, #0000, #000 5%, #000 95%, #0000);
+      -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(#0000, #000 4%, #000 96%, #0000), linear-gradient(90deg, #0000, #000 5%, #000 95%, #0000);
+              mask-composite: intersect; }
+
+    .protokoll { border: 1px solid color-mix(in srgb, var(--oliv) 30%, var(--linie)); border-radius: 22px; padding: 28px 28px 20px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--oliv) 11%, var(--ufer)), var(--ufer) 48%);
+      box-shadow: 0 40px 90px -30px var(--schein-stark), inset 0 1px 0 color-mix(in srgb, var(--oliv) 28%, transparent);
+      transition: border-color var(--farbe) ease; }
+    .protokoll h2 { font-size: 30px; letter-spacing: 0; margin-bottom: 4px; }
+    .protokoll .unter { font-size: 15px; color: var(--schilf); margin: 0 0 22px; }
+    .protokoll ol { list-style: none; margin: 0; padding: 0; position: relative; }
+    .protokoll ol::before { content: ""; position: absolute; left: 77px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(180deg, var(--linie), color-mix(in srgb, var(--oliv) 55%, var(--linie)) 55%, var(--linie)); }
+    .protokoll li { display: grid; grid-template-columns: 62px 30px 1fr; align-items: baseline; padding: 9px 0; animation: eintrag 500ms var(--ease-out) both; }
+    @keyframes eintrag { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } }
+    .protokoll li:nth-child(1) { animation-delay: 250ms; }
+    .protokoll li:nth-child(2) { animation-delay: 310ms; }
+    .protokoll li:nth-child(3) { animation-delay: 380ms; }
+    .protokoll li:nth-child(4) { animation-delay: 520ms; }
+    .protokoll li:nth-child(5) { animation-delay: 640ms; }
+    .protokoll li:nth-child(6) { animation-delay: 700ms; }
+    .protokoll time { font-family: var(--marke); font-weight: 600; font-size: 22px; font-variant-numeric: tabular-nums; color: var(--schilf); }
+    .protokoll .punkt { justify-self: center; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--schilf); background: var(--ufer); position: relative; top: 1px; transition: border-color var(--farbe) ease, background-color var(--farbe) ease; }
+    .protokoll li.biss .punkt { border-color: var(--oliv); }
+    .protokoll li.fang .punkt { background: var(--oliv); border-color: var(--oliv); width: 16px; height: 16px; box-shadow: 0 0 16px var(--schein-stark); animation: fang-punkt 700ms 620ms var(--ease-out) both; }
+    @keyframes fang-punkt { from { transform: scale(0.6); box-shadow: 0 0 0 0 var(--oliv); } 60% { box-shadow: 0 0 0 9px transparent; } to { transform: scale(1); } }
+    .protokoll li.fang { margin: 4px -14px; padding: 10px 14px; border-radius: 12px; background: var(--schein); grid-template-columns: 62px 30px 1fr; }
+    .protokoll li.fang time, .protokoll li.fang .was { color: var(--text); }
+    .protokoll .was { font-size: 17px; line-height: 1.4; }
+    .protokoll .was small { display: block; color: var(--schilf); font-size: 14px; }
+    .protokoll li.fang .was b { font-family: var(--marke); font-weight: 700; font-size: 26px; display: block; line-height: 1.1; }
+
+    /* ---------- Abschnitte ---------- */
+    section { padding: 112px 0; border-top: 1px solid var(--linie); position: relative; transition: border-color var(--farbe) ease; }
+    /* Dezente grüne Tönung, abwechselnd links und rechts – wie Licht über dem Wasser */
+    .getoent-links { background: radial-gradient(ellipse 55% 70% at 0% 20%, var(--schein-leise), transparent 70%); }
+    .getoent-rechts { background: radial-gradient(ellipse 55% 70% at 100% 30%, var(--schein-leise), transparent 70%); }
+    .abschnitt-kopf { max-width: 780px; margin-bottom: 56px; }
+    .abschnitt-kopf p { font-size: 20px; color: var(--schilf); margin-top: 22px; }
+
+    /* Geheim */
+    .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .liste { padding: 26px 28px 8px; border-radius: 20px; background: linear-gradient(180deg, var(--schein), transparent 60%); border: 1px solid color-mix(in srgb, var(--oliv) 22%, var(--linie)); }
+    .liste.nie { background: linear-gradient(180deg, rgba(255,255,255,.03), transparent 60%); border-color: var(--linie); }
+    .liste h3 { font-size: 26px; padding-bottom: 14px; border-bottom: 2px solid var(--oliv); margin-bottom: 8px; transition: border-color var(--farbe) ease; }
+    .liste.nie h3 { border-bottom-color: var(--schilf); }
+    .liste ul { list-style: none; margin: 0; padding: 0; }
+    .liste li { padding: 16px 0; border-bottom: 1px solid var(--linie); }
+    .liste li:last-child { border-bottom: 0; }
+    .liste li b { display: block; font-weight: 600; }
+    .liste li span { color: var(--schilf); font-size: 16px; }
+    .versprechen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+    .versprechen p { margin: 0; color: var(--schilf); font-size: 16px; padding-left: 18px; border-left: 2px solid var(--oliv); }
+    .versprechen b { display: block; font-family: var(--marke); font-weight: 700; font-size: 24px; color: var(--text); margin-bottom: 6px; line-height: 1.15; }
+
+    /* Session: links die Phasen als Wegweiser, rechts der Inhalt */
+    .session-raster { display: grid; grid-template-columns: 200px 1fr; gap: 56px; }
+    .wegweiser { position: sticky; top: 108px; align-self: start; list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--linie); }
+    .wegweiser li { margin: 0 0 14px; }
+    .wegweiser a { display: block; text-decoration: none; color: var(--schilf); font-family: var(--marke); font-weight: 600; font-size: 21px; position: relative; transition: color 200ms ease; }
+    .wegweiser a::before { content: ""; position: absolute; left: -21px; top: 4px; bottom: 4px; width: 2px; background: var(--oliv); box-shadow: 0 0 12px var(--oliv); transform: scaleY(0); transition: transform 240ms var(--ease-out); }
+    .wegweiser a.aktiv { color: var(--text); }
+    .wegweiser a.aktiv::before { transform: scaleY(1); }
+    .phase { display: grid; grid-template-columns: 230px 1fr; gap: 48px; align-items: start; padding: 56px 0; border-top: 1px solid var(--linie); }
+    .phase:first-child { border-top: 0; padding-top: 0; }
+    .phase .wann { font-family: var(--marke); font-weight: 600; font-size: 20px; color: var(--oliv-hell); margin: 0 0 8px; }
+    .phase h3 { font-size: clamp(34px, 3.8vw, 48px); margin-bottom: 18px; }
+    .phase p { max-width: 36em; color: var(--schilf); }
+    .punkte { list-style: none; margin: 18px 0 0; padding: 0; max-width: 38em; }
+    .punkte li { padding: 12px 0; border-top: 1px solid var(--linie); }
+    .punkte li b { font-weight: 600; }
+    .punkte li span { color: var(--schilf); }
+    .punkte li .neu { color: var(--knopf-text); }
+    .handy { width: 230px; border-radius: 34px; padding: 9px; background: #1c1c1c;
+      box-shadow: 0 0 0 1px var(--linie), 0 40px 80px -24px var(--schein-stark), 0 20px 40px rgba(0,0,0,.45); }
+    .handy img { display: block; width: 100%; height: auto; border-radius: 26px; filter: var(--bild-filter); transition: filter var(--farbe) ease; }
+    .karte-bild { width: 230px; aspect-ratio: 414 / 900; border-radius: 34px; border: 1px solid color-mix(in srgb, var(--oliv) 25%, var(--linie));
+      background:
+        radial-gradient(circle at 30% 30%, var(--schein-stark) 0 8%, transparent 9%),
+        radial-gradient(ellipse 22% 14% at 68% 52%, var(--schein-stark) 0 60%, transparent 62%),
+        radial-gradient(circle at 40% 72%, var(--schein) 0 6%, transparent 7%),
+        repeating-linear-gradient(0deg, transparent 0 38px, rgba(255,255,255,.035) 38px 39px),
+        repeating-linear-gradient(90deg, transparent 0 38px, rgba(255,255,255,.035) 38px 39px),
+        linear-gradient(180deg, color-mix(in srgb, var(--oliv) 9%, var(--ufer)), var(--ufer));
+      box-shadow: 0 40px 80px -24px var(--schein-stark);
+      display: grid; place-items: end start; padding: 22px; }
+    .karte-bild span { font-family: var(--marke); font-weight: 700; font-size: 44px; line-height: .95; color: var(--text); }
+    .karte-bild small { display: block; font-family: var(--schrift); font-weight: 400; font-size: 14px; color: var(--schilf); margin-top: 6px; }
+    .mehr-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+    /* Rotlicht – hier leuchtet es immer rot, auch ohne Schalter */
+    .rotlicht { background: radial-gradient(ellipse 45% 70% at 85% 50%, rgba(224,52,43,.16), transparent 70%); }
+    .rotlicht .breite { display: grid; grid-template-columns: 1fr 250px; gap: 64px; align-items: center; }
+    .rotlicht .handy { position: static; box-shadow: 0 0 0 1px #3A0F0C, 0 40px 90px -20px rgba(224,52,43,.35); }
+    .rotlicht .handy img { filter: none; }
+    .schalter-zeile { display: flex; align-items: center; gap: 18px; margin: 34px 0 0; }
+    .schalter { position: relative; width: 88px; height: 48px; border-radius: 999px; border: 2px solid var(--linie); background: var(--ufer); cursor: pointer; padding: 0; flex: none;
+      transition: transform var(--druck) var(--ease-out), background-color var(--farbe) ease, border-color var(--farbe) ease, box-shadow var(--farbe) ease; }
+    .schalter::after { content: ""; position: absolute; top: 5px; left: 5px; width: 34px; height: 34px; border-radius: 50%; background: var(--schilf); transition: transform 240ms var(--ease-out), width 160ms var(--ease-out), background-color var(--farbe) ease; }
+    .schalter:active::after { width: 40px; }
+    .schalter[aria-pressed="true"] { border-color: #E0342B; background: #2A0806; box-shadow: 0 0 24px rgba(224,52,43,.45); }
+    .schalter[aria-pressed="true"]::after { transform: translateX(40px); background: #E0342B; }
+    .schalter[aria-pressed="true"]:active::after { transform: translateX(34px); }
+    .schalter-text { font-family: var(--marke); font-weight: 600; font-size: 22px; }
+    .schalter-text.neu-text { animation: einblenden 200ms var(--ease-out); }
+    @keyframes einblenden { from { opacity: 0; transform: translateY(3px); } }
+    .nacht-punkte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--linie); }
+    .nacht-punkte p { margin: 0; color: var(--schilf); font-size: 16px; }
+    .nacht-punkte b { display: block; font-family: var(--marke); font-weight: 700; font-size: 22px; color: var(--text); margin-bottom: 4px; }
+
+    /* Video */
+    .video { border-radius: 20px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--oliv) 30%, var(--linie)); background: #000; box-shadow: 0 50px 110px -40px var(--schein-stark); }
+    .video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; filter: var(--bild-filter); }
+    .klein-text { font-size: 14px; color: var(--schilf); margin-top: 12px; }
+
+    /* Crews */
+    .crews .breite { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .crews ul { list-style: none; margin: 0; padding: 0; }
+    .crews li { padding: 18px 0; border-bottom: 1px solid var(--linie); }
+    .crews li:first-child { padding-top: 0; }
+    .crews li b { display: block; font-family: var(--marke); font-weight: 700; font-size: 24px; margin-bottom: 4px; }
+    .crews li span { color: var(--schilf); }
+    .crews li .neu { color: var(--knopf-text); }
+
+    /* Testangler */
+    .test { background: radial-gradient(ellipse 50% 70% at 15% 35%, var(--schein), transparent 70%), radial-gradient(ellipse 40% 60% at 90% 80%, var(--schein-leise), transparent 70%); }
+    .test .breite { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .plaetze { font-family: var(--marke); font-weight: 700; font-size: clamp(110px, 16vw, 200px); line-height: .8; color: var(--oliv); margin: 0 0 18px; text-shadow: 0 0 60px var(--schein-stark); transition: color var(--farbe) ease; }
+    .schritte { list-style: none; counter-reset: s; padding: 0; margin: 30px 0 0; }
+    .schritte li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 6px; padding: 14px 0; border-top: 1px solid var(--linie); }
+    .schritte li::before { content: counter(s); font-family: var(--marke); font-weight: 700; font-size: 26px; color: var(--oliv-hell); line-height: 1.2; }
+    .schritte b { display: block; font-weight: 600; }
+    .schritte span { color: var(--schilf); }
+    .formular { border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 16px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--oliv) 10%, var(--ufer)), var(--ufer) 50%);
+      border: 1px solid color-mix(in srgb, var(--oliv) 30%, var(--linie));
+      box-shadow: 0 40px 90px -30px var(--schein-stark), inset 0 1px 0 color-mix(in srgb, var(--oliv) 25%, transparent); }
+    .formular h3 { font-size: 30px; }
+    .formular label.feld { font-weight: 600; font-size: 16px; display: flex; flex-direction: column; gap: 8px; }
+    input[type=email] { min-height: 56px; padding: 0 18px; border-radius: 14px; border: 1.5px solid var(--linie); background: var(--nacht); color: var(--text); font-size: 18px; font-family: inherit; transition: border-color 150ms ease, box-shadow 150ms ease; }
+    input[type=email]:focus { outline: none; border-color: var(--oliv); box-shadow: 0 0 0 4px var(--schein); }
+    .formular fieldset { border: 0; margin: 0; padding: 0; }
+    .formular legend { font-weight: 600; font-size: 16px; margin-bottom: 8px; padding: 0; }
+    .handy-wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .handy-wahl label { position: relative; }
+    .handy-wahl input { position: absolute; opacity: 0; }
+    .handy-wahl span { display: block; text-align: center; min-height: 56px; line-height: 52px; border-radius: 14px; border: 1.5px solid var(--linie); background: var(--nacht); font-family: var(--marke); font-weight: 600; font-size: 20px; cursor: pointer;
+      transition: transform var(--druck) var(--ease-out), border-color 150ms ease, color 150ms ease, background-color 150ms ease; }
+    .handy-wahl input:checked + span { border-color: var(--oliv); color: var(--oliv-hell); background: var(--schein); }
+    .handy-wahl input:focus-visible + span { outline: 2px solid var(--oliv-hell); outline-offset: 2px; }
+    .android-hinweis { display: none; font-size: 16px; line-height: 1.4; color: var(--text); margin: 0; padding: 12px 14px; border-left: 4px solid var(--oliv); background: var(--schein-stark); border-radius: 10px; }
+    .android-hinweis b { color: var(--oliv-hell); }
+    .android-hinweis.an { display: block; animation: einblenden 200ms var(--ease-out); }
+    .zustimmung { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--schilf); cursor: pointer; }
+    .zustimmung input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--oliv); }
+    .meldung { min-height: 24px; margin: 0; font-weight: 600; }
+    .meldung.zeigen { animation: einblenden 200ms var(--ease-out); }
+    .meldung.gut { color: var(--oliv-hell); }
+    .meldung.schlecht { color: #E0342B; }
+    .falle { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .test-zu { display: none; }
+    .test.voll .test-offen { display: none; }
+    .test.voll .test-zu { display: flex; }
+    /* Testangler voll (oder ab 01.01.): alles rund ums Testen ausblenden – gesetzt von gruender.js */
+    html[data-gruender="vorn"] #test, html[data-gruender="vorn"] .nur-test, html[data-gruender="vorn"] .start .termine { display: none; }
+    .knapp { margin: 0; font-weight: 700; color: var(--oliv-hell); font-size: 1.1rem; }
+
+    /* Besucher aus der Werbung (?utm_source=…): drei Vorteile + Formular gleich oben (Rest der Seite bleibt darunter) */
+    .vorteile { display: none; list-style: none; padding: 0; margin: 26px 0 22px; }
+    .vorteile li { position: relative; padding: 8px 0 8px 36px; font-size: 19px; font-weight: 600; line-height: 1.35; }
+    .vorteile li::before { content: "✓"; position: absolute; left: 0; top: 6px; width: 26px; height: 26px; border-radius: 50%; background: var(--oliv); color: var(--knopf-text); font-size: 16px; line-height: 26px; text-align: center; font-weight: 700; }
+    .formular-oben { display: none; }
+    .wasist { display: none; }
+    /* Nur für Besucher aus der Werbung: gleich sagen, was CarpD ist (der Einleitungstext ist dort ausgeblendet) */
+    body.werbung .wasist { display: block; margin: 6px 0 8px; font-size: 1.25rem; line-height: 1.25; font-weight: 600; color: var(--oliv-hell, #A8BA4A); }
+    body.werbung .start .slogan { margin: 0 0 12px; }
+    body.werbung .vorteile { margin: 12px 0 14px; }
+    body.werbung .vorteile li { padding-top: 5px; padding-bottom: 5px; }
+    body.werbung .vorteile li::before { top: 3px; }
+    body.werbung .vorteile { display: block; }
+    body.werbung .formular-oben { display: block; margin: 6px 0 28px; }
+    body.werbung .start .einleitung, body.werbung .start .aufruf, body.werbung .start .termine { display: none; }
+    body.werbung .start { padding-top: 18px; }
+    /* Anzeigen-Besucher: das Angebot ist die Überschrift (Punkt 1 der Liste wäre doppelt) */
+    .h-werbung { display: none; }
+    body.werbung .h-normal { display: none; }
+    body.werbung .h-werbung { display: block; }
+    body.werbung h1 { font-size: clamp(54px, 9vw, 120px); line-height: .9; letter-spacing: -1px; margin: 0 0 14px; }
+    body.werbung h1 em { font-style: normal; color: var(--oliv-hell); }
+    body.werbung h1 .vorab { display: block; font-size: 26px; line-height: 1.2; letter-spacing: 0; color: var(--oliv-hell); margin: 0 0 6px; }
+    body.werbung .vorteile li:first-child { display: none; }
+    /* Ab dem Wechsel (01.01. oder Testangler voll): Anzeigen-Besucher sehen den Gründerpreis als Überschrift */
+    .h-gp { display: none; }
+    body.werbung-gp .h-normal { display: none; }
+    body.werbung-gp .h-gp { display: block; }
+    body.werbung-gp h1 { font-size: clamp(54px, 9vw, 120px); line-height: .9; letter-spacing: -1px; margin: 0 0 14px; }
+    body.werbung-gp h1 em { font-style: normal; color: var(--oliv-hell); }
+    body.werbung-gp h1 .vorab { display: block; font-size: 26px; line-height: 1.2; letter-spacing: 0; color: var(--oliv-hell); margin: 0 0 6px; }
+    body.werbung-gp .wasist { display: block; margin: 6px 0 8px; font-size: 1.25rem; line-height: 1.25; font-weight: 600; color: var(--oliv-hell, #A8BA4A); }
+    body.werbung-gp .start .einleitung, body.werbung-gp .start .aufruf, body.werbung-gp .start .termine { display: none; }
+    body.werbung-gp .start { padding-top: 18px; padding-bottom: 24px; }
+    @media (max-width: 980px) { body.werbung-gp .start .eckdaten, body.werbung-gp .start .breite > :nth-child(2) { display: none; } }
+
+    /* Warteliste */
+    .warte .breite > * { max-width: 780px; }
+    .warte form { display: flex; gap: 10px; margin-top: 26px; }
+    .warte input[type=email] { flex: 1; min-width: 0; }
+
+    /* Fragen */
+    .fragen .breite > * { max-width: 880px; }
+    details { border-bottom: 1px solid var(--linie); }
+    summary { cursor: pointer; list-style: none; padding: 22px 44px 22px 0; position: relative; font-family: var(--marke); font-weight: 600; font-size: 25px; transition: color 150ms ease; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: 4px; top: 18px; font-size: 30px; color: var(--oliv-hell); transition: transform 200ms var(--ease-out); }
+    @media (hover: hover) and (pointer: fine) { summary:hover { color: var(--oliv-hell); } }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: var(--schilf); padding-bottom: 12px; max-width: 40em; }
+    details[open] p { animation: einblenden 220ms var(--ease-out); }
+
+    /* Wir */
+    .wir .breite { display: grid; grid-template-columns: 150px minmax(0, 780px); gap: 48px; align-items: start; }
+    .wir img { width: 150px; height: 150px; filter: var(--bild-filter) drop-shadow(0 0 30px var(--schein-stark)); transition: filter var(--farbe) ease; }
+    .wir p { font-size: 21px; color: var(--schilf); }
+    .wir .gruss { font-family: var(--marke); font-weight: 700; font-size: 34px; color: var(--oliv-hell); margin: 28px 0 0; text-shadow: 0 0 30px var(--schein-stark); }
+    /* Vorstellungsvideo (Hochformat) unter dem Gruß */
+    .wir figure { margin: 36px 0 0; max-width: 360px; }
+    .wir figure video { display: block; width: 100%; height: auto; border-radius: 24px; background: #000; filter: var(--bild-filter); }
+
+    footer { border-top: 1px solid var(--linie); padding: 40px 0 56px; color: var(--schilf); font-size: 15px; background: linear-gradient(180deg, var(--schein-leise), transparent 80%); }
+    footer .breite { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 32px; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    footer a { color: var(--schilf); }
+    footer strong { color: var(--text); font-family: var(--marke); font-weight: 700; font-size: 18px; margin-right: 10px; }
+
+    @media (max-width: 980px) {
+      .handy-film { justify-content: center; margin: 0; }
+      .handy-film video { width: 100%; max-width: 300px; height: auto; }
+      .start .breite, .zwei, .rotlicht .breite, .crews .breite, .test .breite { grid-template-columns: 1fr; gap: 48px; }
+      .protokoll { position: static; }
+      .session-raster { grid-template-columns: 1fr; gap: 0; }
+      .wegweiser { display: none; }
+      .kopf nav a:not(.knopf) { display: none; }
+      section { padding: 84px 0; }
+      .versprechen, .nacht-punkte { grid-template-columns: 1fr; gap: 22px; }
+      .start { background: radial-gradient(ellipse 90% 40% at 70% 62%, var(--schein-stark), transparent 70%); }
+    }
+    @media (max-width: 760px) {
+      .phase { grid-template-columns: 1fr; gap: 28px; }
+      .handy, .karte-bild { position: static; width: 210px; }
+      .wir .breite { grid-template-columns: 1fr; gap: 24px; }
+      .wir img { width: 110px; height: 110px; }
+    }
+    @media (max-width: 520px) {
+      body { font-size: 17px; }
+      .breite { padding: 0 16px; }
+      .start { padding-top: 44px; }
+      .mond span { display: none; }
+      .kopf nav { gap: 10px; }
+      .knopf.klein { padding: 0 14px; font-size: 17px; }
+      .protokoll { padding: 22px 18px 14px; }
+      .protokoll ol::before { left: 67px; }
+      .protokoll li, .protokoll li.fang { grid-template-columns: 54px 26px 1fr; }
+      .protokoll li.fang { margin: 4px -10px; padding: 10px; }
+      .liste { padding: 22px 18px 4px; }
+      .warte form { flex-direction: column; }
+      .formular { padding: 22px; }
+      .aufruf .knopf { flex: 1 1 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .protokoll li, .protokoll li.fang .punkt, .schalter-text.neu-text, .meldung.zeigen, details[open] p, .android-hinweis.an { animation: nur-blende 200ms ease both; }
+      @keyframes nur-blende { from { opacity: 0; } }
+      .knopf:active, .mond:active, .schalter:active, .handy-wahl span:active { transform: none; }
+      .schalter::after, .mond svg, .wegweiser a::before { transition: background-color var(--farbe) ease; }
+    }
+      .marke .tm { font-size: .6em; font-weight: inherit; line-height: 0; vertical-align: .6em; margin-left: 2px; color: var(--text); }
+    .nicht-testen { margin: 4px 0 0; padding-top: 14px; border-top: 1px solid var(--linie); font-size: 16px; line-height: 1.5; }
+    .nicht-testen a { display: inline-block; font-weight: 600; padding: 6px 0; }
+    .tm-hinweis { flex-basis: 100%; width: 100%; margin: 12px 0 0; font-size: 14px; }
+    @media (max-width: 380px) { .kopf .knopf.klein { padding-inline: 8px; font-size: 15px; } .kopf .marke { gap: 8px; } }
+  </style>
+  <link rel="stylesheet" href="../gruender.css">
+</head>
+<body>
+
+  <header class="kopf">
+    <div class="breite">
+      <a class="marke" href="#"><img src="../logo.svg" alt="" width="36" height="36"><span>Carp<span class="d">D</span><sup class="tm">™</sup></span></a>
+      <nav>
+        <a href="#session">Funzioni</a>
+        <a href="prezzi.html">Gratis e Pro</a>
+        <a href="#crews">Crew</a>
+        <a href="../hilfe/?lang=en" hreflang="en" title="Guida e FAQ (in inglese)">Aiuto e FAQ</a>
+        <a href="../" hreflang="de" lang="de" title="Deutsch">DE</a>
+        <a href="../uk/" hreflang="en-GB" lang="en" title="English (UK)">EN</a>
+        <button class="mond" type="button" data-rotlicht aria-pressed="false" title="Luce rossa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Luce rossa</span>
+        </button>
+        <a class="knopf klein" href="#test">Diventa tester</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Start -->
+    <div class="start">
+      <div class="breite">
+        <div>
+          <h1><span class="h-normal">Ogni partenza conta.</span><span class="h-werbung"><span class="vorab">Per i tester:</span>1 anno di CarpD Pro <em>gratis.</em></span><span class="h-gp"></span></h1>
+          <p class="wasist">L’app solo per chi pesca le carpe</p>
+          <p class="slogan">
+            <span>La tua acqua.</span>
+            <span>I tuoi dati.</span>
+            <span>Il tuo prossimo pesce.</span>
+          </p>
+          <ul class="vorteile" aria-label="Cosa ricevi come tester">
+            <li><strong>1 anno di CarpD Pro gratis</strong>, con tutte le funzioni</li>
+            <li><strong>Provala subito</strong>, su iPhone o Android</li>
+            <li>Basta la tua e-mail. Nessun costo, ti cancelli quando vuoi.</li>
+          </ul>
+          <div class="formular-oben" id="formularOben"></div>
+          <p class="einleitung">CarpD è l’app <strong>solo per il carpfishing</strong>. Meteo, tendenza della pressione e indice di abboccata li hai sotto gli occhi appena arrivi al lago. Partenze e catture le segni con un tocco, ora e meteo li salva l’app da sola. Fatta per la notte e per le mani bagnate.</p>
+          <div class="aufruf">
+            <a class="knopf" href="#test">Diventa tester ora</a>
+            <a class="knopf rand" href="#video">Guarda il tour</a>
+          </div>
+          <p class="termine">Provala ora gratis, su iPhone o Android.<br>Su App Store e Google Play dal 1º marzo 2027.</p>
+          <ul class="eckdaten">
+            <li><b>13</b>paesi con le loro acque</li>
+            <li><b>10</b>lingue</li>
+            <li>Da carpisti per carpisti</li>
+          </ul>
+        </div>
+
+        <aside class="handy-film" aria-label="CarpD in azione: riprese reali dall’app">
+          <!-- IT-VIDEO: Bildschirm-Film der App (noch deutsche App, wie auf allen Seiten) -->
+          <video src="../video/carpd-handy.mp4" poster="../video/carpd-handy.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="1300"></video>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Datenschutz -->
+    <section id="datenschutz" class="getoent-links">
+      <div class="breite">
+        <div class="abschnitt-kopf">
+          <h2>I tuoi spot restano segreti.</h2>
+          <p>Un buon spot è la cosa più preziosa che un carpista ha. Per questo CarpD è pensata fin dall’inizio perché resti solo tuo.</p>
+        </div>
+        <div class="zwei">
+          <div class="liste">
+            <h3>Resta sul tuo telefono</h3>
+            <ul>
+              <li><b>Catture con il punto esatto</b><span>Per ogni cattura decidi tu se condividerla e con chi. L’impostazione predefinita è sempre: privata.</span></li>
+              <li><b>I tuoi spot</b><span>Postazione e punto pasturato sulla mappa satellitare, profondità, fondale, distanza in metri o in wrap, riferimento e piano di pasturazione. Li vedi solo tu – a meno che tu non condivida uno spot di proposito con la tua crew.</span></li>
+              <li><b>Foto e note</b><span>Senza account niente di tutto questo va su un server. Con account e backup cloud le vedi solo tu.</span></li>
+            </ul>
+          </div>
+          <div class="liste nie">
+            <h3>Non va mai ad altri</h3>
+            <ul>
+              <li><b>Il punto del tuo spot</b><span>Nemmeno nella crew e nemmeno nelle statistiche anonime. Lì compare al massimo il nome dell’acqua.</span></li>
+              <li><b>La posizione nelle foto condivise</b><span>Le foto per la tua crew non hanno dati GPS, e sponda, alberi e case sullo sfondo li sfochi con il dito.</span></li>
+              <li><b>Esca, montatura e note</b><span>Restano a te, anche quando mostri una cattura nella tua crew.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="versprechen">
+          <p><b>Condivisione in differita</b>Mostra le catture solo a fine sessione o 3, 7 o 14 giorni dopo, quando sei già da tutt’altra parte.</p>
+          <p><b>Niente pubblicità, niente tracciamento</b>Nessuna rete pubblicitaria, nessuno strumento di analisi, nessuna vendita di dati. Nemmeno su questo sito.</p>
+          <p><b>Server in Germania</b>Se scegli di usare un account, i tuoi dati stanno a Francoforte sul Meno. Elimini l’account e si cancella tutto, subito.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Funktionen in der Reihenfolge einer Session -->
+    <section id="session" class="getoent-rechts">
+      <div class="breite">
+        <div class="abschnitt-kopf">
+          <h2>Tutto quello che ti serve in pesca.</h2>
+          <p>Solo per il carpfishing, senza fronzoli pensati per altre tecniche. Nell’ordine in cui ti serve: dalla preparazione al riepilogo.</p>
+        </div>
+
+        <div class="session-raster">
+          <ul class="wegweiser" aria-label="Le fasi di una sessione">
+            <li><a href="#vorher">Prima</a></li>
+            <li><a href="#am-wasser">Sul posto</a></li>
+            <li><a href="#wenn-es-piept">Quando suona</a></li>
+            <li><a href="#danach">Dopo</a></li>
+          </ul>
+
+          <div>
+            <div class="phase" id="vorher">
+              <!-- IT-BILD -->
+              <div class="handy"><img src="../bilder/karte.jpg" alt="Mappa di CarpD con vista satellitare, postazione e punto pasturato di due spot (dati di esempio, app in tedesco)" width="414" height="900" loading="lazy"></div>
+              <div>
+                <p class="wann">Prima</p>
+                <h3>Pianifica cosa portare.</h3>
+                <ul class="punkte">
+                  <li><b>Mappa delle acque.</b> <span>Laghi, laghetti, fiumi e canali in 13 paesi sulla mappa satellitare, anche senza rete.</span></li>
+                  <li><b>Vai lì</b><span class="neu">NOVITÀ</span> <span>Tocca il lago, premi «Vai lì» e Mappe di Apple o Google Maps ti ci portano. Se vuoi, direttamente al tuo spot.</span></li>
+                  <li><b>Calendario</b><span class="neu">NOVITÀ</span> <span>Uscite per tutto l’anno, con le previsioni meteo e le tue sessioni passate nella vista mensile.</span></li>
+                  <li><b>Calcolatore pasturazione</b><span class="neu">NOVITÀ</span> <span>Quanta pastura per la tua uscita? Stime in base alla temperatura dell’acqua – e il calcolatore impara dalle tue sessioni.</span></li>
+                  <li><b>Lista e permessi.</b> <span>Da spuntare, con i tuoi modelli, e un promemoria prima che la tua licenza di pesca scada.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="phase" id="am-wasser">
+              <!-- IT-BILD -->
+              <div class="handy"><img src="../bilder/heute.jpg" alt="Schermata Oggi di CarpD con meteo, vento e indice di abboccata (app in tedesco)" width="414" height="900"></div>
+              <div>
+                <p class="wann">Sul posto</p>
+                <h3>Tutto a colpo d’occhio.</h3>
+                <ul class="punkte">
+                  <li><b>Pressione con previsione</b><span class="neu">NOVITÀ</span> <span>In salita, in discesa o stabile: 3 giorni indietro e 5 giorni avanti, con una tendenza come «sale a 1039 hPa entro venerdì». In più il vento con la freccia della direzione.</span></li>
+                  <li><b>«Adesso» nel dettaglio</b><span class="neu">NOVITÀ</span> <span>Un tocco sul meteo mostra temperatura percepita, raffiche, umidità e probabilità di pioggia.</span></li>
+                  <li><b>Indice di abboccata.</b> <span>Quando conviene? Da pressione, meteo, luna e temperatura dell’acqua, con il momento migliore delle prossime 24 ore. Una stima che impara dalle tue partenze.</span></li>
+                  <li><b>Temperatura dell’acqua, sole e luna.</b> <span>Stimata per la tua acqua, in più orari del sole, fase lunare e orari della luna.</span></li>
+                  <li><b>Widget</b><span class="neu">NOVITÀ</span> <span>Acqua, pressione e vento direttamente sulla schermata Home, senza aprire l’app. In più un widget crew con le ultime catture e i messaggi.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="phase" id="wenn-es-piept">
+              <!-- IT-BILD -->
+              <div class="handy"><img src="../bilder/fang.jpg" alt="Schermata di CarpD per registrare una cattura con un peso di 24,1 kg (app in tedesco)" width="414" height="900"></div>
+              <div>
+                <p class="wann">Quando suona</p>
+                <h3>Un tocco per canna.</h3>
+                <ul class="punkte">
+                  <li><b>Registro delle partenze.</b> <span>Un pulsante grande per canna: partenza, mancata, pesce perso, con ora e meteo.</span></li>
+                  <li><b>Cattura in pochi secondi.</b> <span>Tocchi peso, tipo, canna ed esca. Ora, luogo e meteo li salva CarpD in automatico, e con «5 min fa» l’ora è giusta anche dopo la slamatura.</span></li>
+                  <li><b>Foto della cattura con autoscatto.</b> <span>Conto alla rovescia con segnale acustico e raffica, poi scegli tu la foto migliore.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="phase" id="danach">
+              <!-- IT-BILD -->
+              <div class="handy"><img src="../bilder/rueckblick.jpg" alt="Riepilogo dell’anno di CarpD con 20 carpe e il pesce più grosso di 22,1 kg (app in tedesco)" width="414" height="900"></div>
+              <div>
+                <p class="wann">Dopo</p>
+                <h3>Guarda cosa funziona davvero.</h3>
+                <ul class="punkte">
+                  <li><b>Registro catture e statistiche.</b> <span>Il pesce più grosso, catture per esca, per tendenza della pressione e per ora del giorno. Vedi cosa funziona per te.</span></li>
+                  <li><b>Mappa degli spot</b><span class="neu">NOVITÀ</span> <span>Metti postazione e punto pasturato sulla mappa satellitare, CarpD misura la distanza, in metri o in wrap (da 9 a 13 ft). Li vedi solo tu.</span></li>
+                  <li><b>Riepilogo dell’anno.</b> <span>La tua stagione di carpfishing in un’immagine da condividere.</span></li>
+                </ul>
+                <div class="mehr-links">
+                  <a class="knopf rand" href="funzioni.html">Tutte le funzioni nel dettaglio</a>
+                  <a class="knopf rand" href="prezzi.html">Gratis e Pro a confronto</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rotlicht -->
+    <section class="rotlicht" id="rotlicht">
+      <div class="breite">
+        <div>
+          <h2>Fatta per la notte.</h2>
+          <p class="leise gross" style="margin-top:22px">Modalità luce rossa: tutta l’app in rosso su nero, così di notte la luce non abbaglia né te né i vicini di sponda. Se vuoi, CarpD passa da sola alla luce rossa al tramonto.</p>
+          <div class="schalter-zeile">
+            <button class="schalter" type="button" data-rotlicht aria-pressed="false" aria-label="Luce rossa per questa pagina"></button>
+            <span class="schalter-text" id="schalterText">Provala qui sulla pagina</span>
+          </div>
+          <div class="nacht-punkte">
+            <p><b>Pulsanti grandi</b>Per le mani bagnate e per scrivere poco.</p>
+            <p><b>Senza rete</b>Tutto funziona offline. Il meteo mancante CarpD lo recupera più tardi.</p>
+            <p><b>Avvisi</b>In caso di temporale, tempesta o cambio del tempo l’app ti avvisa.</p>
+          </div>
+        </div>
+        <!-- IT-BILD -->
+        <div class="handy"><img src="../bilder/rotlicht.jpg" alt="CarpD in modalità luce rossa (app in tedesco)" width="414" height="900"></div>
+      </div>
+    </section>
+
+    <!-- Video -->
+    <section id="video" class="getoent-links">
+      <div class="breite">
+        <div class="abschnitt-kopf">
+          <h2>Carp<span class="d">D</span> in 7 minuti.</h2>
+          <p>Il grande tour: tutte le funzioni in 28 brevi capitoli, da Oggi e dalla mappa delle acque, passando per previsione della pressione, mappa degli spot e widget, fino a registro catture, postazioni crew e luce rossa. Per ora in inglese.</p>
+        </div>
+        <div class="video">
+          <!-- IT-VIDEO: englische Fassung des Rundgangs (wie uk/index.html) -->
+          <video controls playsinline preload="none" poster="../video/carpd-rundgang-v6-en.jpg">
+            <source src="../video/carpd-rundgang-v6-en.mp4" type="video/mp4">
+            Il tuo browser non riesce a riprodurre il video. <a href="../video/carpd-rundgang-v6-en.mp4">Scarica il video</a>.
+          </video>
+        </div>
+        <p class="klein-text">Musica: «Arcadia» e «Unity» di Kevin MacLeod (incompetech.com), licenza CC BY 4.0. Dati di esempio, acque scelte liberamente.</p>
+      </div>
+    </section>
+
+    <!-- Crews -->
+    <section class="crews getoent-rechts" id="crews">
+      <div class="breite">
+        <div>
+          <h2>Crew: solo i tuoi amici.<span class="neu">NOVITÀ</span></h2>
+          <p class="leise gross" style="margin-top:22px">Gruppi chiusi fino a 20 pescatori. Quello che si condivide lì dentro non lo vede nessun altro. Niente è pubblico.</p>
+        </div>
+        <ul>
+          <li><b>Condividi le catture, fai i complimenti</b><span>Foto, tipo, peso e acqua, mai il tuo spot, la tua esca o la tua montatura.</span></li>
+          <li><b>Chi va a pesca e quando?</b><span>Mostra le tue uscite nella crew e partite insieme con «Ci sono», passaggio in auto compreso.</span></li>
+          <li><b>Postazioni crew<span class="neu">NOVITÀ</span></b><span>Pianificate insieme chi lancia dove: una postazione comune sulla mappa satellitare, ognuno mette le sue canne con il suo colore, con metri, profondità e piano di pasturazione.</span></li>
+          <li><b>Chat della crew</b><span>Scrivete come in una chat di gruppo, le catture condivise compaiono direttamente nella conversazione. Notifiche sul telefono, ogni crew si può silenziare a parte.</span></li>
+          <li><b>Si entra solo con un codice</b><span>Capo e admin invitano. Segnalare e bloccare si può sempre.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Hilfe & FAQ (wie ../index.html; Hilfe-Center gibt es nur DE/EN → Link auf die englische Hilfe) -->
+    <section class="fragen" id="faq">
+      <div class="breite">
+        <div class="abschnitt-kopf" style="margin-bottom:32px">
+          <h2>Buone domande.</h2>
+          <p>Le cinque domande che sentiamo più spesso. A tutte le altre rispondono la guida e il nostro assistente «Ask CarpD» (per ora in inglese).</p>
+        </div>
+        <details><summary>I miei spot sono protetti?</summary><p>Sì. Gli spot e le posizioni esatte non lasciano mai il tuo telefono – tranne che nel tuo backup cloud privato, a cui accedi solo tu. Le crew vedono solo il nome dell’acqua, le statistiche anonime solo l’acqua, mai il punto sulla sponda.</p></details>
+        <details><summary>Dove sono i miei dati?</summary><p>Tutto quello che inserisci sta sul tuo telefono. Solo se usi un account (crew, backup cloud) o attivi le statistiche anonime, qualcosa arriva sul nostro server: Supabase, nel centro dati di Francoforte sul Meno, in Germania.</p></details>
+        <details><summary>Quanto costa CarpD Pro?</summary><p>49,99 € l’anno (cioè 4,17 € al mese) oppure 5,99 € al mese. Si paga tramite App Store o Google Play. Chi si iscrive alla lista d’attesa prima del lancio ottiene il <a href="#gruender">prezzo fondatore</a> di 39,99 € l’anno.</p></details>
+        <details><summary>CarpD funziona senza rete?</summary><p>Sì. Sessioni, partenze, catture, foto, registro catture, spot e permessi funzionano senza rete, e le acque di 13 paesi sono già nell’app. Se al momento della cattura manca il meteo, CarpD lo scarica appena torni ad avere rete.</p></details>
+        <details><summary>Come elimino il mio account?</summary><p>Nell’app, in Altro → Account → «Elimina account». Il tuo account e tutto ciò che vi è collegato viene cancellato subito dal server – anche i backup cloud e quello che hai condiviso nelle crew. Sul tuo telefono resta tutto.</p></details>
+        <p style="margin-top:32px"><a class="knopf rand" href="../hilfe/?lang=en" hreflang="en">Tutte le domande (in inglese – i prezzi in sterline valgono per il Regno Unito, in Italia valgono i prezzi in euro)</a></p>
+      </div>
+    </section>
+
+    <!-- Testangler (wie ../index.html; gemeinsame 200 Plätze mit Deutschland, Stand-Abfrage wie hr mit land=DE). Von Hand: class="test voll". -->
+    <section class="test" id="test">
+      <div class="breite">
+        <div>
+          <p class="plaetze">200</p>
+          <h2>Cerchiamo tester.</h2>
+          <p class="leise gross" style="margin-top:22px">Prova CarpD <strong style="color:var(--text)">adesso</strong> su iPhone o Android. Per ringraziarti ricevi <strong style="color:var(--text)">1 anno di CarpD Pro gratis, con tutte le funzioni</strong>.</p>
+          <ol class="schritte">
+            <li><div><b>Iscriviti</b><span>Inserisci la tua e-mail e scegli il tuo telefono – fatto, sei subito dentro.</span></div></li>
+            <li><div><b>Scarica l’app</b><span>iPhone: subito dopo l’iscrizione, tramite TestFlight. Android: entro 1 o 2 giorni, tramite Google Play.</span></div></li>
+            <li><div><b>Pesca e dicci la tua</b><span>Usa CarpD nelle tue sessioni e dicci direttamente nell’app cosa va bene e cosa manca.</span></div></li>
+          </ol>
+        </div>
+
+        <div>
+          <form id="testForm" class="formular test-offen" novalidate>
+            <h3>Iscriviti ora</h3>
+            <p id="testFrei" class="knapp" hidden></p>
+            <label class="feld">Il tuo indirizzo e-mail
+              <input type="email" name="email" placeholder="tuo@email.it" autocomplete="email" required>
+            </label>
+            <fieldset>
+              <legend>Il tuo telefono</legend>
+              <div class="handy-wahl">
+                <label><input type="radio" name="handy" value="iphone"><span>iPhone</span></label>
+                <label><input type="radio" name="handy" value="android"><span>Android</span></label>
+              </div>
+            </fieldset>
+            <p class="android-hinweis" id="testHinweis"><b>Importante su Android:</b> qui sopra inserisci l’e-mail con cui hai fatto l’accesso al <b>Play Store</b> (di solito @gmail.com). Solo con questo indirizzo Google può abilitarti al test. La trovi nel Play Store toccando l’immagine del profilo in alto a destra.</p>
+            <label class="zustimmung"><input type="checkbox" name="zustimmung"><span>Ho letto l’<a href="privacy.html#testangler">informativa sulla privacy</a> e accetto che mi contattiate via e-mail per la fase di test, il mio anno gratis e il prezzo fondatore (disiscrizione in qualsiasi momento).</span></label>
+            <input type="text" name="firma" tabindex="-1" autocomplete="off" class="falle" aria-hidden="true">
+            <button class="knopf" type="submit">Iscriviti come tester</button>
+            <p id="testMeldung" class="meldung" role="status"></p>
+            <p class="klein-text" style="margin:0">Nessuna e-mail di conferma: la tua iscrizione vale subito. Domande? <a href="mailto:test@carpd.de">test@carpd.de</a></p>
+            <p class="nicht-testen">Non vuoi fare il tester? <a href="#gruender">Iscriviti alla lista d’attesa e assicurati il prezzo fondatore</a></p>
+          </form>
+
+          <div class="formular test-zu">
+            <h3>Fase di test al completo – grazie per l’interesse!</h3>
+            <p class="leise" style="margin:0">Tutti i 200 posti sono stati assegnati. Assicurati ora il prezzo fondatore.</p>
+            <a class="knopf" href="#gruender">Assicurati il prezzo fondatore</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gründerpreis (Warteliste). Inhalt, Preise und Fristen kommen aus ../gruender.js (Texte „it“). -->
+    <section class="gruender" id="gruender" data-vorn="nein">
+      <span id="warteliste"></span>
+      <noscript><div class="breite"><p>Prezzo fondatore: attiva JavaScript.</p></div></noscript>
+    </section>
+
+    <!-- Wir -->
+    <section class="wir">
+      <div class="breite">
+        <img src="../logo.svg" alt="Logo di CarpD: una carpa nella C" width="150" height="150">
+        <div>
+          <h2>Chi c’è dietro?</h2>
+          <p style="margin-top:24px">Siamo Davide e Kresimir, carpisti anche noi. I problemi in pesca li conosciamo per esperienza, per esempio non sapere più, alle tre di notte, quale canna ha suonato. Con CarpD costruiamo l’app che sa fare esattamente quello che serve nel carpfishing.<span class="nur-test"> Il vostro feedback da tester entra direttamente nell’app.</span></p>
+          <p class="gruss">Tight Lines!</p>
+          <figure>
+            <!-- IT-VIDEO: Vorstellungsvideo mit englischen Untertiteln (wie uk/index.html) -->
+            <video controls playsinline preload="none" poster="../video/carpd-vorstellung.jpg" width="720" height="1280">
+              <source src="../video/carpd-vorstellung-en.mp4" type="video/mp4">
+              Il tuo browser non riesce a riprodurre il video. <a href="../video/carpd-vorstellung-en.mp4">Scarica il video</a>.
+            </video>
+            <figcaption class="klein-text">Davide e Kreso presentano CarpD (4:37 min, in tedesco con sottotitoli in inglese). Musica: «Ice Flow» di Kevin MacLeod (incompetech.com), licenza CC BY 4.0.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="breite">
+      <span><strong>Tight Lines!</strong><a href="funzioni.html">Funzioni</a> · <a href="prezzi.html">Gratis e Pro</a> · Dati delle acque © <a href="https://www.openstreetmap.org/copyright">contributori di OpenStreetMap</a> · Ricerca località: <a href="https://www.geoapify.com/">Powered by Geoapify</a></span>
+      <nav>
+        <a href="../hilfe/?lang=en" hreflang="en">Aiuto e FAQ (in inglese)</a>
+        <a href="note-legali.html">Note legali</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="termini.html">Condizioni d’uso</a>
+        <a href="privacy.html#konto-loeschen">Eliminare l’account</a>
+        <a href="../" hreflang="de" lang="de">Deutsch</a>
+        <a href="../uk/" hreflang="en-GB" lang="en">English</a>
+        <a href="../hr/" hreflang="hr" lang="hr">Hrvatski</a>
+      </nav>
+      <p class="tm-hinweis">CarpD™ è un marchio depositato da workping GbR.</p>
+    </div>
+  </footer>
+
+  <script>
+    // VORSCHAU: außerhalb von carpd.de UND im geheimen Vorschau-Ordner (…vorschau…) wird nichts an den Server geschickt.
+    // Zum Ansehen der „Testphase voll“-Ansicht in der Vorschau: index.html?voll
+    var VORSCHAU = !/(^|\.)carpd\.de$/.test(location.hostname) || /vorschau/.test(location.pathname);
+    var ADRESSE = 'https://pajfamucnxdhnhrekykr.supabase.co/functions/v1/warteliste';
+
+    // Rotlicht-Schalter: Kopfzeile und Abschnitt schalten gemeinsam
+    (function () {
+      var knoepfe = document.querySelectorAll('[data-rotlicht]'), text = document.getElementById('schalterText');
+      function setzen(an) {
+        document.body.classList.toggle('rot', an);
+        knoepfe.forEach(function (k) { k.setAttribute('aria-pressed', an ? 'true' : 'false'); });
+        if (text) { text.textContent = an ? 'La luce rossa è accesa. Tocca di nuovo per spegnerla.' : 'Provala qui sulla pagina'; text.classList.remove('neu-text'); void text.offsetWidth; text.classList.add('neu-text'); }
+      }
+      knoepfe.forEach(function (k) { k.addEventListener('click', function () { setzen(!document.body.classList.contains('rot')); }); });
+    })();
+
+    // Wegweiser bei den Funktionen: zeigt, in welcher Phase man gerade liest
+    (function () {
+      var links = document.querySelectorAll('.wegweiser a');
+      if (!('IntersectionObserver' in window) || !links.length) return;
+      var beob = new IntersectionObserver(function (eintraege) {
+        eintraege.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          links.forEach(function (a) { a.classList.toggle('aktiv', a.getAttribute('href') === '#' + e.target.id); });
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      document.querySelectorAll('.phase').forEach(function (p) { beob.observe(p); });
+    })();
+
+    function meldung(m, text, gut) { m.className = 'meldung'; void m.offsetWidth; m.className = 'meldung zeigen ' + (gut ? 'gut' : 'schlecht'); m.textContent = text; }
+
+    // Testangler-Formular (wie ../index.html; Land IT, Mail-Sprache aus gruender.js → GRUENDER.itMailSprache, solange nicht gesetzt: Englisch)
+    (function () {
+      var f = document.getElementById('testForm'), m = document.getElementById('testMeldung'), test = document.getElementById('test');
+      function voll() { test.classList.add('voll'); document.body.classList.remove('werbung'); }
+      if (VORSCHAU) { if (/[?&]voll/.test(location.search)) voll(); }
+      else (function (l) { var c = window.__carpdStand = window.__carpdStand || {}; return c[l] || (c[l] = fetch(ADRESSE + '?stand=1&land=' + l).then(function (r) { return r.json(); })); })('DE').then(function (d) { if (d && d.voll) voll(); else if (d && d.frei > 0) { var k = document.getElementById('testFrei'); k.textContent = 'Ancora solo ' + d.frei + (d.frei === 1 ? ' posto libero!' : ' posti liberi!'); k.hidden = false; } }).catch(function () {});
+      var u = new URLSearchParams(location.search);
+      var kanal = (u.get('kanal') || '').toLowerCase().slice(0, 20);
+      var quelle = (u.get('utm_source') || (kanal && kanal !== 'landingpage' ? kanal : '') || 'webseite-it').slice(0, 40), medium = (u.get('utm_medium') || '').slice(0, 40);
+      f.addEventListener('change', function () {
+        var h = f.querySelector('input[name=handy]:checked');
+        document.getElementById('testHinweis').classList.toggle('an', !!h && h.value === 'android');
+      });
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = f.email.value.trim(), handy = (f.querySelector('input[name=handy]:checked') || {}).value;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return meldung(m, 'Controlla il tuo indirizzo e-mail.');
+        if (!handy) return meldung(m, 'Scegli: iPhone o Android.');
+        if (!f.zustimmung.checked) return meldung(m, 'Spunta la casella della privacy.');
+        // Android mit einer Adresse, die kein Gmail ist: einmal nachfragen – Google schaltet nur die Adresse des Google-Kontos frei
+        // (wie ../index.html). Zweiter Tipp mit derselben Adresse = bestätigt.
+        if (handy === 'android' && !/@(gmail|googlemail)\.com$/i.test(email) && f.dataset.gefragt !== email) {
+          f.dataset.gefragt = email;
+          return meldung(m, 'Hai davvero fatto l’accesso al Play Store con ' + email + '? Google ti abilita solo con l’indirizzo del tuo account Google (di solito @gmail.com) – altrimenti l’invito non arriva mai. Se l’indirizzo è giusto, tocca di nuovo il pulsante. Altrimenti inserisci qui sopra il tuo indirizzo Google.');
+        }
+        // Seit 02.12.2026 ohne Bestätigungs-Mail (wie ../index.html): Anmeldung gilt sofort, danach direkt die Ergebnis-Seite
+        // auf Italienisch (iPhone: Knopf zu TestFlight, Android: Link zu Google Play). Vorschau: Ergebnis-Seite mit Beispiel-Nummer.
+        function ergebnisSeite(d) {
+          var app = d.app || (handy === 'android' ? 'android' : '');
+          return '/warteliste.html?s=testok' + (/^\d{1,6}$/.test(String(d.nr || '')) ? '&nr=' + d.nr : '') + (app ? '&app=' + app : '') + '&sprache=it';
+        }
+        if (VORSCHAU) { location.href = ergebnisSeite({ nr: 12, app: handy === 'iphone' ? 'iphone' : '' }); return; }
+        var b = f.querySelector('button'); b.disabled = true; m.className = 'meldung'; m.textContent = 'Un momento …';
+        // Mail-Sprache aus gruender.js (it, setzt SQL 085 + Mail-Funktionen voraus)
+        var sprache = (window.GRUENDER && GRUENDER.itMailSprache) || 'en';
+        fetch(ADRESSE, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ liste: 'test', email: email, handy: handy, einwilligung: true, quelle: quelle, medium: medium, kanal: kanal, land: 'IT', sprache: sprache, firma: f.firma.value })
+        }).then(function (r) { return r.json().then(function (d) { if (d.grund === 'voll' || d.grund === 'beendet') voll(); d.ok = r.ok && d.ok; return d; }); })
+          .then(function (d) {
+            if (test.classList.contains('voll')) return;
+            if (d.ok && d.s === 'testok') { location.href = ergebnisSeite(d); return; }
+            // Übergang: Server noch in der alten Fassung (mit Bestätigungs-Mail)
+            if (d.ok) { meldung(m, 'Quasi fatto! Controlla la tua casella e conferma l’e-mail – su Gmail guarda anche in «Promozioni» e nello spam.', true); f.reset(); document.getElementById('testHinweis').classList.remove('an'); }
+            else if (d.grund === 'viel') meldung(m, 'In questo momento arrivano tantissime iscrizioni. Riprova tra un’ora.');
+            else if (d.grund === 'einwilligung') meldung(m, 'Spunta la casella della privacy.');
+            else meldung(m, 'Non ha funzionato. Riprova più tardi.');
+          })
+          .catch(function () { meldung(m, 'Nessuna connessione. Riprova più tardi.'); })
+          .then(function () { b.disabled = false; });
+      });
+    })();
+
+
+    // Besucher aus der Werbung oder von Social Media: Vorteile + Formular direkt unter der Überschrift
+    (function () {
+      var u = new URLSearchParams(location.search);
+      var q = (u.get('utm_source') || u.get('kanal') || '').toLowerCase();
+      if (!/^(meta|facebook|fb|instagram|ig|tiktok)$/.test(q) && !u.has('werbung')) return;
+      var test = document.getElementById('test');
+      if (test && test.classList.contains('voll')) return;
+      var f = document.getElementById('testForm'), ziel = document.getElementById('formularOben');
+      if (!f || !ziel) return;
+      document.body.classList.add('werbung');
+      ziel.appendChild(f);
+      document.querySelectorAll('a[href="#test"]').forEach(function (a) { a.setAttribute('href', '#formularOben'); });
+    })();
+  </script>
+<script>
+  // Wer weniger Bewegung möchte (Einstellung im System): Film anhalten, Standbild zeigen
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var f = document.querySelector('.handy-film video'); if (f) { f.removeAttribute('autoplay'); f.pause(); }
+  }
+</script>
+<script src="../gruender.js"></script>
+<script>CarpDGruender.starten({ sprache: 'it', pfad: '' });</script>
+<script src="../zaehler.js" defer></script>
+</body>
+</html>
