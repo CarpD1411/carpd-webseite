@@ -959,7 +959,7 @@
      "Genauer zielen: in der kleinen Karte oben rechts auf das Vergrößern-Symbol tippen – in der großen Karte oben rechts wird sie wieder klein.",
      "Standplatz verschieben: das Crew-Symbol auf der Karte antippen (oder „Mehr anzeigen“ → „Standplatz verschieben“) und auf die neue Stelle tippen. Im Rute-Fenster geht es oben über „Standplatz“. Der Standplatz gilt für die ganze Crew.",
      "„Mehr anzeigen“: Platz umbenennen, Notiz zum Platz (z. B. Parken), Standplatz verschieben, Platz löschen.",
-     "Eigenen Spot teilen (Pro): Spot öffnen → „Mehr anzeigen“ → „Mit Crew teilen“. Die Crew sieht dann Standplatz und alle deine Ruten mit allen Angaben. Nochmal teilen aktualisiert den Platz (auch entfernte Ruten), statt ihn doppelt anzulegen.",
+     "Eigenen Spot teilen (Pro): Spot öffnen → „Mehr anzeigen“ → „Mit Crew teilen“. Die Crew sieht dann Standplatz und alle deine Ruten mit allen Angaben. Nochmal teilen aktualisiert den Platz (auch entfernte Ruten), statt ihn doppelt anzulegen. „Teilen beenden“ (an derselben Stelle) löscht den Platz für die Crew wieder – dein Spot bleibt. Löschst du einen geteilten Spot, fragt CarpD, ob der Crew-Platz mit weg soll.",
      "„Als eigenen Spot übernehmen“ legt eine Rute in deine privaten Spots – dort kannst du Fänge zuordnen. In der kostenlosen Version zählt sie zu den 3 Spots."
     ],
     "tipp": "Crew-Plätze sieht nur deine Crew. Verlässt du die Crew, verschwinden deine Ruten und die Plätze aus deinen Spots; gemeinsam angelegte Plätze bleiben. Chef und Admins können unpassende Ruten entfernen. Ohne Netz siehst du den zuletzt geladenen Stand. Kostenlos: alle Plätze der Crew ansehen, eigene Ruten setzen und 1 Platz selbst anlegen. Mit Pro: unbegrenzt Plätze anlegen und eigene Spots mit der Crew teilen."
@@ -974,7 +974,7 @@
      "Aim more precisely: tap the enlarge symbol at the top right of the small map – at the top right of the large map it gets small again.",
      "Move the peg: tap the crew symbol on the map (or “Show more” → “Move peg”) and tap the new place. In the rod window use “Peg” at the top. The peg counts for the whole crew.",
      "“Show more”: rename the swim, note on the swim (e.g. parking), move peg, delete swim.",
-     "Share your own swim (Pro): open it → “Show more” → “Share with crew”. The crew then sees its peg and all your rods with all details. Sharing again updates the swim (including removed rods) instead of creating a second one.",
+     "Share your own swim (Pro): open it → “Show more” → “Share with crew”. The crew then sees its peg and all your rods with all details. Sharing again updates the swim (including removed rods) instead of creating a second one. “Stop sharing” (same place) deletes the swim for the crew again – your own swim stays. If you delete a shared swim, CarpD asks whether the crew swim should go too.",
      "“Save as my own swim” puts a rod into your private swims – you can link catches there. In the free version it counts towards the 3 swims."
     ],
     "tipp": "Only your crew sees crew swims. If you leave the crew, your rods and the swims from your own swims disappear; swims created together stay. The chief and admins can remove unsuitable rods. Without a connection you see the last loaded state. Free: see all of the crew’s swims, set your own rods and create 1 swim yourself. With Pro: create unlimited swims and share your own swims with the crew."
@@ -3349,11 +3349,11 @@
    ],
    "de": {
     "f": "Sieht meine Crew meine Spots?",
-    "a": "Nein. Deine Spots bleiben privat. Nur wenn du bei einem Spot ausdrücklich „Mit Crew teilen“ tippst, sieht diese eine Crew seinen Standplatz und Futterplatz mit allen Angaben – der Spot in deiner Liste bleibt trotzdem privat. Verlässt du die Crew, wird der geteilte Platz gelöscht. Gemeinsam geplante Plätze sieht ebenfalls nur die eigene Crew."
+    "a": "Nein. Deine Spots bleiben privat. Nur wenn du bei einem Spot ausdrücklich „Mit Crew teilen“ tippst, sieht diese eine Crew seinen Standplatz und Futterplatz mit allen Angaben – der Spot in deiner Liste bleibt trotzdem privat. Verlässt du die Crew oder tippst du „Teilen beenden“, wird der geteilte Platz gelöscht. Gemeinsam geplante Plätze sieht ebenfalls nur die eigene Crew."
    },
    "en": {
     "f": "Does my crew see my swims?",
-    "a": "No. Your swims stay private. Only if you explicitly tap “Share with crew” on a swim does that one crew see its peg and baited spot with all details – the swim in your list still stays private. If you leave the crew, the shared swim is deleted. Swims planned together are also only visible to your own crew."
+    "a": "No. Your swims stay private. Only if you explicitly tap “Share with crew” on a swim does that one crew see its peg and baited spot with all details – the swim in your list still stays private. If you leave the crew or tap “Stop sharing”, the shared swim is deleted. Swims planned together are also only visible to your own crew."
    }
   },
   {
