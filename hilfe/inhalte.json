@@ -270,7 +270,7 @@
      "Name, Art und ungefähre Größe wählen.",
      "Speichern."
     ],
-    "tipp": "Gewässer ohne Namen kannst du über „Namen geben“ selbst benennen – auf Wunsch auch für deine Crew sichtbar."
+    "tipp": "Jedes Gewässer kannst du selbst benennen: Gewässer ohne Namen über „Namen geben“ (auf Wunsch auch für deine Crew sichtbar), alle anderen über „Namen ändern“ – der alte Name steht dann klein in Klammern dahinter."
    },
    "en": {
     "titel": "Adding a water yourself",
@@ -281,7 +281,7 @@
      "Choose a name, type and approximate size.",
      "Save."
     ],
-    "tipp": "You can name waters without a name using “Give it a name” – optionally visible to your crew."
+    "tipp": "You can name any water yourself: waters without a name with “Give it a name” (optionally visible to your crew), all others with “Change name” – the old name is then shown small in brackets."
    }
   },
   {
@@ -298,7 +298,7 @@
      "Eine Rute antippen zum Ändern oder Entfernen. „Mehr anzeigen“: Name ändern, Standplatz verschieben, mit der Crew teilen, Fänge an diesem Spot, Spot löschen.",
      "In einer Session legst du eine Rute auf einen Spot – Fänge an dieser Rute landen dann beim Spot. Rute 2 der Session zeigt die Angaben von Rute 2 des Spots (gibt es die nicht, die von Rute 1)."
     ],
-    "tipp": "Auf der großen Karte siehst du deine Spots, sobald du nah genug heranzoomst: Standplatz mit Person, die Ruten als Punkte (mehrere mit Nummer), dazwischen Linien. Ein Wrap ist einmal hin und zurück um die Wickelstäbe. Ohne Pro hast du 3 Spots mit je 2 Ruten, mit Pro unbegrenzt Spots mit je 4 Ruten."
+    "tipp": "Auf der großen Karte siehst du deine Spots, sobald du nah genug heranzoomst: Standplatz mit Person, die Ruten als Punkte (mehrere mit Nummer), dazwischen Linien. Ein Wrap ist eine Rutenlänge (bei 12 ft rund 3,7 m). Ohne Pro hast du 3 Spots mit je 2 Ruten, mit Pro unbegrenzt Spots mit je 4 Ruten."
    },
    "en": {
     "titel": "Swims",
@@ -310,7 +310,7 @@
      "Tap a rod to change or remove it. “Show more”: rename, move the peg, share with your crew, catches at this swim, delete the swim.",
      "In a session you assign a rod to a swim – catches on that rod are then listed with the swim. Rod 2 of the session shows the details of rod 2 of the swim (if there is none, those of rod 1)."
     ],
-    "tipp": "On the big map you see your swims once you zoom in close enough: where you sit with a person, your rods as dots (numbered if there are several), with lines between them. One wrap is once there and back around the distance sticks. Without Pro you get 3 swims with 2 rods each, with Pro unlimited swims with 4 rods each."
+    "tipp": "On the big map you see your swims once you zoom in close enough: where you sit with a person, your rods as dots (numbered if there are several), with lines between them. One wrap is one rod length (about 3.7 m with 12 ft rods). Without Pro you get 3 swims with 2 rods each, with Pro unlimited swims with 4 rods each."
    }
   },
   {
@@ -564,7 +564,7 @@
     "schritte": [
      "In der Session bei der Rute „Fang“ antippen (oder unten „Fang eintragen“).",
      "Gewicht mit −1 / −0,1 / +0,1 / +1 einstellen.",
-     "Art wählen: Spiegler, Schuppi, Zeiler, Leder, Graskarpfen oder Sonstige.",
+     "Art wählen: Spiegler, Schuppi, Zeiler, Leder, Graskarpfen oder Sonstige – bei Sonstige kannst du den Namen selbst eintragen (z. B. Wels). Rekorde und Rückblick zählen nur Karpfen.",
      "Köder antippen oder eintippen.",
      "„Speichern & Foto“, „Speichern & Foto wählen“ oder „Nur speichern“."
     ],
@@ -576,7 +576,7 @@
     "schritte": [
      "In the session, tap “Catch” on the rod (or “Log a catch” at the bottom).",
      "Set the weight with −1 / −0.1 / +0.1 / +1.",
-     "Choose the species: mirror, common, linear, leather, grass carp or other.",
+     "Choose the species: mirror, common, linear, leather, grass carp or other – with other you can type the name yourself (e.g. catfish). Records and the year review only count carp.",
      "Tap or type the bait.",
      "“Save & photo”, “Save & choose photo” or “Save only”."
     ],
@@ -1850,14 +1850,14 @@
      {
       "status": "ok",
       "de": {
-       "funktion": "Crew-Plätze ansehen, eigene Ruten setzen",
-       "frei": "✓",
-       "pro": "✓"
+       "funktion": "Crew-Plätze ansehen, eigene Ruten setzen (pro Platz)",
+       "frei": "2",
+       "pro": "4"
       },
       "en": {
-       "funktion": "View crew swims, set your own rods",
-       "frei": "✓",
-       "pro": "✓"
+       "funktion": "View crew swims, set your own rods (per swim)",
+       "frei": "2",
+       "pro": "4"
       }
      },
      {
@@ -2331,11 +2331,11 @@
    ],
    "de": {
     "f": "Werden meine Daten zwischen zwei Handys abgeglichen?",
-    "a": "Ein laufender Abgleich zwischen zwei Handys findet nicht statt. Mit Konto und Pro sichert CarpD alles in die Cloud, und auf einem anderen Handy holst du diese Sicherung mit „Aus der Cloud wiederherstellen“."
+    "a": "Ja, mit Konto und Pro: Unter Mehr → Datensicherung „Auf allen meinen Geräten abgleichen“ einschalten – auf jedem Gerät mit demselben Konto. Dann sind Fänge, Sessions, Spots, Touren, Scheine und Fotos auf allen Geräten gleich. Der Abgleich ist freiwillig und standardmäßig aus."
    },
    "en": {
     "f": "Is my data synced between two phones?",
-    "a": "There is no live sync between two phones. With an account and Pro, CarpD backs up everything to the cloud, and on another phone you get that backup with “Restore from the cloud”."
+    "a": "Yes, with an account and Pro: switch on “Sync across all my devices” under More → Backup – on every device with the same account. Your catches, sessions, swims, trips, licences and photos are then the same everywhere. Sync is optional and off by default."
    }
   },
   {
@@ -2510,11 +2510,11 @@
    ],
    "de": {
     "f": "Sieht jemand meine Spots auf der Karte?",
-    "a": "Nein. Standplatz, Futterplatz und alle anderen Spot-Angaben sind nur auf deinem Handy gespeichert. Die Karte selbst kommt von Apple bzw. Google, aber die Spot-Punkte zeichnet CarpD erst auf deinem Handy darüber – Apple und Google erfahren nicht, wo sie liegen. Teilst du einen Fang in der Crew, gehen nur Foto, Art, Gewicht, Gewässer und Tag mit – nie Spot, Koordinaten, Köder oder Notiz, und das Foto ohne Standortdaten. Auch die anonyme Statistik kennt nur den See, nicht die Stelle. In der Cloud-Sicherung liegen deine Spots privat, nur dein Konto kommt dran. Einziger Tipp: Wer einen Screenshot von der Karte teilt, zeigt seine Spots – vorher wegzoomen."
+    "a": "Nein. Standplatz, Rutenpunkte und alle anderen Spot-Angaben sind auf deinem Handy gespeichert – auf dem Server nur, wenn du die Cloud-Sicherung oder den Abgleich deiner Geräte nutzt (privat, nur dein Konto kommt dran). Deine Crew sieht einen Spot nur, wenn du ausdrücklich „Mit Crew teilen“ tippst. Die Karte selbst kommt von Apple bzw. Google, aber die Spot-Punkte zeichnet CarpD erst auf deinem Handy darüber – Apple und Google erfahren nicht, wo sie liegen. Teilst du einen Fang in der Crew, gehen nur Foto, Art, Gewicht, Gewässer und Tag mit – nie Spot, Koordinaten, Köder oder Notiz, und das Foto ohne Standortdaten. Auch die anonyme Statistik kennt nur den See, nicht die Stelle. Einziger Tipp: Wer einen Screenshot von der Karte teilt, zeigt seine Spots – vorher wegzoomen."
    },
    "en": {
     "f": "Can anyone see my spots on the map?",
-    "a": "No. Your swim, baited spot and all other spot details are stored on your phone only. The map itself comes from Apple or Google, but CarpD draws the spot markers on top of it on your phone – Apple and Google never learn where they are. If you share a catch with your crew, only photo, species, weight, water and day are sent – never your spot, coordinates, bait or notes, and the photo without location data. The anonymous statistics only know the lake, not the place. In the cloud backup your spots are private; only your account can access them. One tip: if you share a screenshot of the map, you show your spots – zoom out first."
+    "a": "No. Your peg, rod spots and all other swim details are stored on your phone – on the server only if you use cloud backup or sync between your devices (private, only your account can access them). Your crew only sees a swim if you explicitly tap “Share with crew”. The map itself comes from Apple or Google, but CarpD draws the spot markers on top of it on your phone – Apple and Google never learn where they are. If you share a catch with your crew, only photo, species, weight, water and day are sent – never your spot, coordinates, bait or notes, and the photo without location data. The anonymous statistics only know the lake, not the place. One tip: if you share a screenshot of the map, you show your spots – zoom out first."
    }
   },
   {
@@ -2559,11 +2559,11 @@
    ],
    "de": {
     "f": "Sind meine Spots geschützt?",
-    "a": "Ja. Spots und genaue Standorte verlassen dein Handy nie – außer in deiner privaten Cloud-Sicherung, an die nur du kommst. Crews sehen nur den Namen des Gewässers, die anonyme Statistik nur das Gewässer, nie die Stelle am Ufer."
+    "a": "Ja. Spots und genaue Standorte bleiben auf deinem Handy – außer in deiner privaten Cloud-Sicherung bzw. beim Abgleich deiner eigenen Geräte (nur dein Konto kommt dran) und wenn du einen Spot ausdrücklich mit deiner Crew teilst. Geteilte Fänge zeigen der Crew nur den Namen des Gewässers, die anonyme Statistik kennt nur das Gewässer, nie die Stelle am Ufer."
    },
    "en": {
     "f": "Are my swims protected?",
-    "a": "Yes. Swims and exact locations never leave your phone – except in your private cloud backup, which only you can access. Crews only see the name of the water, anonymous statistics only the water, never the spot on the bank."
+    "a": "Yes. Swims and exact locations stay on your phone – except in your private cloud backup or sync between your own devices (only your account can access them) and when you explicitly share a swim with your crew. Shared catches only show your crew the name of the water, anonymous statistics only know the water, never the spot on the bank."
    }
   },
   {
@@ -3365,11 +3365,11 @@
    ],
    "de": {
     "f": "Brauche ich Pro für Crew-Plätze?",
-    "a": "Nein. Kostenlos siehst du alle Plätze deiner Crew, setzt deine eigenen Ruten und legst 1 Platz selbst an. Mit Pro legst du unbegrenzt Plätze an und kannst deine eigenen Spots mit der Crew teilen. Eine Crew gründen geht mit Pro, beitreten kostenlos."
+    "a": "Nein. Kostenlos siehst du alle Plätze deiner Crew, setzt an jedem Platz bis zu 2 eigene Ruten (mit Pro 4) und legst 1 Platz selbst an. Mit Pro legst du unbegrenzt Plätze an und kannst deine eigenen Spots mit der Crew teilen. Eine Crew gründen geht mit Pro, beitreten kostenlos."
    },
    "en": {
     "f": "Do I need Pro for crew swims?",
-    "a": "No. For free you see all of your crew’s swims, set your own rods and create 1 swim yourself. With Pro you create unlimited swims and can share your own swims with the crew. Founding a crew needs Pro, joining is free."
+    "a": "No. For free you see all of your crew’s swims, set up to 2 of your own rods at each swim (4 with Pro) and create 1 swim yourself. With Pro you create unlimited swims and can share your own swims with the crew. Founding a crew needs Pro, joining is free."
    }
   }
  ]
