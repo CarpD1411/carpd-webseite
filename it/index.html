@@ -16,7 +16,6 @@
   <link rel="alternate" hreflang="en-GB" href="https://carpd.de/uk/">
   <link rel="alternate" hreflang="hr" href="https://carpd.de/hr/">
   <link rel="alternate" hreflang="it" href="https://carpd.de/it/">
-  <link rel="alternate" hreflang="x-default" href="https://carpd.de/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="CarpD">
@@ -49,7 +48,7 @@
   </script>
   <meta name="theme-color" content="#0B0B0B">
   <!-- ITALIENISCHE STARTSEITE (03.12.2026, Euro). Inhalt wie ../index.html – bei Änderungen dort auch hier anpassen.
-       Markierungen: IT-BILD / IT-VIDEO = noch deutsche bzw. englische Bilder/Videos, IT-MAILS = Hinweis „(per ora in inglese)“. -->
+       Markierungen: IT-BILD / IT-VIDEO = noch deutsche bzw. englische Bilder/Videos, (Mails seit 03.12. italienisch – Seite nur zusammen mit den Mail-Funktionen live schalten). -->
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <style>
@@ -514,7 +513,7 @@
       <div class="breite">
         <div class="abschnitt-kopf">
           <h2>I tuoi spot restano segreti.</h2>
-          <p>Un buon spot è la cosa più preziosa che un carpista ha. Per questo CarpD è costruita da zero perché resti tuo.</p>
+          <p>Un buon spot è la cosa più preziosa che un carpista ha. Per questo CarpD è pensata fin dall’inizio perché resti solo tuo.</p>
         </div>
         <div class="zwei">
           <div class="liste">
@@ -547,7 +546,7 @@
       <div class="breite">
         <div class="abschnitt-kopf">
           <h2>Tutto quello che ti serve in pesca.</h2>
-          <p>Solo per il carpfishing, senza zavorra da altre tecniche di pesca. Nell’ordine in cui ti serve: dalla preparazione al riepilogo.</p>
+          <p>Solo per il carpfishing, senza fronzoli pensati per altre tecniche. Nell’ordine in cui ti serve: dalla preparazione al riepilogo.</p>
         </div>
 
         <div class="session-raster">
@@ -569,7 +568,7 @@
                   <li><b>Mappa delle acque.</b> <span>Laghi, laghetti, fiumi e canali in 13 paesi sulla mappa satellitare, anche senza rete.</span></li>
                   <li><b>Vai lì</b><span class="neu">NOVITÀ</span> <span>Tocca il lago, premi «Vai lì» e Mappe di Apple o Google Maps ti ci portano. Se vuoi, direttamente al tuo spot.</span></li>
                   <li><b>Calendario</b><span class="neu">NOVITÀ</span> <span>Uscite per tutto l’anno, con le previsioni meteo e le tue sessioni passate nella vista mensile.</span></li>
-                  <li><b>Calcolatore pasturazione</b><span class="neu">NOVITÀ</span> <span>Quanta pastura per la tua uscita? Valori stimati in base alla temperatura dell’acqua, e impara dalle tue sessioni.</span></li>
+                  <li><b>Calcolatore pasturazione</b><span class="neu">NOVITÀ</span> <span>Quanta pastura per la tua uscita? Stime in base alla temperatura dell’acqua – e il calcolatore impara dalle tue sessioni.</span></li>
                   <li><b>Lista e permessi.</b> <span>Da spuntare, con i tuoi modelli, e un promemoria prima che la tua licenza di pesca scada.</span></li>
                 </ul>
               </div>
@@ -695,7 +694,7 @@
         <details><summary>Quanto costa CarpD Pro?</summary><p>49,99 € l’anno (cioè 4,17 € al mese) oppure 5,99 € al mese. Si paga tramite App Store o Google Play. Chi si iscrive alla lista d’attesa prima del lancio ottiene il <a href="#gruender">prezzo fondatore</a> di 39,99 € l’anno.</p></details>
         <details><summary>CarpD funziona senza rete?</summary><p>Sì. Sessioni, partenze, catture, foto, registro catture, spot e permessi funzionano senza rete, e le acque di 13 paesi sono già nell’app. Se al momento della cattura manca il meteo, CarpD lo scarica appena torni ad avere rete.</p></details>
         <details><summary>Come elimino il mio account?</summary><p>Nell’app, in Altro → Account → «Elimina account». Il tuo account e tutto ciò che vi è collegato viene cancellato subito dal server – anche i backup cloud e quello che hai condiviso nelle crew. Sul tuo telefono resta tutto.</p></details>
-        <p style="margin-top:32px"><a class="knopf rand" href="../hilfe/?lang=en" hreflang="en">Tutte le domande (in inglese)</a></p>
+        <p style="margin-top:32px"><a class="knopf rand" href="../hilfe/?lang=en" hreflang="en">Tutte le domande (in inglese – i prezzi in sterline valgono per il Regno Unito, in Italia valgono i prezzi in euro)</a></p>
       </div>
     </section>
 
@@ -732,8 +731,7 @@
             <input type="text" name="firma" tabindex="-1" autocomplete="off" class="falle" aria-hidden="true">
             <button class="knopf" type="submit">Iscriviti come tester</button>
             <p id="testMeldung" class="meldung" role="status"></p>
-            <!-- IT-MAILS: Zusatz entfernen, sobald itMailSprache = 'it' -->
-            <p class="klein-text" style="margin:0">Nessuna e-mail di conferma: la tua iscrizione vale subito. Le nostre e-mail ti arrivano per ora in inglese. Domande? <a href="mailto:test@carpd.de">test@carpd.de</a></p>
+            <p class="klein-text" style="margin:0">Nessuna e-mail di conferma: la tua iscrizione vale subito. Domande? <a href="mailto:test@carpd.de">test@carpd.de</a></p>
             <p class="nicht-testen">Non vuoi fare il tester? <a href="#gruender">Iscriviti alla lista d’attesa e assicurati il prezzo fondatore</a></p>
           </form>
 
@@ -840,7 +838,7 @@
         var email = f.email.value.trim(), handy = (f.querySelector('input[name=handy]:checked') || {}).value;
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return meldung(m, 'Controlla il tuo indirizzo e-mail.');
         if (!handy) return meldung(m, 'Scegli: iPhone o Android.');
-        if (!f.zustimmung.checked) return meldung(m, 'Spunta ancora la casella della privacy.');
+        if (!f.zustimmung.checked) return meldung(m, 'Spunta la casella della privacy.');
         // Android mit einer Adresse, die kein Gmail ist: einmal nachfragen – Google schaltet nur die Adresse des Google-Kontos frei
         // (wie ../index.html). Zweiter Tipp mit derselben Adresse = bestätigt.
         if (handy === 'android' && !/@(gmail|googlemail)\.com$/i.test(email) && f.dataset.gefragt !== email) {
@@ -855,7 +853,7 @@
         }
         if (VORSCHAU) { location.href = ergebnisSeite({ nr: 12, app: handy === 'iphone' ? 'iphone' : '' }); return; }
         var b = f.querySelector('button'); b.disabled = true; m.className = 'meldung'; m.textContent = 'Un momento …';
-        // IT-MAILS: solange GRUENDER.itMailSprache fehlt, gehen die Mails auf Englisch raus
+        // Mail-Sprache aus gruender.js (it, setzt SQL 085 + Mail-Funktionen voraus)
         var sprache = (window.GRUENDER && GRUENDER.itMailSprache) || 'en';
         fetch(ADRESSE, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -867,7 +865,7 @@
             // Übergang: Server noch in der alten Fassung (mit Bestätigungs-Mail)
             if (d.ok) { meldung(m, 'Quasi fatto! Controlla la tua casella e conferma l’e-mail – su Gmail guarda anche in «Promozioni» e nello spam.', true); f.reset(); document.getElementById('testHinweis').classList.remove('an'); }
             else if (d.grund === 'viel') meldung(m, 'In questo momento arrivano tantissime iscrizioni. Riprova tra un’ora.');
-            else if (d.grund === 'einwilligung') meldung(m, 'Spunta ancora la casella della privacy.');
+            else if (d.grund === 'einwilligung') meldung(m, 'Spunta la casella della privacy.');
             else meldung(m, 'Non ha funzionato. Riprova più tardi.');
           })
           .catch(function () { meldung(m, 'Nessuna connessione. Riprova più tardi.'); })

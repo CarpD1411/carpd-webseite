@@ -26,10 +26,10 @@ var GRUENDER = {
   // (sonst kämen deutsche Mails). Auf 'hr' stellen, sobald Funktion warteliste/testmail kroatisch können.
   // Beim Umstellen auf 'hr' auch den Zusatz „(zasad na engleskom)” streichen: hier in T.hr.klein und in hr/index.html (Testformular).
   hrMailSprache: 'hr', // seit 02.12.2026 (carpd.de/hr live, kroatische Mails auf dem Server)
-  // Italienische Seite (carpd.de/it, gebaut 03.12.2026): Mails gibt es auf dem Server noch nicht auf Italienisch → 'en'.
-  // Auf 'it' stellen, sobald SQL (sprache 'it') + die fünf Mail-Funktionen italienisch können. Dann auch den
-  // Zusatz „(per ora in inglese)” streichen: hier in T.it.klein und in it/index.html (Testformular, Kommentar IT-MAILS).
-  itMailSprache: 'en',
+  // Italienische Seite (carpd.de/it, gebaut 03.12.2026). Mails auf Italienisch – setzt SQL 085 + die fünf
+  // Mail-Funktionen aus Zweig italienisch-mails voraus. Diese Seite NIE vorher live schalten (sonst schlagen
+  // italienische Anmeldungen fehl). Notfalls 'en' – dann bekämen Italiener englische UK-Mails mit £-Preisen.
+  itMailSprache: 'it',
   server: 'https://pajfamucnxdhnhrekykr.supabase.co/functions/v1/warteliste'
 };
 
@@ -149,7 +149,7 @@ var GRUENDER = {
     it: {
       titel: 'Posti da tester esauriti? Assicurati il prezzo fondatore.',
       titelVorn: 'Assicurati il prezzo fondatore di CarpD.',
-      einleitung: 'Iscriviti alla lista d’attesa prima del lancio e avrai CarpD Pro a un prezzo più basso per sempre.',
+      einleitung: 'Iscriviti alla lista d’attesa prima del lancio e avrai CarpD Pro a un prezzo più basso finché resti abbonato.',
       proJahr: 'all’anno',
       statt: 'invece di',
       monatHinweis: function (p) { return 'prezzo normale ' + p.jahr + ' dal lancio · oppure ' + p.monatImJahr + ' con pagamento mensile (12 × ' + p.monat + ')'; },
@@ -164,16 +164,16 @@ var GRUENDER = {
       geraet: 'Il tuo telefono', land: 'Il tuo paese', de: 'Germania', uk: 'Inghilterra',
       zustimmung: 'Voglio ricevere via e-mail informazioni su CarpD e sul mio prezzo fondatore (disiscrizione in qualsiasi momento). Maggiori dettagli nell’<a href="{d}#warteliste">informativa sulla privacy</a>.',
       senden: 'Assicurati il prezzo fondatore',
-      klein: 'Riceverai un’e-mail di conferma (per ora in inglese). Il prezzo fondatore spetta solo agli indirizzi confermati.',
-      danke: 'Sei dentro! Conferma ancora il tuo indirizzo e-mail – su Gmail guarda anche in “Promozioni” e nella cartella spam. Al lancio, il 1º marzo 2027, ti invieremo il tuo prezzo fondatore via e-mail. Nell’app accedi preferibilmente con lo stesso indirizzo e-mail.',
+      klein: 'Riceverai un’e-mail di conferma. Il prezzo fondatore spetta solo agli indirizzi confermati.',
+      danke: 'Sei dentro! Ora conferma il tuo indirizzo e-mail – su Gmail guarda anche in «Promozioni» e nella cartella spam. Al lancio, il 1º marzo 2027, ti invieremo il tuo prezzo fondatore via e-mail. Nell’app accedi preferibilmente con lo stesso indirizzo e-mail.',
       vorschau: 'Anteprima: qui verrebbe inviata l’e-mail di conferma. Non è stato inviato nulla.',
       fEmail: 'Controlla il tuo indirizzo e-mail.',
-      fHaken: 'Spunta ancora la casella.',
+      fHaken: 'Spunta la casella.',
       fServer: 'Non ha funzionato. Riprova più tardi.',
       fNetz: 'Nessuna connessione. Riprova più tardi.',
       moment: 'Un momento …',
       beendet: 'L’offerta prezzo fondatore è terminata. Grazie a tutti i fondatori!',
-      geschlossen: 'La lista d’attesa è chiusa – CarpD è partito! Chi si è iscritto prima del lancio può ancora attivare il prezzo fondatore nell’app fino al 15 marzo 2027 (Altro → CarpD Pro).',
+      geschlossen: 'La lista d’attesa è chiusa – CarpD è disponibile! Chi si è iscritto prima del lancio può ancora attivare il prezzo fondatore nell’app fino al 15 marzo 2027 (Altro → CarpD Pro).',
       testVoll: 'Tutti i posti sono stati assegnati',
       testBeendet: 'Iscrizioni dei tester chiuse',
       testZuText: 'Grazie per l’interesse! Assicurati ora il prezzo fondatore.',
@@ -329,7 +329,8 @@ var GRUENDER = {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           gruender: true, einwilligung: true, email: email, vorname: f.vorname.value.trim(),
-          handy: wahl('handy'), land: sp === 'hr' ? 'HR' : sp === 'it' ? 'IT' : wahl('land'), kanal: kanal, quelle: quelle,
+          handy: wahl('handy'), land: sp === 'hr' ? 'HR' : sp === 'it' ? 'IT' : wahl('land'), kanal: kanal,
+          quelle: quelle === 'webseite' && (sp === 'it' || sp === 'hr') ? 'webseite-' + sp : quelle,
           sprache: sp === 'hr' ? GRUENDER.hrMailSprache : sp === 'it' ? GRUENDER.itMailSprache : sp, firma: f.firma.value
         })
       }).then(function (r) { return r.json().then(function (d) { return r.ok && d.ok; }); })
