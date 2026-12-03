@@ -290,25 +290,27 @@
    "status": "ok",
    "de": {
     "titel": "Spots",
-    "was": "Im Spotbuch hältst du deine besten Stellen fest: Tiefe, Boden, Entfernung (auch in Wraps), Peilpunkt, Futterplan, Notiz – und auf einer Satellitenkarte deinen Standplatz und deinen Futterplatz. Alles bleibt privat auf deinem Handy.",
+    "was": "Im Spotbuch hältst du deine besten Plätze fest – wie bei einem Crew-Platz: ein Standplatz und bis zu 4 Ruten, jede mit eigenem Futterplatz, Entfernung (auch in Wraps), Tiefe, Boden, Peilpunkt, Futterplan und Notiz. Alles auf einer Satellitenkarte und privat auf deinem Handy.",
     "schritte": [
      "Karte → Fahnen-Knopf (Meine Spots) oder Session-Tab → Meine Spots → „Neuer Spot“.",
-     "Namen und Gewässer wählen, dann Tiefe, Boden und Entfernung eintragen.",
-     "Auf der Karte „Standplatz“ bzw. „Futterplatz“ antippen und die Nadel an die richtige Stelle ziehen. CarpD zeigt dir den Abstand dazwischen – mit „Als Entfernung übernehmen“ landet er im Feld Entfernung.",
-     "In einer Session legst du eine Rute auf einen Spot – Fänge an dieser Rute landen dann beim Spot."
+     "Namen und Gewässer wählen, Standplatz und Futterplatz auf der Karte setzen, Tiefe, Boden und Entfernung eintragen – das ist Rute 1.",
+     "Spot öffnen: Die Karte zeigt Standplatz und alle Ruten mit Nummer, unten steht „Deine Ruten“. „Rute 2 hinzufügen“ öffnet dasselbe Formular für die nächste Rute – auf die Karte tippen, wohin du wirfst, Angaben eintragen, „Rute speichern“.",
+     "Eine Rute antippen zum Ändern oder Entfernen. „Mehr anzeigen“: Name ändern, Standplatz verschieben, mit der Crew teilen, Fänge an diesem Spot, Spot löschen.",
+     "In einer Session legst du eine Rute auf einen Spot – Fänge an dieser Rute landen dann beim Spot. Rute 2 der Session zeigt die Angaben von Rute 2 des Spots (gibt es die nicht, die von Rute 1)."
     ],
-    "tipp": "Auf der großen Karte siehst du deine Spots, sobald du nah genug heranzoomst: Standplatz mit Person, Futterplatz als Punkt, dazwischen eine Linie. Ein Wrap ist einmal hin und zurück um die Wickelstäbe. Ohne Pro hast du 3 Spots, mit Pro unbegrenzt."
+    "tipp": "Auf der großen Karte siehst du deine Spots, sobald du nah genug heranzoomst: Standplatz mit Person, die Ruten als Punkte (mehrere mit Nummer), dazwischen Linien. Ein Wrap ist einmal hin und zurück um die Wickelstäbe. Ohne Pro hast du 3 Spots mit je 2 Ruten, mit Pro unbegrenzt Spots mit je 4 Ruten."
    },
    "en": {
     "titel": "Swims",
-    "was": "In your swim book you save your best spots: depth, bottom, distance (also in wraps), marker point, feeding plan, note – and on a satellite map where you sit and where you bait. Everything stays private on your phone.",
+    "was": "In your swim book you save your best swims – just like a crew swim: one peg and up to 4 rods, each with its own baited spot, distance (also in wraps), depth, bottom, marker point, feeding plan and note. All on a satellite map and private on your phone.",
     "schritte": [
      "Map → flag button (My spots) or Session tab → My spots → “New spot”.",
-     "Choose a name and water, then enter depth, bottom and distance.",
-     "On the map tap “Swim” or “Baited spot” and drag the pin to the right place. CarpD shows the distance between them – “Use as distance” puts it into the distance field.",
-     "In a session you assign a rod to a swim – catches on that rod are then listed with the swim."
+     "Choose a name and water, set your peg and baited spot on the map, enter depth, bottom and distance – that is rod 1.",
+     "Open the swim: the map shows your peg and all rods with numbers, at the bottom you see “Your rods”. “Add rod 2” opens the same form for the next rod – tap the map where you cast, enter the details, “Save rod”.",
+     "Tap a rod to change or remove it. “Show more”: rename, move the peg, share with your crew, catches at this swim, delete the swim.",
+     "In a session you assign a rod to a swim – catches on that rod are then listed with the swim. Rod 2 of the session shows the details of rod 2 of the swim (if there is none, those of rod 1)."
     ],
-    "tipp": "On the big map you see your swims once you zoom in close enough: where you sit with a person, baited spot as a dot, with a line between them. One wrap is once there and back around the distance sticks. Without Pro you get 3 swims, with Pro unlimited."
+    "tipp": "On the big map you see your swims once you zoom in close enough: where you sit with a person, your rods as dots (numbered if there are several), with lines between them. One wrap is once there and back around the distance sticks. Without Pro you get 3 swims with 2 rods each, with Pro unlimited swims with 4 rods each."
    }
   },
   {
@@ -957,7 +959,7 @@
      "Genauer zielen: in der kleinen Karte oben rechts auf das Vergrößern-Symbol tippen – in der großen Karte oben rechts wird sie wieder klein.",
      "Standplatz verschieben: das Crew-Symbol auf der Karte antippen (oder „Mehr anzeigen“ → „Standplatz verschieben“) und auf die neue Stelle tippen. Im Rute-Fenster geht es oben über „Standplatz“. Der Standplatz gilt für die ganze Crew.",
      "„Mehr anzeigen“: Platz umbenennen, Notiz zum Platz (z. B. Parken), Standplatz verschieben, Platz löschen.",
-     "Eigenen Spot teilen (Pro): Spot öffnen → „Mit Crew teilen“. Die Crew sieht dann Standplatz und Futterplatz (als deine Rute 1) mit allen Angaben. Nochmal teilen aktualisiert den Platz, statt ihn doppelt anzulegen.",
+     "Eigenen Spot teilen (Pro): Spot öffnen → „Mehr anzeigen“ → „Mit Crew teilen“. Die Crew sieht dann Standplatz und alle deine Ruten mit allen Angaben. Nochmal teilen aktualisiert den Platz (auch entfernte Ruten), statt ihn doppelt anzulegen.",
      "„Als eigenen Spot übernehmen“ legt eine Rute in deine privaten Spots – dort kannst du Fänge zuordnen. In der kostenlosen Version zählt sie zu den 3 Spots."
     ],
     "tipp": "Crew-Plätze sieht nur deine Crew. Verlässt du die Crew, verschwinden deine Ruten und die Plätze aus deinen Spots; gemeinsam angelegte Plätze bleiben. Chef und Admins können unpassende Ruten entfernen. Ohne Netz siehst du den zuletzt geladenen Stand. Kostenlos: alle Plätze der Crew ansehen, eigene Ruten setzen und 1 Platz selbst anlegen. Mit Pro: unbegrenzt Plätze anlegen und eigene Spots mit der Crew teilen."
@@ -972,7 +974,7 @@
      "Aim more precisely: tap the enlarge symbol at the top right of the small map – at the top right of the large map it gets small again.",
      "Move the peg: tap the crew symbol on the map (or “Show more” → “Move peg”) and tap the new place. In the rod window use “Peg” at the top. The peg counts for the whole crew.",
      "“Show more”: rename the swim, note on the swim (e.g. parking), move peg, delete swim.",
-     "Share your own swim (Pro): open it → “Share with crew”. The crew then sees its peg and baited spot (as your rod 1) with all details. Sharing again updates the swim instead of creating a second one.",
+     "Share your own swim (Pro): open it → “Show more” → “Share with crew”. The crew then sees its peg and all your rods with all details. Sharing again updates the swim (including removed rods) instead of creating a second one.",
      "“Save as my own swim” puts a rod into your private swims – you can link catches there. In the free version it counts towards the 3 swims."
     ],
     "tipp": "Only your crew sees crew swims. If you leave the crew, your rods and the swims from your own swims disappear; swims created together stay. The chief and admins can remove unsuitable rods. Without a connection you see the last loaded state. Free: see all of the crew’s swims, set your own rods and create 1 swim yourself. With Pro: create unlimited swims and share your own swims with the crew."
@@ -1591,6 +1593,19 @@
        "funktion": "Swims",
        "frei": "3",
        "pro": "unlimited"
+      }
+     },
+     {
+      "status": "ok",
+      "de": {
+       "funktion": "Ruten pro Spot (je mit eigenem Futterplatz)",
+       "frei": "2",
+       "pro": "4"
+      },
+      "en": {
+       "funktion": "Rods per swim (each with its own baited spot)",
+       "frei": "2",
+       "pro": "4"
       }
      }
     ]
