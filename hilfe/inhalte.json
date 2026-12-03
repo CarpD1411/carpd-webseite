@@ -2985,11 +2985,11 @@
    "links": [],
    "de": {
     "f": "Wie bekomme ich die App als Testangler?",
-    "a": "Melde dich auf carpd.de an – ohne Bestätigungs-Mail, die Anmeldung gilt sofort. iPhone: Gleich danach zeigt dir die Seite den Knopf „App jetzt laden (TestFlight)“, der Link kommt auch per Mail – lade TestFlight aus dem App Store, öffne den Link und tippe auf „Akzeptieren“ und „Installieren“. Android: Die Einladung kommt innerhalb von 1 bis 2 Tagen, weil Google dich erst freischalten muss – öffne den Link mit dem Google-Konto deiner Anmeldung, tippe auf „Tester werden“ und installiere CarpD."
+    "a": "Melde dich auf carpd.de an – ohne Bestätigungs-Mail, die Anmeldung gilt sofort. iPhone: Gleich danach zeigt dir die Seite den Knopf „App jetzt laden (TestFlight)“, der Link kommt auch per Mail – lade TestFlight aus dem App Store, öffne den Link und tippe auf „Akzeptieren“ und „Installieren“. Android: Die Einladung kommt innerhalb von 1 bis 2 Tagen, weil Google dich erst freischalten muss – öffne den Link am besten in Chrome, angemeldet mit dem Google-Konto deiner Anmeldung, tippe auf „Tester werden“ und installiere CarpD."
    },
    "en": {
     "f": "How do I get the app as a test angler?",
-    "a": "Sign up on carpd.de/uk – no confirmation email, your sign-up counts straight away. Your invitation arrives by email (on iPhone the page also shows the TestFlight button right away): on iPhone within a few minutes via TestFlight, on Android within 1 to 2 days via Google Play."
+    "a": "Sign up on carpd.de/uk – no confirmation email, your sign-up counts straight away. Your invitation arrives by email (on iPhone the page also shows the TestFlight button right away): on iPhone within a few minutes via TestFlight, on Android within 1 to 2 days via Google Play. On Android, open the link ideally in Chrome, signed in with the Google account you registered with, and tap “Become a tester”."
    }
   },
   {
@@ -2999,11 +2999,11 @@
    "links": [],
    "de": {
     "f": "Meine Einladung kommt nicht an – was tun?",
-    "a": "Schau zuerst im Spam-Ordner (bei Gmail auch unter „Werbung“). Auf Android dauert es 1 bis 2 Tage. Danach melde dich auf carpd.de mit derselben Adresse noch einmal an, dann schicken wir die Einladung erneut (höchstens einmal am Tag) – oder schreib an test@carpd.de."
+    "a": "Schau zuerst im Spam-Ordner (bei Gmail auch unter „Werbung“). Auf Android dauert es 1 bis 2 Tage. Geht der Android-Link nicht auf, kopiere ihn und öffne ihn im Browser Chrome – angemeldet mit dem Google-Konto deiner Anmeldung. Kommt gar keine Mail, melde dich auf carpd.de mit derselben Adresse noch einmal an, dann schicken wir die Einladung erneut (höchstens einmal am Tag) – oder schreib an test@carpd.de."
    },
    "en": {
     "f": "My invitation has not arrived – what can I do?",
-    "a": "Check your spam folder first (in Gmail also “Promotions”). On iPhone the invitation comes within a few minutes, on Android within 1 to 2 days. Otherwise write to test@carpd.de."
+    "a": "Check your spam folder first (in Gmail also “Promotions”). On iPhone the invitation comes within a few minutes, on Android within 1 to 2 days. If the Android link won’t open, copy it and open it in the Chrome browser – signed in with the Google account you registered with. Otherwise write to test@carpd.de."
    }
   },
   {
