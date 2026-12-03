@@ -11,7 +11,7 @@
     if (von === location.hostname) von = '';
     var daten = JSON.stringify({
       seite: location.pathname,
-      sprache: (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'de',
+      sprache: (function (l) { return ['en', 'hr', 'it'].indexOf(l) >= 0 ? l : 'de'; })((document.documentElement.lang || '').slice(0, 2).toLowerCase()), // seit SQL 086 jede Sprachseite einzeln
       bs: (navigator.language || '').slice(0, 5),
       quelle: u.get('utm_source') || '',
       medium: u.get('utm_medium') || '',
