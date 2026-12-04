@@ -1,5 +1,5 @@
 {
- "version": "2026-12-01",
+ "version": "2026-12-04",
  "kontakt": "info@carpd.de",
  "hinweis": "Zentrale Hilfe-Texte für carpd.de/hilfe und später die App. Nur Einträge mit status \"ok\" werden angezeigt und vom Assistenten benutzt.",
  "bereiche": [
@@ -3372,6 +3372,22 @@
    "en": {
     "f": "Do I need Pro for crew swims?",
     "a": "No. For free you see all of your crew’s swims, set up to 2 of your own rods at each swim (4 with Pro) and create 1 swim yourself. With Pro you create unlimited swims and can share your own swims with the crew. Founding a crew needs Pro, joining is free."
+   }
+  },
+  {
+   "id": "gewinnspiel-karpfenjahr",
+   "thema": "statistik",
+   "status": "ok",
+   "links": [
+    "rueckblick"
+   ],
+   "de": {
+    "f": "Wie funktioniert das Gewinnspiel „Mein Karpfenjahr 2026“?",
+    "a": "Teil deinen Jahresrückblick aus CarpD (Fangbuch → Statistik → Jahresrückblick) bis zum 05.01.2027, 23:59 Uhr auf Instagram – als Story oder Beitrag – und markiere @carpd.app. Wir teilen jeden markierten Rückblick, und die drei besten gewinnen CarpD Pro für immer. Die Gewinner geben wir am 07.01.2027 bekannt. Mitmachen dürfen Testangler ab 18, die in Deutschland oder England (UK) wohnen. Alle Bedingungen: carpd.de/gewinnspiel.html"
+   },
+   "en": {
+    "f": "How does the “My Carp Year 2026” giveaway work?",
+    "a": "Share your Year in Review from CarpD (Catch log → Statistics → Year in Review) on Instagram – as a story or post – by 5 January 2027, 23:59, and tag @carpd.app. We share every tagged review, and the best three win CarpD Pro for life. Winners are announced on 7 January 2027. Open to test anglers aged 18+ living in the UK or Germany. Full terms: carpd.de/uk/competition.html"
    }
   }
  ]
