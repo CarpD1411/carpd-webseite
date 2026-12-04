@@ -772,6 +772,8 @@
         </div>
       </div>
     </section>
+    <!-- Newsletter: Feld kommt aus newsletter.js (Texte für alle Sprachen dort) -->
+    <section id="newsletter"></section>
   </main>
 
   <footer>
@@ -858,7 +860,7 @@
         var b = f.querySelector('button'); b.disabled = true; m.className = 'meldung'; m.textContent = 'Einen Moment …';
         fetch(ADRESSE, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ liste: 'test', email: email, handy: handy, einwilligung: true, quelle: quelle, medium: medium, kanal: kanal, firma: f.firma.value })
+          body: JSON.stringify({ liste: 'test', newsletter: !!(window.CarpDNewsletter && CarpDNewsletter.angehakt(f)), email: email, handy: handy, einwilligung: true, quelle: quelle, medium: medium, kanal: kanal, firma: f.firma.value })
         }).then(function (r) { return r.json().then(function (d) { if (d.grund === 'voll' || d.grund === 'beendet') voll(); d.ok = r.ok && d.ok; return d; }); })
           .then(function (d) {
             if (test.classList.contains('voll')) return;
@@ -894,6 +896,12 @@
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var f = document.querySelector('.handy-film video'); if (f) { f.removeAttribute('autoplay'); f.pause(); }
   }
+</script>
+<script src="newsletter.js"></script>
+<script>
+  CarpDNewsletter.feld({ sprache: 'de', pfad: '' });
+  // zweites, freiwilliges Häkchen im Testangler-Formular (unter dem Pflicht-Häkchen)
+  (function () { var z = document.querySelector('#testForm .zustimmung'); if (z) z.insertAdjacentHTML('afterend', CarpDNewsletter.haken('de')); })();
 </script>
 <script src="gruender.js"></script>
 <script>CarpDGruender.starten({ sprache: 'de' });</script>

@@ -3389,6 +3389,20 @@
     "f": "How does the “My Carp Year 2026” giveaway work?",
     "a": "Share your Year in Review from CarpD (Catch log → Statistics → Year in Review) on Instagram – as a story or post – by 5 January 2027, 23:59, and tag @carpd.app. We share every tagged review, and the best three win CarpD Pro for life. Winners are announced on 7 January 2027. You need the latest test version (iPhone build 47 or later, Android version 40 or later). Open to test anglers aged 18+ living in the UK or Germany. Full terms: carpd.de/uk/competition.html"
    }
+  },
+  {
+   "id": "newsletter",
+   "thema": "datenschutz",
+   "status": "ok",
+   "links": [],
+   "de": {
+    "f": "Gibt es einen CarpD-Newsletter?",
+    "a": "Ja. Einmal im Monat kommt eine kurze Mail: Beißwetter für den kommenden Monat, Tipps fürs Karpfenangeln, der Fang des Monats und Neues aus der App. Eintragen kannst du dich unten auf carpd.de, mit dem freiwilligen zweiten Häkchen bei der Anmeldung als Testangler oder zum Gründerpreis und bald auch in der App (Mehr → CarpD-Newsletter, mit der nächsten Testversion). Du bekommst zuerst eine Mail zur Bestätigung – erst mit deinem Klick bist du dabei, schau notfalls im Spam-Ordner. Abmelden geht jederzeit mit einem Klick in jeder Mail; Testplatz und Gründerpreis bleiben dabei erhalten. Den Newsletter gibt es auf Deutsch, Englisch, Kroatisch und Italienisch, in allen anderen App-Sprachen auf Englisch."
+   },
+   "en": {
+    "f": "Is there a CarpD newsletter?",
+    "a": "Yes. Once a month you get a short email: bite weather for the month ahead, carp fishing tips, the catch of the month and what’s new in the app. You can sign up at the bottom of carpd.de/uk, with the optional second tick box when signing up as a test angler or for the founder price, and soon in the app too (More → CarpD newsletter, with the next test version). You first get an email to confirm – you’re only signed up once you click it, so check your spam folder if needed. You can unsubscribe at any time with one click in every email; your test place and founder price stay. The newsletter is available in English, German, Croatian and Italian; all other app languages get the English one."
+   }
   }
  ]
 }

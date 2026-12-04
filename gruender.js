@@ -307,6 +307,8 @@ var GRUENDER = {
               '<label><input type="radio" name="land" value="DE"' + (sp === 'de' ? ' checked' : '') + '><span>' + esc(t.de) + '</span></label>' +
               '<label><input type="radio" name="land" value="UK"' + (sp === 'en' ? ' checked' : '') + '><span>' + esc(t.uk) + '</span></label></div></fieldset>') +
             '<label class="zustimmung"><input type="checkbox" name="zustimmung"><span>' + t.zustimmung.replace('{d}', pfad + t.datenschutz) + '</span></label>' +
+            // Zweites, freiwilliges Häkchen „Newsletter“ (Texte in newsletter.js – nur wenn die Seite es lädt)
+            (window.CarpDNewsletter ? CarpDNewsletter.haken(sp) : '') +
             '<input type="text" name="firma" tabindex="-1" autocomplete="off" class="falle" aria-hidden="true">' +
             '<button class="knopf" type="submit">' + esc(t.senden) + '</button>' +
             '<p class="meldung" role="status"></p>' +
@@ -328,7 +330,8 @@ var GRUENDER = {
       fetch(GRUENDER.server, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          gruender: true, einwilligung: true, email: email, vorname: f.vorname.value.trim(),
+          gruender: true, einwilligung: true, newsletter: !!(window.CarpDNewsletter && CarpDNewsletter.angehakt(f)),
+          email: email, vorname: f.vorname.value.trim(),
           handy: wahl('handy'), land: sp === 'hr' ? 'HR' : sp === 'it' ? 'IT' : wahl('land'), kanal: kanal,
           quelle: quelle === 'webseite' && (sp === 'it' || sp === 'hr') ? 'webseite-' + sp : quelle,
           sprache: sp === 'hr' ? GRUENDER.hrMailSprache : sp === 'it' ? GRUENDER.itMailSprache : sp, firma: f.firma.value
