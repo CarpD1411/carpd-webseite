@@ -56,8 +56,8 @@
         testvoll: ['Leider schon voll', 'Gerade eben sind die letzten Testangler-Plätze vergeben worden. Sichere dir stattdessen den Gründerpreis auf carpd.de/gruender – Tight Lines!'],
         fehler: ['Link ungültig', 'Dieser Link ist abgelaufen oder wurde schon benutzt. Trag dich auf der Startseite einfach noch einmal ein.'],
         // Newsletter (SQL 087)
-        nok: ['Danke – du bekommst den Newsletter!', 'Deine E-Mail-Adresse ist bestätigt. Einmal im Monat kommt der CarpD-Newsletter: Beißwetter, Tipps, Fang des Monats und Neues aus der App. Tight Lines!'],
-        nabgemeldet: ['Newsletter abbestellt', 'Du bekommst den Newsletter nicht mehr. Bist du Testangler oder auf der Warteliste, bleibt das unverändert.']
+        nok: ['Piep! Dein Bissanzeiger ist scharf.', 'Deine E-Mail-Adresse ist bestätigt. Ab jetzt hörst du als Erstes von neuen Funktionen, Updates, Terminen und Aktionen – höchstens 1–2 Mails im Monat. Tight Lines!'],
+        nabgemeldet: ['Bissanzeiger ausgeschaltet', 'Du bekommst den Newsletter nicht mehr. Bist du Testangler oder auf der Warteliste, bleibt das unverändert.']
       };
       // Sprache: &sprache=de|en|hr|it (Abmelde-Links der Mails) oder &l=en|hr|it (ältere Links) – ohne Angabe Deutsch
       var sprache = (params.get('sprache') || params.get('l') || 'de').toLowerCase();
@@ -80,8 +80,8 @@
           abgemeldet: ['Unsubscribed', 'Your email address has been deleted. We will not email you again.'],
           testvoll: ['Sorry, already full', 'The last test angler places have just been taken. Secure the founder price instead on carpd.de/uk – Tight Lines!'],
           fehler: ['Link no longer valid', 'This link has expired or has already been used. Simply sign up again at carpd.de/uk.'],
-          nok: ['Thanks – you’ll get the newsletter!', 'Your email address is confirmed. The CarpD newsletter arrives once a month: bite weather, tips, catch of the month and what’s new in the app. Tight Lines!'],
-          nabgemeldet: ['Newsletter unsubscribed', 'You will no longer receive the newsletter. If you are a test angler or on the waiting list, that stays as it is.']
+          nok: ['Beep! Your Bite Alarm is on.', 'Your email address is confirmed. From now on you’ll be first to hear about new features, updates, dates and offers – 1–2 emails a month at most. Tight Lines!'],
+          nabgemeldet: ['Bite Alarm switched off', 'You will no longer receive the newsletter. If you are a test angler or on the waiting list, that stays as it is.']
         };
       } else if (hr) {
         // Kroatisch, wenn der Link aus einer kroatischen Mail kommt (&sprache=hr bzw. &l=hr)
@@ -99,8 +99,8 @@
           abgemeldet: ['Odjava je gotova', 'Tvoja e-mail adresa je izbrisana. Više ti nećemo pisati.'],
           testvoll: ['Nažalost, već je popunjeno', 'Upravo su popunjena zadnja mjesta za testere. Umjesto toga osiguraj osnivačku cijenu na carpd.de/hr – Bistro!'],
           fehler: ['Poveznica više ne vrijedi', 'Ova poveznica je istekla ili je već iskorištena. Jednostavno se ponovno upiši na carpd.de/hr.'],
-          nok: ['Hvala – dobivat ćeš newsletter!', 'Tvoja e-mail adresa je potvrđena. CarpD newsletter stiže jednom mjesečno: prognoza za grizenje, savjeti, ulov mjeseca i novosti u aplikaciji. Bistro!'],
-          nabgemeldet: ['Newsletter je otkazan', 'Više nećeš primati newsletter. Ako si tester ili na listi čekanja, to ostaje kako jest.']
+          nok: ['Pip! Tvoj signalizator je uključen.', 'Tvoja e-mail adresa je potvrđena. Od sada prvi saznaješ za nove funkcije, ažuriranja, datume i akcije – najviše 1–2 e-maila mjesečno. Bistro!'],
+          nabgemeldet: ['Signalizator je isključen', 'Više nećeš primati newsletter. Ako si tester ili na listi čekanja, to ostaje kako jest.']
         };
       } else if (it) {
         // Italienisch, wenn der Link aus einer italienischen Mail kommt (&sprache=it bzw. &l=it)
@@ -118,8 +118,8 @@
           abgemeldet: ['Disiscrizione completata', 'Il tuo indirizzo e-mail è stato cancellato. Non ti scriveremo più.'],
           testvoll: ['Peccato, è già tutto pieno', 'Gli ultimi posti da tester sono appena stati assegnati. Assicurati invece il prezzo fondatore su carpd.de/it – Tight Lines!'],
           fehler: ['Link non più valido', 'Questo link è scaduto o è già stato usato. Iscriviti di nuovo su carpd.de/it.'],
-          nok: ['Grazie – riceverai la newsletter!', 'Il tuo indirizzo e-mail è confermato. La newsletter di CarpD arriva una volta al mese: previsioni di abboccata, consigli, la cattura del mese e le novità dell’app. Tight Lines!'],
-          nabgemeldet: ['Newsletter disdetta', 'Non riceverai più la newsletter. Se sei tester o sei nella lista d’attesa, resta tutto com’è.']
+          nok: ['Bip! Il tuo segnalatore è attivo.', 'Il tuo indirizzo e-mail è confermato. D’ora in poi sei il primo a sapere di nuove funzioni, aggiornamenti, date e promozioni – al massimo 1–2 e-mail al mese. Tight Lines!'],
+          nabgemeldet: ['Segnalatore spento', 'Non riceverai più la newsletter. Se sei tester o sei nella lista d’attesa, resta tutto com’è.']
         };
       } else {
         ergebnis.ok = ['Danke – du bist dabei!', 'Deine E-Mail-Adresse ist bestätigt und dein Gründerpreis reserviert. Wir schreiben dir zum Start am 01.03.2027. Tight Lines!'];
@@ -202,29 +202,29 @@
         tb: ['Skoro gotovo!', 'Potvrdi svoju prijavu za testera jednim klikom.', 'Potvrdi sada'],
         x: ['Odjava', 'Klikni gumb i izbrisat ćemo tvoju e-mail adresu s liste čekanja. Imaj na umu: time propadaju i tvoja osnivačka cijena i osnivački kod – osim ako si kod već upisao/la u aplikaciji ili te aplikacija već prepoznaje kao osnivača.', 'Odjavi se sada'],
         tx: ['Odjava', 'Klikni gumb i izbrisat ćemo tvoju prijavu za testera. Imaj na umu: time propadaju i tvoje mjesto testera, besplatna godina CarpD Pro i osnivački kod – osim ako te aplikacija već prepoznaje kao testera.', 'Odjavi se sada'],
-        nb: ['Skoro gotovo!', 'Potvrdi jednim klikom da želiš primati CarpD newsletter.', 'Potvrdi sada'],
-        nx: ['Otkaži newsletter', 'Klikni gumb i više ti nećemo slati newsletter. Mjesto testera i osnivačka cijena ostaju.', 'Otkaži newsletter']
+        nb: ['Skoro gotovo!', 'Potvrdi jednim klikom i tvoj CarpD signalizator (naš newsletter) je uključen.', 'Uključi signalizator'],
+        nx: ['Isključi signalizator', 'Klikni gumb i više ti nećemo slati newsletter. Mjesto testera i osnivačka cijena ostaju.', 'Isključi signalizator']
       } : it ? {
         b: ['Ci siamo quasi!', 'Conferma con un clic per riservare il tuo prezzo fondatore.', 'Conferma ora'],
         tb: ['Ci siamo quasi!', 'Conferma con un clic la tua iscrizione come tester.', 'Conferma ora'],
         x: ['Disiscrizione', 'Clicca il pulsante e cancelliamo il tuo indirizzo e-mail dalla lista d’attesa. Attenzione: così perdi anche il prezzo fondatore e il codice fondatore – a meno che tu non abbia già inserito il codice nell’app o che l’app ti riconosca già come fondatore.', 'Disiscriviti ora'],
         tx: ['Disiscrizione', 'Clicca il pulsante e cancelliamo la tua iscrizione come tester. Attenzione: così perdi anche il posto da tester, l’anno gratis di CarpD Pro e il codice fondatore – a meno che l’app non ti riconosca già come tester.', 'Disiscriviti ora'],
-        nb: ['Ci siamo quasi!', 'Conferma con un clic che vuoi ricevere la newsletter di CarpD.', 'Conferma ora'],
-        nx: ['Disdici la newsletter', 'Clicca il pulsante e non ti manderemo più la newsletter. Il posto da tester e il prezzo fondatore restano.', 'Disdici la newsletter']
+        nb: ['Ci siamo quasi!', 'Conferma con un clic e il tuo segnalatore CarpD (la nostra newsletter) è attivo.', 'Attiva il segnalatore'],
+        nx: ['Spegni il segnalatore', 'Clicca il pulsante e non ti manderemo più la newsletter. Il posto da tester e il prezzo fondatore restano.', 'Spegni il segnalatore']
       } : en ? {
         b: ['Almost done!', 'Confirm with one click to reserve your founder price.', 'Confirm now'],
         tb: ['Almost done!', 'Confirm your test angler sign-up with one click.', 'Confirm now'],
         x: ['Unsubscribe', 'Click the button and we will delete your email address from the waiting list. Please note: this also cancels your founder price and your founder code – unless you have already entered the code in the app or the app already recognises you as a founder.', 'Unsubscribe now'],
         tx: ['Unsubscribe', 'Click the button and we will delete your test angler sign-up. Please note: this also cancels your test place, the free year of CarpD Pro and your founder code – unless the app already recognises you as a test angler.', 'Unsubscribe now'],
-        nb: ['Almost done!', 'Confirm with one click that you want the CarpD newsletter.', 'Confirm now'],
-        nx: ['Unsubscribe from the newsletter', 'Click the button and we will stop sending you the newsletter. Your test place and founder price stay.', 'Unsubscribe from newsletter']
+        nb: ['Almost done!', 'Confirm with one click and your CarpD Bite Alarm (our newsletter) is on.', 'Switch it on'],
+        nx: ['Switch off the Bite Alarm', 'Click the button and we will stop sending you the newsletter. Your test place and founder price stay.', 'Switch it off']
       } : {
         b: ['Fast geschafft!', 'Bestätige mit einem Klick, dann ist dein Platz auf der Warteliste (und dein Gründerpreis) gesichert.', 'Jetzt bestätigen'],
         tb: ['Fast geschafft!', 'Bestätige deine Anmeldung als Testangler mit einem Klick.', 'Jetzt bestätigen'],
         x: ['Abmelden', 'Klick auf den Knopf, dann löschen wir deine E-Mail-Adresse von der Warteliste. Bitte beachte: Damit verfallen auch dein Gründerpreis und dein Gründer-Code – außer du hast ihn in der App schon eingegeben bzw. bist dort schon als Gründer erkannt.', 'Jetzt abmelden'],
         tx: ['Abmelden', 'Klick auf den Knopf, dann löschen wir deine Testangler-Anmeldung. Bitte beachte: Damit verfallen auch dein Testplatz, das Gratisjahr CarpD Pro und dein Gründer-Code – außer du bist in der App schon als Testangler erkannt.', 'Jetzt abmelden'],
-        nb: ['Fast geschafft!', 'Bestätige mit einem Klick, dass du den CarpD-Newsletter bekommen möchtest.', 'Jetzt bestätigen'],
-        nx: ['Newsletter abbestellen', 'Klick auf den Knopf, dann schicken wir dir keinen Newsletter mehr. Testplatz und Gründerpreis bleiben.', 'Newsletter abbestellen']
+        nb: ['Fast geschafft!', 'Bestätige mit einem Klick, dann ist dein CarpD-Bissanzeiger (unser Newsletter) scharf.', 'Bissanzeiger scharf stellen'],
+        nx: ['Bissanzeiger ausschalten', 'Klick auf den Knopf, dann schicken wir dir keinen Newsletter mehr. Testplatz und Gründerpreis bleiben.', 'Bissanzeiger ausschalten']
       };
       var aktion = null, token = null;
       for (var a in frage) {
