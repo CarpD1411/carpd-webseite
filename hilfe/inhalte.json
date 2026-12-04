@@ -820,23 +820,25 @@
    "status": "ok",
    "de": {
     "titel": "Jahresrückblick",
-    "was": "Dein Karpfenjahr auf einen Blick: Anzahl Karpfen, größter Fisch, deine Fänge des Jahres, Gesamtgewicht, Stunden am Wasser, Sessions, Bisse, Lieblingsköder, bester Monat, beste Uhrzeit und welcher Luftdruck meist herrschte – als Bild zum Teilen.",
+    "was": "Dein Karpfenjahr als Story mit 11 Karten zum Durchtippen, mit Bewegung: dein Jahr in Zahlen, deine Fotowand, Top 3, die Waage mit allen Fängen, deine Beißuhr, dein bester Monat, Lieblingsköder, dein Angler-Typ und zum Schluss ein Abschluss-Bild. Teilen kannst du als Video für die Story (etwa 30 Sekunden), alle Karten als Beitrag zum Durchwischen oder nur ein einzelnes Bild.",
     "schritte": [
      "Fangbuch → „Statistik“ → „Jahresrückblick“.",
-     "Durchscrollen.",
-     "„Als Bild teilen“ antippen."
+     "Rechts tippen: weiter. Links tippen: zurück. Finger halten: anhalten.",
+     "„Teilen“ antippen und wählen: „Als Video für die Story“, „Alle Karten als Beitrag“ oder „Nur dieses Bild“.",
+     "Auf der ersten Karte und der Karte mit deinen Stunden am Wasser kannst du oben mit dem Bild-Knopf ein eigenes Foto wählen („Foto ändern“)."
     ],
-    "tipp": "Noch wenig Fänge? Mit „Beispieldaten anlegen“ siehst du, wie es aussieht – und löschst sie danach wieder."
+    "tipp": "Das Video hat keine Musik – die legst du in Instagram dazu. Bei eigenen Fotos darauf achten, dass man deinen Spot nicht erkennt (Ufer, Berge, Gebäude). Noch wenig Fänge? Mit „Beispieldaten anlegen“ siehst du alle Karten – die Beispiel-Fänge zählen nie in die Statistik und du löschst sie danach wieder."
    },
    "en": {
     "titel": "Year in review",
-    "was": "Your carp year at a glance: number of carp, biggest fish, your catches of the year, total weight, hours at the water, sessions, bites, favourite bait, best month, best time of day and the usual air pressure – as a picture to share.",
+    "was": "Your carp year as a story with 11 cards to tap through, with motion: your year in numbers, your photo wall, top 3, the scale with all your catches, your bite clock, your best month, favourite bait, your angler type and a closing picture. Share it as a video for your story (about 30 seconds), all cards as a post to swipe through, or just one picture.",
     "schritte": [
      "Catch log → “Statistics” → “Year in review”.",
-     "Scroll through.",
-     "Tap “Share as image”."
+     "Tap right: next. Tap left: back. Hold your finger: pause.",
+     "Tap “Share” and choose: “Video for your story”, “All cards as a post” or “Just this picture”.",
+     "On the first card and the card with your hours on the bank you can pick your own photo with the picture button at the top (“Change photo”)."
     ],
-    "tipp": "Only a few catches yet? “Create sample data” shows you what it looks like – then delete it again."
+    "tipp": "The video has no music – add it in Instagram. With your own photos, make sure nobody can recognise your swim (bank, hills, buildings). Only a few catches yet? “Create sample data” shows you all cards – sample catches never count in the statistics, and you delete them again afterwards."
    }
   },
   {
