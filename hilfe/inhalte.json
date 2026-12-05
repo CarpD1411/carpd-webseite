@@ -1227,7 +1227,7 @@
    "status": "ok",
    "de": {
     "titel": "Anonyme Statistik",
-    "was": "Freiwillig kannst du Fänge anonym teilen. Daraus entstehen Gewässer-Statistiken und ein Beißindex, der aus den Fängen vieler Angler lernt. Geteilt werden Gewässer (nie dein Spot), Datum und Stunde, Fischart, Gewicht, Köder und das Wetter – dazu Wassertemperaturen, die du selbst gemessen hast (nur See, Tag und Grad).",
+    "was": "Freiwillig kannst du Fänge und Sessions anonym teilen. Daraus entstehen Gewässer-Statistiken, und wir entwickeln damit einen Beißindex, der aus den Sessions vieler Angler lernt. Geteilt werden Gewässer (nie dein Spot), Datum und Stunde, Fischart, Gewicht, Köder und das Wetter – dazu Wassertemperaturen, die du selbst gemessen hast (nur See, Tag und Grad), und von Sessions, bei denen du wirklich am Wasser warst, je Stunde die Zahl der Bisse und der Beißindex (nie Ort, Köder oder Ruten). Sessions, die du auf dem Sofa nachträgst, zählen dafür nicht.",
     "schritte": [
      "Mehr → Anonyme Statistik.",
      "„Ja, anonym teilen“ oder „Nein, alles bleibt auf dem Handy“.",
@@ -1238,7 +1238,7 @@
    },
    "en": {
     "titel": "Anonymous statistics",
-    "was": "You can choose to share catches anonymously. This builds water statistics and a bite index that learns from many anglers’ catches. Shared are the water (never your swim), date and hour, species, weight, bait and the weather – plus water temperatures you measured yourself (only lake, day and degrees).",
+    "was": "You can choose to share catches and sessions anonymously. This builds water statistics, and we use it to develop a bite index that learns from many anglers’ sessions. Shared are the water (never your swim), date and hour, species, weight, bait and the weather – plus water temperatures you measured yourself (only lake, day and degrees) and, from sessions where you really were at the water, the number of runs and the bite index for each hour (never the place, bait or rods). Sessions you log afterwards from the sofa don’t count for this.",
     "schritte": [
      "More → Anonymous statistics.",
      "“Yes, share anonymously” or “No, keep everything on my phone”.",

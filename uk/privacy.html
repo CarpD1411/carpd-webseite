@@ -188,8 +188,7 @@
     <h3>6.1 In short</h3>
     <p>CarpD stores everything you enter only on your phone. You do not need an account – there is no advertising and no tracking.
     Your photos, swims and notes are only transferred to our server if you use the cloud backup (see 6.10) or sync between your devices (see 6.10a) with an account – then privately,
-    only for you. Only if you switch on “Anonymous statistics” are catches set to “Statistics” (without swim, name or photos)
-    and water temperatures you measure yourself sent to our server; only if you agree to “Usage statistics” are anonymous numbers on which features you use sent as well.
+    only for you. Only if you switch on “Anonymous statistics” are catches set to “Statistics” (without swim, name or photos), the hours of your sessions at the water (runs per hour) and water temperatures you measure yourself sent to our server; only if you agree to “Usage statistics” are anonymous numbers on which features you use sent as well.
     You can create an account voluntarily (see 6.7).</p>
 
     <h3>6.2 What is stored on your phone</h3>
@@ -201,8 +200,7 @@
     <p>If you delete CarpD, all this data is removed from your phone.</p>
 
     <h3>6.3 Permissions</h3>
-    <p>Location: only while you use the app – to show you on the map, suggest the nearest water, calculate weather, sun and moon times
-    for your location and save where a catch was made.</p>
+    <p>Location: only while you use the app – to show you on the map, suggest the nearest water, calculate weather, sun and moon times for your location, save where a catch was made and check during a session whether you are at the water (within 500 m of it; only “yes” or “no” is stored for this, not the location).</p>
     <p>Camera and photos: for catch photos, photos of waters and licences, and your profile photo.</p>
     <p>Notifications: weather alerts and reminders (e.g. before a trip or before a licence expires) are scheduled directly on your
     phone – without a server. Only crew messages (new catches and chat) come via our server (see 6.9).</p>
@@ -232,12 +230,13 @@
 
     <h3>6.6 Anonymous statistics (server at Supabase)</h3>
     <p>Only if you agree under More → Anonymous statistics does CarpD transmit catches set to “Statistics” (or “Public”) to our
-    server. From these we create statistics for waters and a bite index that learns from the catches of many anglers.</p>
+    server. From these we create statistics for waters; we also use them to develop a bite index that learns from many anglers’ sessions.</p>
     <p>Transmitted are: the water (OpenStreetMap ID and type of water – not the spot on the bank), date and hour, species, weight,
     bait, the weather at the time (pressure and trend, wind, air and estimated water temperature, cloud cover, precipitation), moon
     brightness, the bite index and the app version. Never transmitted: your name, your email address, the exact location (swim),
     photos, notes and the rig.</p>
     <p id="wassermessung">Water temperature you measure yourself: If you enter a measured water temperature at the water (“Measure water temperature”), CarpD, with your consent, also transmits the water (OpenStreetMap ID), the day (no time), the measured and the estimated value and the app version – no location. From this our server calculates for each water how far off the estimate is there – only once at least 3 different anglers have measured, and only in summary. Every app downloads these corrections once a day as one list for all waters, so it never reveals which water you are looking at; for technical reasons the server only receives your phone’s IP address. The legal basis for downloading is our legitimate interest in an accurate water temperature for all anglers (Article 6(1)(f) UK GDPR).</p>
+    <p id="session-stunden">Hours of your sessions: If you agreed to Anonymous statistics from December 2026 onwards, CarpD also transmits, for every finished session in which the app confirmed that you were at the water (see 6.3): the water (OpenStreetMap ID and type of water), for every full hour the bite index with its partial values (air pressure, water temperature, time of day, wind, cloud cover, moon – each a number between 0 and 1), the number of runs in that hour (at most 6) and the app version. For shared catches it also adds whether you were at the water when logging them (yes/no). Never transmitted: bait, rods, swims, location and notes. This lets us learn under which conditions carp really feed better – as runs per hour, not just the number of catches. If you delete a session, it is also deleted from the server.</p>
     <p>So that you can delete your data yourself, the app signs in to the server without a name or password and receives a random
     number for this. This number does not reveal who you are. For technical reasons the server receives your phone’s IP address with
     every connection; it is not stored with your catches. We only show statistics for a water once at least 5 different anglers have
