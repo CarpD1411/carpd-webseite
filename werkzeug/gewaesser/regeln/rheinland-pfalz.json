@@ -1,15 +1,119 @@
 {
   "land": "Rheinland-Pfalz",
   "geprueft_am": "2026-12-05",
-  "quellen": [],
-  "regeln": [],
-  "fische": [],
-  "kurz": [],
+  "freigegeben": true,
+  "quellen": [
+    {
+      "kurz": "LFischO",
+      "titel": "Landesfischereiordnung (Landesverordnung zur Durchführung des Landesfischereigesetzes), amtlicher Abdruck BS 793-1-1 beim Landesfischereiverband Pfalz",
+      "url": "https://www.lfv-pfalz.de/downloads/LFischO_Vs2022.pdf",
+      "fassung": "vom 14. Oktober 1985 (GVBl. S. 241), zuletzt geändert durch Artikel 2 des Gesetzes vom 11. Februar 2026 (GVBl. S. 44). Die Angelregeln (§§ 17 bis 34) gelten unverändert seit 13.05.2021. Geprüft 05.12.2026 (Landesrecht-Portal ausgefallen): amtlicher Abdruck Stand 1.7.2021, juris-Ausdruck mit Stand 2025 (Änderung 2024 nur § 4) und die Änderung 2026 im Gesetzblatt (nur Verwaltungsvorschriften)"
+    },
+    {
+      "kurz": "GVBl. 2026 Nr. 2",
+      "titel": "Gesetz- und Verordnungsblatt Rheinland-Pfalz Nr. 2 vom 18. Februar 2026: Landesgesetz zur Änderung fischereirechtlicher Vorschriften (neue Regeln zu Fischereischein und Fischereiabgabe)",
+      "url": "https://gvbl.rlp.de/fileadmin/gvbl/2026/GVBl.Nr._2_vom_18.02.2026.pdf",
+      "fassung": "Gesetz vom 11. Februar 2026 (GVBl. S. 44), in Kraft seit 19. Februar 2026: §§ 33 bis 38, 40 bis 42 und 62 des Landesfischereigesetzes neu gefasst, Fischereiabgabe in Artikel 3"
+    },
+    {
+      "kurz": "LFischG",
+      "titel": "Landesfischereigesetz (juris-Ausdruck bei FAOLEX)",
+      "url": "https://faolex.fao.org/docs/pdf/ger75265.pdf",
+      "fassung": "vom 9. Dezember 1974 (GVBl. S. 601), zuletzt geändert durch Artikel 1 des Gesetzes vom 11. Februar 2026 (GVBl. S. 44). Daraus hier nur § 43 (Licht): Wortlaut im amtlichen Ausdruck Stand 2012 und in einer Kopie nach 2015 gleich, 2026 nicht geändert"
+    }
+  ],
+  "regeln": [
+    {
+      "thema": "Fischereischein",
+      "text": "Wer angelt, braucht einen Fischereischein und muss ihn mit einem amtlichen Lichtbildausweis dabeihaben (auch digital), dazu den Nachweis über die Fischereiabgabe und den Erlaubnisschein für das Gewässer. Seit 19. Februar 2026 gilt der Fischereischein unbefristet; es gibt ihn ab 13 Jahren nach bestandener Fischerprüfung mit Vorbereitungslehrgang. Wer in Rheinland-Pfalz wohnt, braucht einen Schein von hier; für alle anderen gelten Fischereischeine aus anderen Bundesländern. Wer hier wohnt, zahlt die Fischereiabgabe: 8,40 Euro für ein Jahr oder 30 Euro für fünf Jahre (ermäßigt 7 bzw. 25 Euro); Gäste aus anderen Bundesländern nur, wenn sie dort keine bezahlt haben. Alte, befristete Scheine gelten bis zum Ablaufdatum und können in unbefristete umgewandelt werden. Beantragen bei der Gemeinde-, Verbandsgemeinde- oder Stadtverwaltung.",
+      "beleg": "§ 33 Abs. 1 und 2, § 34 Abs. 1 bis 3, § 37 Abs. 1 und 3, § 38, § 40 Abs. 2, § 41 Abs. 1, § 64 LFischG in der Fassung vom 11.02.2026; § 3 Abs. 1 Landesverordnung über die Fischereiabgabe (Artikel 3); § 5 LFischO",
+      "quelle": "GVBl. 2026 Nr. 2"
+    },
+    {
+      "thema": "Kinder, Jugendliche und Gäste",
+      "text": "Kinder und Jugendliche von 7 bis 17 Jahren brauchen keinen Fischereischein, wenn sie mit einem Erwachsenen (ab 18) mit Fischereischein angeln, der jederzeit eingreifen kann; wer in Rheinland-Pfalz wohnt, zahlt dafür 3,60 Euro Fischereiabgabe im Jahr. Unter 10 Jahren ist das Abködern lebender Fische sowie das Betäuben und Töten von Fischen nicht erlaubt. Einen Jugendfischereischein gibt es nicht mehr. Wer keinen Wohnsitz in Deutschland hat, kann ohne Prüfung einen Gästeschein bekommen: höchstens zweimal im Jahr für jeweils bis zu 30 Tage, ohne Fischereiabgabe.",
+      "beleg": "§ 33 Abs. 4, § 34 Abs. 4 Nr. 6, § 36 Abs. 2, § 37 Abs. 1 Nr. 2, § 40 Abs. 2 LFischG in der Fassung vom 11.02.2026; § 3 Abs. 1 Nr. 1 Landesverordnung über die Fischereiabgabe",
+      "quelle": "GVBl. 2026 Nr. 2"
+    },
+    {
+      "thema": "Winterschonzeit",
+      "text": "Vom 15. Oktober bis 15. März ist in allen offenen Gewässern, für die keine Frühjahrsschonzeit gilt, jeder Fischfang verboten – auch mit der Handangel. Eine Frühjahrsschonzeit haben unter anderem Rhein, Mosel, Lahn, Saar und Sieg, Abschnitte von Nahe, Glan, Ahr, Prüm und Kyll, im Süden die Altrheingewässer mit offener Verbindung zum Rhein und die sommerwarmen Gewässer der Rheinebene laut Karte in Anlage 3; die genaue Liste steht in § 18. Geschlossene Gewässer (ohne dauernde Verbindung, über die Fische wechseln können) haben keine Winterschonzeit.",
+      "beleg": "§ 18 Abs. 1, § 19 LFischO",
+      "quelle": "LFischO"
+    },
+    {
+      "thema": "Frühjahrsschonzeit",
+      "text": "In den Gewässern mit Frühjahrsschonzeit darf man vom 15. April bis 31. Mai mit der Handangel angeln, aber ohne Spinner, Blinker oder sonstige künstliche Köder und Systeme (künstliche Fliegen ausgenommen).",
+      "beleg": "§ 18 Abs. 2 Nr. 2 LFischO",
+      "quelle": "LFischO"
+    },
+    {
+      "thema": "Anzahl Ruten",
+      "text": "Die Zahl der Ruten legt das Landesrecht nicht fest. Welche Fanggeräte erlaubt sind, steht im Erlaubnisschein; wer mit Geräten fischt, die dort nicht aufgeführt sind, handelt ordnungswidrig.",
+      "beleg": "keine Höchstzahl in LFischG und LFischO; § 41 Abs. 1 Nr. 2, § 62 Abs. 1 Nr. 12 LFischG in der Fassung vom 11.02.2026",
+      "quelle": "GVBl. 2026 Nr. 2"
+    },
+    {
+      "thema": "Nachtangeln",
+      "text": "Das Landesrecht verbietet Nachtangeln nicht. Künstliches Licht darf nicht zum Fischfang eingesetzt werden. Der Erlaubnisschein kann Fangzeiten festlegen. In Gewässern mit Winterschonzeit ist vom 15. Oktober bis 15. März auch nachts jedes Angeln verboten.",
+      "beleg": "§ 43 Abs. 1 LFischG (Licht); § 18 Abs. 2 LFischG in der Fassung vom 11.02.2026 (Fangzeiten); § 19 LFischO; keine Zeitbeschränkung in LFischG und LFischO",
+      "quelle": "LFischG"
+    },
+    {
+      "thema": "Köder",
+      "text": "Lebende Köderfische sind verboten. Eine Höchstmenge für Lockfutter legt das Landesrecht nicht fest.",
+      "beleg": "§ 29 LFischO; keine Regelung zum Futter in LFischG und LFischO",
+      "quelle": "LFischO"
+    },
+    {
+      "thema": "Setzkescher",
+      "text": "Setzkescher nur aus Textil, mindestens 3,5 m lang, mit Ringen von mindestens 50 cm Durchmesser, auf ganzer Länge gespannt und mindestens 2,5 m eingetaucht. Drahtsetzkescher sind verboten. Bei Wellenschlag und in Gewässern mit Schiffsverkehr dürfen keine Fische gehältert werden.",
+      "beleg": "§ 26 LFischO",
+      "quelle": "LFischO"
+    },
+    {
+      "thema": "Echolot und Futterboot",
+      "text": "Echolot und Futterboot regelt das Landesrecht nicht ausdrücklich. Was erlaubt ist, steht im Erlaubnisschein: Wer mit Fanggeräten oder Fahrzeugen fischt, die dort nicht aufgeführt sind, handelt ordnungswidrig.",
+      "beleg": "keine Regelung in LFischG und LFischO; § 41 Abs. 1, § 62 Abs. 1 Nr. 12 LFischG in der Fassung vom 11.02.2026",
+      "quelle": "GVBl. 2026 Nr. 2"
+    },
+    {
+      "thema": "Besonderheiten",
+      "text": "Ganzjährig geschützt sind unter anderem Karausche, Aland, Quappe, Bitterling, Moderlieschen, Lachs und Meerforelle. Fische von Arten, die weder ein Mindestmaß haben noch geschützt oder als Besatzfisch genannt sind – zum Beispiel Wels und Graskarpfen –, müssen angelandet werden (Anlandepflicht). Die obere Fischereibehörde kann Mindestmaße und Schonzeiten für einzelne Gewässer per Allgemeinverfügung erweitern.",
+      "beleg": "§ 17, § 20 Abs. 2, § 21 Satz 3, § 22, § 33 Abs. 1 LFischO",
+      "quelle": "LFischO"
+    }
+  ],
+  "fische": [
+    {"art": "Karpfen", "mindestmass": "35 cm", "schonzeit": "keine", "beleg": "§ 17 und § 20 LFischO", "quelle": "LFischO", "hinweis": "In offenen Gewässern ohne Frühjahrsschonzeit gilt vom 15. Oktober bis 15. März die Winterschonzeit für alle Fische."},
+    {"art": "Schleie", "mindestmass": "25 cm", "schonzeit": "keine", "beleg": "§ 17 und § 20 LFischO", "quelle": "LFischO", "hinweis": ""},
+    {"art": "Hecht", "mindestmass": "50 cm", "schonzeit": "1. Februar bis 31. Mai", "beleg": "§ 17 und § 20 LFischO", "quelle": "LFischO", "hinweis": ""},
+    {"art": "Zander", "mindestmass": "45 cm", "schonzeit": "15. März bis 15. Mai (in der Lahn 1. April bis 31. Mai)", "beleg": "§ 17 und § 20 LFischO", "quelle": "LFischO", "hinweis": ""},
+    {"art": "Aal", "mindestmass": "50 cm", "schonzeit": "keine", "beleg": "§ 17 und § 20 LFischO", "quelle": "LFischO", "hinweis": ""},
+    {"art": "Wels", "mindestmass": "keins", "schonzeit": "keine", "beleg": "keine Regelung in § 17 und § 20 LFischO", "quelle": "LFischO", "hinweis": "Anlandepflicht (§ 21 Satz 3 LFischO)."}
+  ],
+  "kurz": [
+    "Winterschonzeit 15.10.–15.3.: in offenen Gewässern ohne Frühjahrsschonzeit jedes Angeln verboten",
+    "Karpfen: Mindestmaß 35 cm; Karausche ganzjährig geschützt, Graskarpfen und Wels anlanden",
+    "Fischereischein ab 13, unbefristet; Kinder 7–17 ohne Schein mit erwachsenem Begleiter",
+    "Nachtangeln nicht verboten; Ruten und Geräte regelt der Erlaubnisschein"
+  ],
+  "tabelle": {
+    "ruten": "keine Höchstzahl im Gesetz",
+    "nacht": "nicht verboten (Winterschonzeit beachten)",
+    "schein": "nötig, ab 13, unbefristet; Kinder 7–17 nur mit Begleitung",
+    "karpfen": "Mindestmaß 35 cm; Winterschonzeit 15.10.–15.3. an vielen Gewässern",
+    "extra": "Graskarpfen und Wels müssen angelandet werden"
+  },
   "unsicher": [
-    "NICHT GEPRÜFT: Das Landesrechtsportal (landesrecht.rlp.de) war bei der Prüfung vom 05.12.2026 von hier nicht erreichbar. Es gibt deshalb keine bestätigten Angaben für die Hauptfelder.",
-    "Hinweis aus einer veralteten Kopie (FAOLEX, Landesfischereiordnung vom 14.10.1985, Stand 14.05.2013), nicht bestätigt: § 17 Mindestmaße Karpfen 35 cm, Schleie 25 cm, Hecht 50 cm, Zander 45 cm, Aal 50 cm. Für Wels dort kein Mindestmaß aufgeführt.",
-    "Aus derselben Kopie, nicht bestätigt: § 20 Artenschonzeit Hecht 1. Februar bis 15. April, Zander 1. April bis 31. Mai. § 19 Winterschonzeit 15. Oktober bis 15. März mit Verbot jeden Fischfangs für offene Gewässer ohne Frühjahrsschonzeit. § 18 Frühjahrsschonzeit 15. April bis 31. Mai für bestimmte Gewässer (Rhein-Nebengewässer, Altrhein u. a.). Kann sich geändert haben.",
-    "Aus derselben Kopie, nicht bestätigt: § 29 Fischfang mit lebendem Köderfisch verboten.",
-    "Quellen zum Nachprüfen: Landesfischereigesetz (LFischG) vom 9. Dezember 1974 und Landesfischereiordnung vom 14. Oktober 1985 auf landesrecht.rlp.de."
+    "landesrecht.rlp.de (juris) seit dem 05.12. ausgefallen. Geprüft: LFischO im amtlichen Abdruck (BS Stand 1.7.2021, beim Landesfischereiverband Pfalz) und im juris-Ausdruck (Gesamtausgabe Stand 15.06.2025, letzte Änderung 23.07.2024 nur § 4); dazu das amtliche Gesetzblatt 2026 Nr. 2 (Änderungsgesetz vom 11.02.2026; Artikel 2 ändert in der LFischO nur §§ 1, 2, 5, 10, 11, 49 und Anlage 2). Keine spätere Änderung gefunden (Suche auf gvbl.rlp.de; Gesetzblätter Nr. 20/2025, 28/2025 und 7/2026 ohne Fischereiregeln).",
+    "LFischG § 43 (Licht) und § 2 (geschlossene Gewässer): juris-Ausdruck Stand 2012 (FAOLEX) und nichtamtliche Kopie nach 2015 (Bezirksfischereiverband Westerwald-Sieg) gleich; vom Änderungsgesetz 2026 nicht betroffen. Links auf landesrecht.rlp.de nachtragen, sobald das Portal wieder läuft (Dokument-ID LFischG: jlr-FischGRPrahmen).",
+    "Welche Seen zu den sommerwarmen Gewässern der Anlage 3 (Karte) gehören und ob ein See offen oder geschlossen ist, können wir nicht automatisch erkennen. Auf den Seen-Seiten steht deshalb die allgemeine Regel.",
+    "Anlandepflicht für Wels und Graskarpfen = Schluss aus § 21 Satz 3 LFischO: beide stehen weder in § 17 noch in § 20 Abs. 2 noch in § 33 Abs. 1.",
+    "Fischereiabgabe aus Artikel 3 des Änderungsgesetzes 2026; die Gebühren der Gemeinden für den Schein selbst nicht geprüft.",
+    "'Abködern lebender Fische' wörtlich aus § 33 Abs. 4 LFischG übernommen.",
+    "Bewusst nicht auf der Seite: § 23 LFischO (Pflichten nach dem Fang) – Thema Zurücksetzen.",
+    "Mosel als Grenzgewässer zu Luxemburg: eigene Grenzfischereiregeln (Fluss, keine Seen-Seite betroffen).",
+    "Die Erlaubnisscheine können strengere Regeln enthalten (Ruten, Boote, Fangzeiten, Fangmengen)."
   ]
 }
