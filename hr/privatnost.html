@@ -41,8 +41,9 @@
       Pisma molimo adresirati na „DataRep”, ne na CarpD. Za sva ostala pitanja o CarpD-u: <a href="mailto:info@carpd.de">info@carpd.de</a>.</p>
 
     <h2>2. Ova web stranica</h2>
-    <p>Ova web stranica ne koristi kolačiće ni tuđe usluge za analizu ili oglašavanje i ne učitava sadržaje
-      s tuđih servera (npr. ni fontove s Googlea). Ona se obraća samo našem vlastitom serveru (Supabase, Frankfurt na Majni, vidi 6.6) – za prijave, broj slobodnih mjesta za testere, vrijeme na stranicama jezera (vidi 4f) i brojač posjetitelja u nastavku. O stranici pomoći s AI asistentom vidi 4c i 4d.</p>
+    <p>Ova web stranica ne koristi kolačiće ni tuđe usluge za analizu ili oglašavanje i sama od sebe ne učitava sadržaje
+      s tuđih servera (npr. ni fontove s Googlea). Jedina iznimka je satelitska karta na stranicama jezera: učitava se tek kad je
+      dodirneš (vidi <a href="#satellitenkarte">4f</a>). Inače se stranica obraća samo našem vlastitom serveru (Supabase, Frankfurt na Majni, vidi 6.6) – za prijave, broj slobodnih mjesta za testere, vrijeme na stranicama jezera (vidi 4f) i brojač posjetitelja u nastavku. O stranici pomoći s AI asistentom vidi 4c i 4d.</p>
     <p id="zaehler"><strong>Vlastiti brojač posjetitelja.</strong> Kako bismo znali koliko ljudi posjećuje carpd.de i odakle dolaze
       (npr. preko oglasa ili sajma), stranica pri otvaranju javlja našem serveru (Supabase, podatkovni centar u Frankfurtu
       na Majni, vidi 6.6): koja je stranica otvorena, jezik stranice, jezik tvog preglednika, je li riječ o mobitelu, podrijetlo
@@ -187,6 +188,18 @@
       osiguranja rada. U našu bazu podataka pritom ništa ne spremamo. Nema kolačića i na tvom uređaju ništa se ne sprema. Posjet broji
       brojač posjetitelja, kao posvuda na carpd.de (vidi <a href="#zaehler">2</a>). Pravna osnova je naš legitimni interes da na
       stranicama jezera prikazujemo aktualne podatke za ribolov (čl. 6. st. 1. t. f) GDPR-a).</p>
+    <p id="satellitenkarte"><strong>Satelitska karta (tek nakon dodira).</strong> Ispod obrisa jezera možeš prikazati satelitsku
+      kartu. Dok ne dodirneš „Satellitenkarte anzeigen” (prikaži satelitsku kartu), stranica ne učitava ništa od Applea. Tek nakon
+      dodira tvoj preglednik od našeg servera (Supabase, kao gore) preuzima pristupni ključ za kartu, a zatim izravno sa servera tvrtke
+      Apple učitava softver za karte MapKit JS i satelitske snimke. Apple pritom iz tehničkih razloga dobiva tvoju IP adresu, podatke o
+      pregledniku i uređaju, adresu naše web stranice i isječak karte koji gledaš – dakle, koje jezero gledaš. Karta dolazi od Applea;
+      za korisnike u EU-u to je Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Irska. Apple može
+      podatke prenositi i u SAD te se za to, prema vlastitim navodima, služi jamstvima koja priznaje Europska komisija (npr. standardnim
+      ugovornim klauzulama). Za što Apple koristi podatke, piše u
+      <a href="https://www.apple.com/legal/privacy/en-ww/">Appleovoj politici privatnosti</a> (na engleskom). Pravna osnova je tvoja
+      privola koju daješ dodirom (čl. 6. st. 1. t. a) GDPR-a, § 25. st. 1. njemačkog TDDDG-a). Tvoj izbor ne pamtimo: kad sljedeći put
+      otvoriš stranicu, karta je opet isključena i bez novog dodira ništa ne ide Appleu. Privolu možeš u bilo kojem trenutku povući
+      tako da zatvoriš ili ponovno učitaš stranicu; to ne utječe na ono što je do tada već učitano.</p>
 
     <h2>5. Pozivnica preko TestFlighta i Google Playa</h2>
     <p>Za pozivnicu za testnu verziju koristimo TestFlight (Apple Distribution International Ltd.,

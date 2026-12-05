@@ -48,8 +48,9 @@
     other questions about CarpD, please use <a href="mailto:info@carpd.de">info@carpd.de</a>.</p>
 
     <h2>2. This website</h2>
-    <p>This website uses no cookies, no third-party analytics or advertising services and loads no content from third-party servers
-    (for example, no Google Fonts). It only contacts our own server (Supabase, Frankfurt am Main, see 6.6) – for sign-ups, the number of free test angler places, the weather on the lake pages (see 4f) and the visitor counter below. For the help page with the AI assistant, see 4c and 4d.</p>
+    <p>This website uses no cookies, no third-party analytics or advertising services and does not load content from third-party
+    servers on its own (for example, no Google Fonts). The only exception is the satellite map on the lake pages: it loads only when
+    you tap it (see <a href="#satellitenkarte">4f</a>). Otherwise the site only contacts our own server (Supabase, Frankfurt am Main, see 6.6) – for sign-ups, the number of free test angler places, the weather on the lake pages (see 4f) and the visitor counter below. For the help page with the AI assistant, see 4c and 4d.</p>
     <p id="zaehler"><strong>Our own visitor counter.</strong> So that we know how many people visit carpd.de and where they come from
     (for example via an advert or a trade show), the page reports to our server when it opens (Supabase, data centre in Frankfurt am
     Main, Germany, see 6.6): which page, the language of the page, your browser language, whether it is a phone, the source from the link
@@ -178,6 +179,18 @@
       service running. We store nothing about this in our database. There are no cookies, and nothing is stored on your device. The
       visit is counted by the visitor counter, as everywhere on carpd.de (see <a href="#zaehler">2</a>). Our lawful basis is our
       legitimate interest in showing current angling information on the lake pages (Article 6(1)(f) UK GDPR).</p>
+    <p id="satellitenkarte"><strong>Satellite map (only after you tap).</strong> Below a lake’s outline you can show a satellite map.
+      As long as you do not tap “Satellitenkarte anzeigen” (show satellite map), the page loads nothing from Apple. Only after you tap
+      does your browser fetch the access key for the map from our server (Supabase, as above) and then load the MapKit JS map software
+      and the satellite images directly from Apple’s servers. For technical reasons Apple receives your IP address, information about
+      your browser and device, the address of our website and the map area you are viewing – in other words, which lake you are looking
+      at. The map comes from Apple; for users in the UK and the EU this is Apple Distribution International Ltd., Hollyhill Industrial
+      Estate, Hollyhill, Cork, Ireland. Apple may also transfer data to the USA and, according to Apple, uses recognised safeguards for
+      this (for example, standard contractual clauses). What Apple uses the data for is explained in
+      <a href="https://www.apple.com/uk/legal/privacy/en-ww/">Apple’s Privacy Policy</a>. Our lawful basis is your consent, which you
+      give by tapping (Article 6(1)(a) UK GDPR; regulation 6 PECR). We do not remember your choice: the next time you open a page the
+      map is off again, and nothing goes to Apple unless you tap again. You can withdraw your consent at any time by closing or
+      reloading the page; this does not affect anything loaded before then.</p>
 
     <h2>5. Invitation via TestFlight and Google Play</h2>
     <p>For the invitation to the test version we use TestFlight (Apple Distribution International Ltd., Ireland) or Google Play

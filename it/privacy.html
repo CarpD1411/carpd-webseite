@@ -43,8 +43,9 @@
       Indirizza le lettere a «DataRep», non a CarpD. Per tutte le altre domande su CarpD: <a href="mailto:info@carpd.de">info@carpd.de</a>.</p>
 
     <h2>2. Questo sito web</h2>
-    <p>Questo sito web non usa cookie né servizi di analisi o pubblicità di terzi e non carica contenuti
-      da server di terzi (ad es. nessun carattere tipografico di Google). Si collega solo al nostro server (Supabase, Francoforte sul Meno, vedi 6.6) – per le iscrizioni, il numero di posti liberi per i tester, il meteo sulle pagine dei laghi (vedi 4f) e il contatore delle visite qui sotto. Per la pagina di aiuto con l’assistente IA vedi 4c e 4d.</p>
+    <p>Questo sito web non usa cookie né servizi di analisi o pubblicità di terzi e di per sé non carica contenuti
+      da server di terzi (ad es. nessun carattere tipografico di Google). L’unica eccezione è la mappa satellitare nelle pagine dei
+      laghi: si carica solo quando la tocchi (vedi <a href="#satellitenkarte">4f</a>). Per il resto il sito si collega solo al nostro server (Supabase, Francoforte sul Meno, vedi 6.6) – per le iscrizioni, il numero di posti liberi per i tester, il meteo sulle pagine dei laghi (vedi 4f) e il contatore delle visite qui sotto. Per la pagina di aiuto con l’assistente IA vedi 4c e 4d.</p>
     <p id="zaehler"><strong>Contatore delle visite proprio.</strong> Per sapere quante persone visitano carpd.de e da dove arrivano
       (ad es. da un annuncio o dalla fiera), all’apertura la pagina comunica al nostro server (Supabase, data center di Francoforte
       sul Meno, vedi 6.6): quale pagina, la lingua della pagina, la lingua del tuo browser, se si tratta di uno smartphone, la provenienza
@@ -190,6 +191,19 @@
       sul tuo dispositivo non viene salvato nulla. La visita viene contata dal contatore delle visite, come ovunque su carpd.de (vedi
       <a href="#zaehler">2</a>). La base giuridica è il nostro legittimo interesse a mostrare nelle pagine dei laghi informazioni
       aggiornate per la pesca (art. 6, par. 1, lett. f) GDPR).</p>
+    <p id="satellitenkarte"><strong>Mappa satellitare (solo dopo un tocco).</strong> Sotto il contorno di un lago puoi mostrare una
+      mappa satellitare. Finché non tocchi «Satellitenkarte anzeigen» (mostra la mappa satellitare), la pagina non carica nulla da
+      Apple. Solo dopo il tocco il tuo browser chiede al nostro server (Supabase, come sopra) la chiave di accesso per la mappa e poi
+      carica il software per mappe MapKit JS e le immagini satellitari direttamente dai server di Apple. Per motivi tecnici Apple riceve
+      il tuo indirizzo IP, informazioni su browser e dispositivo, l’indirizzo del nostro sito web e la porzione di mappa che stai
+      guardando – cioè quale lago stai guardando. La mappa proviene da Apple; per gli utenti nell’UE si tratta di Apple Distribution
+      International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Irlanda. Apple può trasferire dati anche negli USA e, secondo
+      quanto dichiara, utilizza a tale scopo garanzie riconosciute dalla Commissione europea (ad es. clausole contrattuali tipo). Per
+      quali scopi Apple usa i dati è spiegato nella <a href="https://www.apple.com/it/legal/privacy/it/">Politica sulla privacy di
+      Apple</a>. La base giuridica è il tuo consenso, che dai con il tocco (art. 6, par. 1, lett. a) GDPR, § 25, comma 1 della legge
+      tedesca TDDDG). Non memorizziamo la tua scelta: la prossima volta che apri una pagina la mappa è di nuovo spenta e, senza un
+      nuovo tocco, nulla va ad Apple. Puoi revocare il consenso in qualsiasi momento chiudendo o ricaricando la pagina; ciò non incide
+      su quanto già caricato fino a quel momento.</p>
 
     <h2>5. Invito tramite TestFlight e Google Play</h2>
     <p>Per l’invito alla versione di prova usiamo TestFlight (Apple Distribution International Ltd.,

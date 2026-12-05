@@ -11,13 +11,13 @@
 #         python3 -I seiten.py               → nur die 3 Beispielseiten (zum Ausprobieren)
 #         python3 -I seiten.py r2334933 …    → bestimmte Seen (OSM-Kennung) oder Adressen
 
-import datetime, html, json, os, re, shutil, sys, unicodedata
+import datetime, html, json, math, os, re, shutil, sys, unicodedata
 
 DATEN = os.path.expanduser('~/CarpD-Gewaesserdaten/seiten')
 WEB = os.path.expanduser('~/CarpD-Webseite')
 ZIEL = os.path.join(WEB, 'gewaesser')
 VORLAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vorlage')
-DATEIEN = ('see.css', 'see.js', 'suncalc.js', 'aufruf.js', 'suche.js', 'suche.css')
+DATEIEN = ('see.css', 'see.js', 'karte.js', 'suncalc.js', 'aufruf.js', 'suche.js', 'suche.css')
 DOMAIN = 'https://carpd.de'
 BEISPIELE = ['r2334933', 'r1348735', 'r387679']   # Max-Eyth-See, Großer Brombachsee, Pleidelsheimer Baggersee
 
@@ -303,6 +303,19 @@ def url_see(s):
 
 # ---------- Bild: Umriss mit Maßstab und weitester Stelle ----------
 
+def karten_rahmen(s):
+    """Ausschnitt für die Satellitenkarte (vorlage/karte.js) als „Süd,West,Nord,Ost“ in Grad: Umriss plus Rand.
+    Der Umriss steht in Metern um die weiteste Stelle (= lat/lon der Seite), wie in daten.py (Projektion)."""
+    aussen = [poly[0] for poly in s['umriss']]
+    xs = [p[0] for r in aussen for p in r]
+    ys = [p[1] for r in aussen for p in r]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    rand = max(x1 - x0, y1 - y0, 250) * 0.12   # mind. 250 m Ausschnitt, damit kleine Teiche nicht nur Pixel zeigen
+    kx, ky = 111320.0 * math.cos(math.radians(s['lat'])), 110574.0
+    return ','.join(f'{v:.5f}' for v in (s['lat'] + (y0 - rand) / ky, s['lon'] + (x0 - rand) / kx,
+                                          s['lat'] + (y1 + rand) / ky, s['lon'] + (x1 + rand) / kx))
+
+
 def umriss_svg(s):
     ringe = [r for poly in s['umriss'] for r in poly]
     aussen = [poly[0] for poly in s['umriss']]
@@ -411,7 +424,8 @@ def brotkrumen(pfad_teile):
 
 
 def rahmen(titel, beschreibung, url, ld, hauptteil, og_titel, see_seite, mit_suche=False):
-    skript_see = '\n  <script type="module" src="/gewaesser/see.js"></script>' if see_seite else ''
+    skript_see = ('\n  <script type="module" src="/gewaesser/see.js"></script>'
+                  '\n  <script src="/gewaesser/karte.js" defer></script>') if see_seite else ''
     skript_see += '\n  <script src="/gewaesser/suche.js" defer></script>' if mit_suche else ''
     css_suche = '\n  <link rel="stylesheet" href="/gewaesser/suche.css">' if mit_suche else ''
     return f'''<!DOCTYPE html>
@@ -826,9 +840,14 @@ def seite(s, wd, nach_slug, online, teil_von=None, mehrdeutig=frozenset()):
 
     <section class="lage">
       <div class="breite lage-raster">
-        <figure class="bild">
+        <figure class="bild" id="see-bild" data-karte="{karten_rahmen(s)}">
           {umriss_svg(s)}
-          <figcaption>Der gestrichelte Kreis zeigt die Stelle, die am weitesten vom Ufer weg ist: ca. {e(strecke(s['weiteste_m']))}.</figcaption>
+          <div class="satkarte" id="satkarte"></div>
+          <figcaption id="bild-text">Der gestrichelte Kreis zeigt die Stelle, die am weitesten vom Ufer weg ist: ca. {e(strecke(s['weiteste_m']))}.</figcaption>
+          <div class="sat-wahl" id="sat-wahl" hidden>
+            <button type="button" class="knopf leer klein" id="sat-knopf" aria-controls="satkarte">Satellitenkarte anzeigen</button>
+            <p class="sat-hinweis" id="sat-hinweis" aria-live="polite">Beim Tippen lädt die Karte von Apple. Apple erhält dabei deine IP-Adresse (mehr im <a href="/datenschutz.html#satellitenkarte">Datenschutz</a>).</p>
+          </div>
         </figure>
 
         <div class="jetzt" aria-live="polite">
@@ -843,7 +862,7 @@ def seite(s, wd, nach_slug, online, teil_von=None, mehrdeutig=frozenset()):
             <article class="kachel" id="k-mond"><h3>Mond</h3><p class="wert">–</p><p class="unter"></p></article>
           </div>
           <p class="klein erklaerung">Der Beißindex (0 bis 100) schätzt, wie gut Karpfen gerade fressen: aus Luftdruck, Wassertemperatur, Tageszeit, Wind, Wolken und Mond. Eine Faustregel, keine Garantie.</p>
-          <p class="pro-hinweis"><a href="#mehr">Mehr in der App mit Pro: Luftdruck-Kurve, beste Beißzeit, Wassertemperatur und Satellit</a></p>
+          <p class="pro-hinweis"><a href="#mehr">Mehr in der App mit Pro: Luftdruck-Kurve, beste Beißzeit, Wassertemperatur und Satellitendaten</a></p>
           <noscript><p class="klein">Für die Live-Werte bitte JavaScript einschalten.</p></noscript>
         </div>
       </div>
