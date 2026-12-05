@@ -1,95 +1,118 @@
 {
   "land": "Berlin",
   "geprueft_am": "2026-12-05",
+  "freigegeben": true,
   "quellen": [
     {
       "kurz": "LFischO",
       "titel": "Berliner Landesfischereiordnung",
       "url": "https://gesetze.berlin.de/perma?j=FischO_BE",
-      "fassung": "vom 12. Dezember 2001 (GVBl. S. 700), zuletzt geändert durch die Zweite Verordnung zur Änderung vom 27. Oktober 2025 (GVBl. S. 551), gültig ab 21. November 2025"
+      "fassung": "vom 12. Dezember 2001 (GVBl. S. 700), geändert durch Verordnung vom 25. September 2012 (GVBl. S. 343) und die Zweite Verordnung zur Änderung vom 27. Oktober 2025 (GVBl. S. 551). Geprüft 05.12.2026 (Portal ausgefallen): amtliche Fassung Stand 2013 (juris-Ausdruck bei FAOLEX), Wortlaut der Änderung 2025 im GVBl. und die Auszüge des Fischereiamts in aktueller Fassung"
     },
     {
       "kurz": "GVBl. Berlin 2025 Nr. 33",
       "titel": "Gesetz- und Verordnungsblatt für Berlin, 81. Jahrgang, Nr. 33 vom 20. November 2025 (Zweite Verordnung zur Änderung der Berliner Landesfischereiordnung, S. 551 bis 555)",
       "url": "https://www.berlin.de/sen/justiz/service/gesetze-und-verordnungen/2025/ausgabe-nr-33-vom-20112025-s-541-568.pdf",
-      "fassung": "ausgegeben am 20. November 2025"
+      "fassung": "ausgegeben am 20. November 2025; in Kraft am Tag nach der Verkündung (§ 13 erst ab 1. Mai 2026)"
     },
     {
       "kurz": "LFischScheinG",
       "titel": "Gesetz über den Fischereischein (Landesfischereischeingesetz)",
       "url": "https://gesetze.berlin.de/perma?j=FischScheinG_BE_!_1",
-      "fassung": "in der Fassung vom 15. September 2000 (GVBl. S. 464), zuletzt geändert durch Nummer 79 der Anlage zum Siebten Aufhebungsgesetz vom 4. März 2005 (GVBl. S. 125)"
+      "fassung": "in der Fassung vom 15. September 2000 (GVBl. S. 464), zuletzt geändert durch Nummer 79 der Anlage zum Siebten Aufhebungsgesetz vom 4. März 2005 (GVBl. S. 125). Geprüft am juris-Ausdruck (FAOLEX); laut Fischereiamt seitdem unverändert"
+    },
+    {
+      "kurz": "Fischereiamt",
+      "titel": "Fischereiamt Berlin: Fischereischein, Angelfischen für Kinder und für Touristen",
+      "url": "https://www.berlin.de/fischereiamt/angelfischen/fischereischein/",
+      "fassung": "Seiten am 05.12.2026 gelesen (Kosten und Fischereiabgabe 2026)"
     }
   ],
   "regeln": [
     {
       "thema": "Fischereischein",
-      "text": "Wer angelt, braucht einen Fischereischein A. Dafür sind ein Vorbereitungslehrgang von mindestens 30 Stunden und die bestandene Anglerprüfung nötig. Der Schein muss mitgeführt werden. Dazu kommt die Fischereiabgabe für jedes Kalenderjahr.",
-      "beleg": "§ 1 Abs. 1 Nr. 2 und Abs. 3, § 4 Abs. 1, § 3 Abs. 2, § 8 Abs. 1 LFischScheinG",
+      "text": "Wer angelt, braucht einen Fischereischein mit Lichtbild und muss ihn dabeihaben. Den Fischereischein A gibt es nach einem Vorbereitungslehrgang von mindestens 30 Stunden und bestandener Anglerprüfung (ab 14 Jahren). Gültig ist er nur mit der Marke für die Fischereiabgabe des Kalenderjahres (2026: 21 Euro).",
+      "beleg": "§ 1 Abs. 1 und 3, § 3 Abs. 2, § 4 Abs. 1 und 2, § 8 LFischScheinG; Fischereiamt Berlin (Abgabe 2026)",
       "quelle": "LFischScheinG"
     },
     {
-      "thema": "Ausnahmen vom Fischereischein",
-      "text": "Jugendfischereischein ohne Prüfung ab 12 bis unter 18 Jahren, ein Jahr gültig, nur für die Friedfischangel mit Angelkarte, Vereinsmitgliedschaft und Einweisung. Ohne Wohnsitz in Deutschland entfällt der Schein bei Mitgliedschaft in einer ausländischen Fischereiorganisation oder mit ausländischer Fischereilegitimation. Scheine anderer Bundesländer gelten, wenn der Wohnsitz nicht in Berlin liegt.",
-      "beleg": "§ 2 Abs. 1, § 1 Abs. 4 Nr. 2, § 4 Abs. 4 LFischScheinG",
+      "thema": "Jugendliche, Kinder und Gäste",
+      "text": "Jugendliche von 12 bis 17 Jahren bekommen ohne Prüfung einen Jugendfischereischein für ein Jahr. Damit dürfen sie mit der Friedfischangel angeln – mit Angelkarte, Mitgliedschaft im Angelverein und Nachweis einer Einweisung. Kinder unter 12 dürfen laut Fischereiamt nur mit der Angel eines Erwachsenen mit Fischereischein mitangeln. Wer nicht in Berlin wohnt, angelt mit dem Fischereischein seines Bundeslandes und zahlt hier keine Fischereiabgabe. Wer nicht in Deutschland wohnt, braucht keinen Schein, wenn er Mitglied einer ausländischen Fischereiorganisation ist oder eine ausländische Angellizenz hat.",
+      "beleg": "§ 2 Abs. 1, § 1 Abs. 4 Nr. 2, § 4 Abs. 4, § 8 Abs. 5 LFischScheinG; Fischereiamt Berlin",
       "quelle": "LFischScheinG"
-    },
-    {
-      "thema": "Nachtangeln",
-      "text": "Die Landesfischereiordnung verbietet Nachtangeln nicht. Was am Gewässer gilt, steht in der Angelkarte.",
-      "beleg": "keine Regelung in LFischO und LFischScheinG",
-      "quelle": ""
     },
     {
       "thema": "Anzahl Ruten",
-      "text": "Höchstens 2 Handangeln gleichzeitig. Ausgelegte Handangeln müssen ständig und unmittelbar beaufsichtigt werden. Beim Friedfischfang mit tierischen oder pflanzlichen Ködern ist nur ein einschenkliger Haken erlaubt. Mehr als 3 Haken je Handangel sind verboten.",
+      "text": "Höchstens 2 Handangeln gleichzeitig, beim Spinn- oder Fliegenfischen nur eine. Ausgelegte Angeln müssen ständig und unmittelbar beaufsichtigt werden. Wer mit tierischen oder pflanzlichen Ködern auf Friedfische angelt, darf an der Angel nur einen einschenkligen Haken haben. Mehr als 3 Haken je Angel sind verboten.",
       "beleg": "§ 18 Abs. 1 und 3, § 15 Nr. 3 und 4 LFischO",
       "quelle": "LFischO"
     },
     {
+      "thema": "Nachtangeln",
+      "text": "Die Landesfischereiordnung verbietet Nachtangeln nicht. Die erlaubten Angelzeiten stehen in der Angelkarte. Künstliches Licht als Fangmittel ist nur mit Zulassung der Fischereibehörde erlaubt.",
+      "beleg": "§ 24 und § 41 Nr. 51 LFischO (Licht); Anlage 3 LFischO (Angelzeiten in der Angelkarte)",
+      "quelle": "LFischO"
+    },
+    {
+      "thema": "Lockfutter",
+      "text": "Höchstens 500 g Lockfutter (Nassgewicht) je Person und Fangtag. Anfüttern vor dem Fangtag ist verboten. Ausnahmen kann nur das Fischereiamt im Einzelfall zulassen.",
+      "beleg": "§ 18 Abs. 4 LFischO",
+      "quelle": "LFischO"
+    },
+    {
       "thema": "Setzkescher",
-      "text": "Gefangene Fische dürfen nur im Setzkescher und höchstens bis zum Ende des Fangtages gehältert werden. Er muss aus knotenlosem textilem Material sein, mindestens 3,50 m lang und 0,50 m im Ringdurchmesser. Bei starkem Wellenschlag, erheblichem Sog und von nicht verankerten Wasserfahrzeugen aus ist er verboten.",
+      "text": "Gefangene Fische dürfen nur im Setzkescher und längstens bis zum Ende des Fangtages gehältert werden. Er muss aus knotenlosem Material sein, mindestens 3,50 m lang, mit mindestens 0,50 m Ringdurchmesser, gegen Zusammenfallen gesichert und weitgehend unter Wasser. Verboten ist er bei starkem Wellenschlag, bei erheblichem Sog und Schwall durch Schiffe und von nicht verankerten Booten aus.",
       "beleg": "§ 14 Abs. 2 und 3 LFischO",
       "quelle": "LFischO"
     },
     {
       "thema": "Echolot und Futterboot",
-      "text": "Echolot und Futterboot sind in der Landesfischereiordnung nicht geregelt. Lockfutter ist begrenzt: höchstens 500 g Nassgewicht je Person und Fangtag. Anfüttern vor dem Fangtag ist verboten.",
-      "beleg": "§ 18 Abs. 4 LFischO; keine Regelung zu Echolot und Futterboot",
+      "text": "Echolot und Futterboot regelt die Landesfischereiordnung nicht. Auch mit dem Futterboot gilt die Grenze von 500 g Lockfutter am Tag. Was am Gewässer erlaubt ist, steht in der Angelkarte.",
+      "beleg": "keine Regelung in der LFischO; § 18 Abs. 4 LFischO",
       "quelle": "LFischO"
     },
     {
-      "thema": "Köderfisch",
-      "text": "Lebende Fische und andere lebende Wirbeltiere als Köder sind verboten. Köderfische dürfen nur in dem Gewässer verwendet werden, in dem sie gefangen wurden. Köderfischsenken und Raubfischköder sind vom 1. Januar bis 30. April nicht erlaubt.",
-      "beleg": "§ 12 Abs. 1 und 2, § 18 Abs. 3 Satz 4 LFischO",
+      "thema": "Köder",
+      "text": "Lebende Fische und andere lebende Wirbeltiere sind als Köder verboten, ebenso Fische mit Schonzeit oder unter Mindestmaß. Köderfische nur in dem Gewässer, aus dem sie stammen (außer tiefgefrorene, konservierte und tote Meeresfische). Vom 1. Januar bis 30. April sind Raubfischköder verboten: Köderfische, Fetzenköder und Kunstköder über 2 cm, dazu Köderfischsenken.",
+      "beleg": "§ 12 Abs. 1 und 2, § 18 Abs. 2 und 3 LFischO",
       "quelle": "LFischO"
     },
     {
       "thema": "Besonderheiten",
-      "text": "Höchstens 3 Fische der Arten Aal und Zander je Person und Fangtag. Abstand zu stehenden Fanggeräten und ständigen Fischereivorrichtungen: mindestens 30 Meter. Angelveranstaltungen aus Wettbewerbsgründen sind verboten.",
-      "beleg": "§ 18 Abs. 5, § 19 Abs. 2, § 23 Abs. 3 LFischO",
+      "text": "Nach einem Besatz mit maßigen Fischen ist das Angeln auf diese Fischart 8 Wochen lang verboten. Zusammen höchstens 3 Aale und Zander je Person und Fangtag. Zu stehenden Fanggeräten wie Reusen und Stellnetzen mindestens 30 m Abstand halten. Gemeinsame Angelveranstaltungen müssen einen Monat vorher beim Fischereiamt angezeigt werden; Wettangeln ist verboten.",
+      "beleg": "§ 8 Abs. 5, § 18 Abs. 5, § 19 Abs. 2, § 23 Abs. 2 und 3 LFischO",
       "quelle": "LFischO"
     }
   ],
   "fische": [
     {"art": "Karpfen", "mindestmass": "35 cm", "schonzeit": "keine", "beleg": "Anlage 1 zu § 8 Abs. 1 LFischO", "quelle": "LFischO", "hinweis": ""},
     {"art": "Schleie", "mindestmass": "25 cm", "schonzeit": "keine", "beleg": "Anlage 1 zu § 8 Abs. 1 LFischO", "quelle": "LFischO", "hinweis": ""},
-    {"art": "Hecht", "mindestmass": "45 cm", "schonzeit": "1. Januar bis 30. April", "beleg": "Anlage 1 zu § 8 Abs. 1 LFischO", "quelle": "LFischO", "hinweis": "Die Schonzeit gilt, soweit mit der Handangel nachgestellt wird."},
-    {"art": "Zander", "mindestmass": "45 cm", "schonzeit": "1. Januar bis 31. Mai", "beleg": "Anlage 1 zu § 8 Abs. 1 LFischO", "quelle": "LFischO", "hinweis": "Die Schonzeit gilt, soweit mit der Handangel nachgestellt wird. Höchstens 3 Zander und Aale je Person und Tag (§ 18 Abs. 5)."},
-    {"art": "Aal", "mindestmass": "50 cm", "schonzeit": "keine", "beleg": "Anlage 1 zu § 8 Abs. 1 LFischO", "quelle": "LFischO", "hinweis": "Höchstens 3 Zander und Aale je Person und Tag (§ 18 Abs. 5)."},
+    {"art": "Hecht", "mindestmass": "45 cm", "schonzeit": "1. Januar bis 30. April", "beleg": "Anlage 1 zu § 8 Abs. 1 LFischO", "quelle": "LFischO", "hinweis": "Die Schonzeit gilt für das Angeln mit der Handangel."},
+    {"art": "Zander", "mindestmass": "45 cm", "schonzeit": "1. Januar bis 31. Mai", "beleg": "Anlage 1 zu § 8 Abs. 1 LFischO", "quelle": "LFischO", "hinweis": "Die Schonzeit gilt für das Angeln mit der Handangel. Zusammen höchstens 3 Aale und Zander je Person und Tag."},
+    {"art": "Aal", "mindestmass": "50 cm", "schonzeit": "keine", "beleg": "Anlage 1 zu § 8 Abs. 1 LFischO", "quelle": "LFischO", "hinweis": "Zusammen höchstens 3 Aale und Zander je Person und Tag."},
     {"art": "Wels", "mindestmass": "75 cm", "schonzeit": "keine", "beleg": "Anlage 1 zu § 8 Abs. 1 LFischO", "quelle": "LFischO", "hinweis": ""}
   ],
   "kurz": [
-    "Fischereischein A mit Prüfung nötig; Jugendschein ab 12 Jahren nur für Friedfisch",
+    "Fischereischein mit Prüfung plus Fischereiabgabe; Jugendfischereischein (12–17) nur für Friedfisch",
     "Karpfen: Mindestmaß 35 cm, keine Schonzeit",
-    "Höchstens 2 Handangeln; Lockfutter höchstens 500 g je Person und Tag",
-    "Nachtangeln: in der Landesfischereiordnung nicht verboten"
+    "Lockfutter höchstens 500 g je Person und Tag; Anfüttern vor dem Angeltag verboten",
+    "Höchstens 2 Handangeln, für Friedfisch nur einschenklige Haken; Nachtangeln nicht verboten"
   ],
+  "tabelle": {
+    "ruten": "höchstens 2 (Spinnfischen: 1); Friedfisch: einschenkliger Haken",
+    "nacht": "nicht verboten (Angelzeiten stehen in der Angelkarte)",
+    "schein": "nötig (Prüfung ab 14); Jugendschein 12–17 nur für Friedfisch",
+    "karpfen": "Mindestmaß 35 cm, keine Schonzeit",
+    "extra": "Lockfutter höchstens 500 g am Tag; Anfüttern am Vortag verboten"
+  },
   "unsicher": [
-    "Das Portal gesetze.berlin.de war nach den ersten Abrufen nicht mehr erreichbar. Gelesen wurden dort die aktuellen §§ 8, 12, 14, 15, 18 und 19 LFischO sowie die ersten Zeilen der Anlage 1. Die Fassung der Anlage 1 und von LFischScheinG stammt aus der amtlichen Berliner Fassung mit Stand 2012/2013 (Kopie bei faolex.fao.org). Die Änderungsverordnung 2025 im Gesetz- und Verordnungsblatt ändert die Fischwerte nicht, sondern nur die Gliederung der Tabelle. Ein erneuter Abgleich der Tabellenwerte mit dem Portal steht aus.",
-    "Das Berliner Landesfischereigesetz (LFischG) wurde nicht gelesen. Dass Nachtangeln, Echolot und Futterboot nicht geregelt sind, gilt nur für LFischO und LFischScheinG.",
-    "Die Beschränkung 'Handangel' bei den Schonzeiten von Hecht und Zander steht in Klammern in der Anlage 1; die Auslegung im Einzelfall wurde nicht geprüft.",
-    "Die Angelkarte kann strengere Regeln enthalten (z. B. Mindestmaße, Geräte). Das Fischereiamt Berlin weist darauf auf berlin.de hin.",
-    "Gebühren und Höhe der Fischereiabgabe wurden nicht geprüft. Die Regel für Gäste aus anderen Bundesländern steht auf berlin.de, nicht im Gesetzestext (§ 4 Abs. 4 LFischScheinG deckt gleichstehende Scheine ab)."
+    "gesetze.berlin.de (juris) seit dem 05.12. ausgefallen. Geprüft: LFischO amtliche Fassung Stand 2013 (juris-Ausdruck bei FAOLEX) plus Wortlaut der Zweiten Änderungsverordnung vom 27.10.2025 (GVBl. 2025 Nr. 33); laut deren Eingangsformel gab es dazwischen keine weitere Änderung. Dazu die Auszüge des Fischereiamts (§§ 8, 9, 12, 14, 15, 18, 23 in aktueller Fassung).",
+    "Anlage 1: Fischwerte aus der Fassung 2012. Die Änderung 2025 betrifft nur Überschrift und die Zeilen für Krebse und Muscheln.",
+    "LFischScheinG: juris-Ausdruck bei FAOLEX (Stand 2005); laut Rechtsvorschriften-Seite des Fischereiamts seitdem nicht geändert. Gebühren und Abgabe 2026 von der Fischereiamt-Seite.",
+    "LFischG (Gesetz) nur § 24 aus nichtamtlicher Kopie (umwelt-online, Demo) gelesen: lebende Köderfische verboten; künstliches Licht und Elektrizität nur mit Zulassung für Fischereiwirtschaft und Wissenschaft. Auf der Seite deshalb nur LFischO als Beleg (§ 24, § 28 Abs. 2, § 41 Nr. 51).",
+    "Ob 'künstliches Licht als Fangmittel' auch Kopflampen oder Leuchtposen meint, sagt der Text nicht; dem Wortlaut nach geht es um Licht zum Fang (wie bei der Elektrofischerei).",
+    "Kinder unter 12: nur Hinweis des Fischereiamts (Auslegung), kein eigener Gesetzestext.",
+    "Bewusst nicht auf der Seite: § 9 Abs. 1 bis 4 und § 14 Abs. 4 LFischO (Pflichten nach dem Fang) – Thema Zurücksetzen.",
+    "Die Angelkarte kann strengere Regeln enthalten (Mindestmaße, Geräte, Angelzeiten); das Fischereiamt weist darauf hin."
   ]
 }
