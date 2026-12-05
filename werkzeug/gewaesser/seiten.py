@@ -484,7 +484,8 @@ def recht_kurz(land, see_seite=True, see=None):
     eigen = (d.get('eigene_regeln') or {}).get(see['osm']) if see else None
     punkte = '\n'.join(f'          <li>{e(p)}</li>' for p in (eigen['kurz'] if eigen else d['kurz']))
     wo = 'an diesem See' if see_seite else 'an einem See'
-    titel = f'Fischereirecht {"am " + eigen["name"] if eigen else in_land(land)}'
+    # "titel" nur nötig, wenn "am …" nicht passt (z. B. „an der Schlei“)
+    titel = (eigen.get('titel') or f'Fischereirecht am {eigen["name"]}') if eigen else f'Fischereirecht {in_land(land)}'
     return f'''
     <section class="recht">
       <div class="breite schmal">
