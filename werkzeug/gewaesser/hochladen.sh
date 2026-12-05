@@ -6,10 +6,21 @@
 # Reihenfolge: erst alle Ordner (von oben nach unten), dann CSS/JS, dann die Seiten, die Sitemap ganz zuletzt
 # (damit Google keine Adressen aus der Sitemap holt, die noch nicht oben sind).
 # Achtung: Seiten, die es hier nicht mehr gibt, bleiben auf dem Server liegen – bisher kommen nur Seiten dazu.
-# Aufruf: werkzeug/gewaesser/hochladen.sh            → alles hochladen
-#         werkzeug/gewaesser/hochladen.sh --trocken  → nur zeigen, was hochgeladen würde (keine Verbindung)
+# Aufruf: werkzeug/gewaesser/hochladen.sh welle 2            → Welle 2 (= alle Seen der Wellen 1 und 2) neu bauen,
+#                                                               prüfen (pruefen.py) und hochladen
+#         werkzeug/gewaesser/hochladen.sh welle 2 --trocken  → bauen und prüfen, nur zeigen, was hochgeladen würde
+#         werkzeug/gewaesser/hochladen.sh                    → den schon gebauten Ordner hochladen (ohne Bauen)
+#         werkzeug/gewaesser/hochladen.sh --trocken          → nur zeigen, was hochgeladen würde (keine Verbindung)
+# Wann welche Welle: Welle 2 frühestens 4 Wochen nach Welle 1, nur bei grüner Google-Ampel (Search Console:
+# die meisten Seiten gecrawlt, mehr als die Hälfte indexiert); Welle 3 genauso nach Welle 2.
 set -e
 cd "$(dirname "$0")/../.."
+if [ "$1" = "welle" ]; then
+  case "$2" in 1|2|3) ;; *) echo "Bitte Welle 1, 2 oder 3 angeben, z. B.: werkzeug/gewaesser/hochladen.sh welle 1"; exit 1;; esac
+  python3 -I werkzeug/gewaesser/seiten.py welle "$2"
+  python3 -I werkzeug/gewaesser/pruefen.py || { echo "Nichts hochgeladen."; exit 1; }
+  shift 2
+fi
 [ -f gewaesser/sitemap.xml ] || { echo "Erst bauen: python3 -I werkzeug/gewaesser/seiten.py welle 1"; exit 1; }
 HOST=access-5021898027.webspace-host.com
 BENUTZER=su1205975
