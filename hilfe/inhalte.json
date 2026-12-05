@@ -461,7 +461,7 @@
      "Größe wählen und aufs Display ziehen.",
      "iPhone: Antippen öffnet CarpD – beim Crew-Widget gleich den Chat."
     ],
-    "tipp": "Die Widgets zeigen den Stand vom letzten Öffnen der App – öffne CarpD kurz, dann sind sie wieder aktuell. Beide Widgets sind kostenlos."
+    "tipp": "Die Widgets zeigen den Stand vom letzten Öffnen der App – öffne CarpD kurz, dann sind sie wieder aktuell. Beide Widgets sind kostenlos – Wassertemperatur und Luftdruck-Verlauf der letzten 3 Tage zeigt „CarpD Heute“ nur mit CarpD Pro (wie in der App)."
    },
    "en": {
     "titel": "Home screen widgets",
@@ -472,7 +472,7 @@
      "Choose a size and drag it onto the screen.",
      "iPhone: tapping opens CarpD – the crew widget goes straight to the chat."
     ],
-    "tipp": "The widgets show the state from the last time you opened the app – open CarpD briefly and they are up to date again. Both widgets are free."
+    "tipp": "The widgets show the state from the last time you opened the app – open CarpD briefly and they are up to date again. Both widgets are free – “CarpD Today” shows water temperature and the 3-day air pressure curve only with CarpD Pro (just like in the app)."
    }
   },
   {
