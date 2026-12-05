@@ -8,6 +8,12 @@ RewriteRule ^ https://carpd.de%{REQUEST_URI} [L,R=301]
 RewriteCond %{REQUEST_URI} !^/cockpit/
 RewriteRule ^cockpit/?$ https://carpd.de/cockpit/ [NC,L,R=301]
 
+# App-Links (Crew-Einladung carpd.de/beitreten#CODE öffnet direkt die App): Apple liest diese Datei ohne Endung –
+# als JSON ausliefern, ohne Umleitung. Android: .well-known/assetlinks.json (kommt mit der Kennzahl aus der Play Console).
+<Files "apple-app-site-association">
+  ForceType application/json
+</Files>
+
 # Eigene Fehlerseite gibt es nicht – Standard reicht. Videos dürfen im Browser zwischengespeichert werden.
 <IfModule mod_expires.c>
   ExpiresActive On

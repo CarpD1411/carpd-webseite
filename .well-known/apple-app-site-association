@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["6WH7PZK45H.de.carpd.app"],
+        "appID": "6WH7PZK45H.de.carpd.app",
+        "components": [{ "/": "/beitreten" }, { "/": "/beitreten/*" }],
+        "paths": ["/beitreten", "/beitreten/*"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Einladung in eine CarpD-Crew</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Ein Kumpel lädt dich in seine Crew bei CarpD ein – der App nur fürs Karpfenangeln.">
+  <meta property="og:title" content="Einladung in eine CarpD-Crew · Invitation to a CarpD crew">
+  <meta property="og:description" content="CarpD – die App nur fürs Karpfenangeln. Fänge, Sessions und Chat mit deiner Crew, Spots bleiben geheim.">
+  <meta property="og:image" content="https://carpd.de/vorschau.png?v=2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CarpD">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/seite.css">
+  <!-- Crew-Einladung (05.12.2026): Die App verschickt https://carpd.de/beitreten#CODE. Hat man CarpD, öffnet das
+       iPhone/Android direkt die App (.well-known/apple-app-site-association bzw. assetlinks.json) – diese Seite sieht
+       nur, wer CarpD noch nicht hat (oder in einem Browser landet). Der Code steht hinter dem # und geht darum nie an
+       einen Server, auch nicht an den Besucherzähler (der schickt nur den Pfad). Sprache nach dem Browser
+       (DE/EN/HR/IT). Vor dem Start (GRUENDER.launch in gruender.js) Weg zu Testangler/Warteliste, danach Store-Knöpfe. -->
+  <style>
+    .einladung { max-width: 640px; }
+    .code-feld { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 18px 0 8px; padding: 18px 20px;
+      background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--rund); }
+    .code-feld .code { font-family: var(--marke); font-weight: 700; font-size: 34px; letter-spacing: .04em; color: var(--oliv-hell); flex: 1 1 auto; }
+    .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+    .schritte { margin: 10px 0 0; padding-left: 22px; color: var(--neben); }
+    .schritte li { margin: 8px 0; }
+    .hinweis-box { margin-top: 22px; padding: 18px 20px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--rund); color: var(--neben); }
+  </style>
+</head>
+<body class="unterseite-schein">
+  <header class="leiste">
+    <div class="breite">
+      <a class="marke" href="/" data-heim><img src="/logo.svg" alt="" width="34" height="34"><span>Carp<span class="d">D</span></span></a>
+      <nav>
+        <button class="mond" type="button" data-rotlicht aria-pressed="false" title="Rotlicht"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span data-t="rotlicht">Rotlicht</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="kopf knapp">
+      <div class="breite einladung">
+        <h1 data-t="titel">Du bist in eine Crew eingeladen</h1>
+        <p data-t="intro">Ein Kumpel lädt dich in seine Crew bei CarpD ein – der App nur fürs Karpfenangeln. In der Crew seht ihr eure Fänge, plant gemeinsame Sessions und schreibt euch im Chat. Spots bleiben geheim.</p>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="breite einladung">
+        <div id="mit-code" hidden>
+          <p class="klein" data-t="codeLabel">Dein Einladungs-Code</p>
+          <div class="code-feld">
+            <span class="code" id="code"></span>
+            <button class="knopf leer klein" type="button" id="kopieren" data-t="kopieren">Code kopieren</button>
+          </div>
+          <p class="klein" data-t="gueltig">Der Code gilt 7 Tage.</p>
+          <div class="knoepfe">
+            <a class="knopf" id="oeffnen" href="carpd://beitreten" data-t="oeffnen">In CarpD öffnen</a>
+          </div>
+        </div>
+        <div id="ohne-code" class="hinweis-box" hidden data-t="ohneCode">In diesem Link steht kein Code. Lass dir vom Chef der Crew einen neuen schicken – ein Code gilt 7 Tage.</div>
+
+        <h2 data-t="schritteTitel">So trittst du bei</h2>
+        <ol class="schritte">
+          <li data-t="schritt1">CarpD installieren und öffnen</li>
+          <li data-t="schritt2">Mit Apple, Google oder deiner E-Mail anmelden und einen Spitznamen wählen</li>
+          <li data-t="schritt3">Diesen Link noch einmal antippen – oder in CarpD unter Fangbuch → Crew → Meine Crews → Mit Code beitreten den Code eingeben</li>
+        </ol>
+
+        <div class="hinweis-box" id="vor-start" hidden>
+          <p style="margin:0 0 14px" data-t="vorStart">CarpD startet am 01.03.2027 im App Store und bei Google Play. Bis dahin kommst du als Testangler hinein (solange Plätze frei sind) – oder trag dich in die Warteliste ein.</p>
+          <a class="knopf" id="heim-knopf" href="/?utm_source=einladung" data-t="zuCarpd">Zu CarpD</a>
+        </div>
+        <div class="knoepfe" id="nach-start" hidden>
+          <a class="knopf" href="https://apps.apple.com/app/id6831003106" data-t="appStore">Im App Store laden</a>
+          <a class="knopf leer" href="https://play.google.com/store/apps/details?id=de.carpd.app" data-t="googlePlay">Bei Google Play laden</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="breite">
+      <span><strong style="color:var(--text)">Tight Lines!</strong> · <a href="/" data-heim>carpd.de</a></span>
+      <span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html" data-t="datenschutz">Datenschutz</a></span>
+    </div>
+  </footer>
+
+  <script src="/gruender.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var T = {
+      de: { heim: '/', rotlicht: 'Rotlicht', datenschutz: 'Datenschutz' },
+      en: {
+        heim: '/uk/', titelSeite: 'Invitation to a CarpD crew', rotlicht: 'Red light', datenschutz: 'Privacy',
+        titel: 'You’ve been invited to a crew',
+        intro: 'A mate is inviting you to their crew on CarpD – the app made only for carp fishing. In a crew you see each other’s catches, plan sessions together and chat. Spots stay secret.',
+        codeLabel: 'Your invitation code', kopieren: 'Copy code', kopiert: 'Copied', gueltig: 'The code is valid for 7 days.',
+        oeffnen: 'Open in CarpD',
+        ohneCode: 'This link has no code. Ask the crew owner for a new one – a code is valid for 7 days.',
+        schritteTitel: 'How to join', schritt1: 'Install and open CarpD',
+        schritt2: 'Sign in with Apple, Google or your email and choose a nickname',
+        schritt3: 'Tap this link again – or enter the code in CarpD under Catch log → Crew → My crews → Join with a code',
+        vorStart: 'CarpD launches on 1 March 2027 on the App Store and Google Play. Until then you can get in as a test angler (while places last) – or join the waiting list.',
+        zuCarpd: 'Go to CarpD', appStore: 'Download on the App Store', googlePlay: 'Get it on Google Play'
+      },
+      hr: {
+        heim: '/hr/', titelSeite: 'Pozivnica u CarpD ekipu', rotlicht: 'Crveno svjetlo', datenschutz: 'Privatnost',
+        titel: 'Pozvan/a si u ekipu',
+        intro: 'Prijatelj te poziva u svoju ekipu na CarpD-u – aplikaciji samo za šaranolov. U ekipi vidite ulove jedni drugih, zajedno planirate kampanje i dopisujete se. Spotovi ostaju tajni.',
+        codeLabel: 'Tvoj kod za pozivnicu', kopieren: 'Kopiraj kod', kopiert: 'Kopirano', gueltig: 'Kod vrijedi 7 dana.',
+        oeffnen: 'Otvori u CarpD-u',
+        ohneCode: 'U ovom linku nema koda. Zatraži od voditelja ekipe novi – kod vrijedi 7 dana.',
+        schritteTitel: 'Kako se pridružiti', schritt1: 'Instaliraj i otvori CarpD',
+        schritt2: 'Prijavi se putem Applea, Googlea ili e-pošte i odaberi nadimak',
+        schritt3: 'Ponovno dodirni ovaj link – ili upiši kod u CarpD-u pod Dnevnik → Ekipa → Moje ekipe → Pridruži se kodom',
+        vorStart: 'CarpD se pokreće 1. 3. 2027. u App Storeu i na Google Playu. Do tada se možeš upisati na listu čekanja.',
+        zuCarpd: 'Na CarpD', appStore: 'Preuzmi u App Storeu', googlePlay: 'Preuzmi na Google Playu'
+      },
+      it: {
+        heim: '/it/', titelSeite: 'Invito in una crew CarpD', rotlicht: 'Luce rossa', datenschutz: 'Privacy',
+        titel: 'Sei stato invitato in una crew',
+        intro: 'Un amico ti invita nella sua crew su CarpD – l’app solo per il carpfishing. Nella crew vedete le catture a vicenda, organizzate sessioni insieme e chattate. Gli spot restano segreti.',
+        codeLabel: 'Il tuo codice d’invito', kopieren: 'Copia codice', kopiert: 'Copiato', gueltig: 'Il codice vale 7 giorni.',
+        oeffnen: 'Apri in CarpD',
+        ohneCode: 'In questo link non c’è un codice. Chiedi al capo della crew di mandartene uno nuovo – un codice vale 7 giorni.',
+        schritteTitel: 'Come entrare', schritt1: 'Installa e apri CarpD',
+        schritt2: 'Accedi con Apple, Google o la tua email e scegli un nickname',
+        schritt3: 'Tocca di nuovo questo link – oppure inserisci il codice in CarpD in Registro → Crew → Le mie crew → Entra con un codice',
+        vorStart: 'CarpD arriva il 1º marzo 2027 su App Store e Google Play. Fino ad allora puoi iscriverti alla lista d’attesa.',
+        zuCarpd: 'Vai a CarpD', appStore: 'Scarica su App Store', googlePlay: 'Disponibile su Google Play'
+      }
+    };
+    var wahl = new URLSearchParams(location.search).get('sprache'); // zum Ausprobieren: ?sprache=en
+    var bs = (wahl || navigator.language || 'de').slice(0, 2).toLowerCase();
+    var sp = bs === 'de' ? 'de' : bs === 'hr' || bs === 'bs' || bs === 'sr' ? 'hr' : bs === 'it' ? 'it' : 'en';
+    var t = T[sp];
+    document.documentElement.lang = sp; // vor dem Besucherzähler (zählt die Sprache)
+    if (t.titelSeite) document.title = t.titelSeite;
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      var k = el.getAttribute('data-t');
+      if (t[k]) el.textContent = t[k];
+    });
+    document.querySelectorAll('[data-heim]').forEach(function (a) { a.setAttribute('href', t.heim); });
+    document.getElementById('heim-knopf').setAttribute('href', t.heim + '?utm_source=einladung');
+
+    // Code aus dem Teil hinter dem # (wie die App: Buchstaben, Ziffern, Bindestrich)
+    var roh = '';
+    try { roh = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { roh = ''; }
+    var code = roh.trim().toUpperCase();
+    if (/^[A-Z0-9-]{4,20}$/.test(code)) {
+      document.getElementById('mit-code').hidden = false;
+      document.getElementById('code').textContent = code;
+      document.getElementById('oeffnen').setAttribute('href', 'carpd://beitreten?code=' + encodeURIComponent(code));
+      var knopf = document.getElementById('kopieren');
+      knopf.addEventListener('click', function () {
+        var fertig = function () { knopf.textContent = t.kopiert || 'Kopiert'; };
+        if (navigator.clipboard) navigator.clipboard.writeText(code).then(fertig).catch(function () {});
+      });
+    } else {
+      document.getElementById('ohne-code').hidden = false;
+    }
+
+    // Vor dem Start: Weg zu Testangler/Warteliste; ab dem Start: Store-Knöpfe (Datum aus gruender.js)
+    var start = (window.GRUENDER && GRUENDER.launch) || '2027-03-01';
+    var heute = new Date().toISOString().slice(0, 10);
+    var vorschau = new URLSearchParams(location.search).get('datum'); // zum Ausprobieren: ?datum=2027-03-02
+    if (vorschau && /^\d{4}-\d{2}-\d{2}$/.test(vorschau)) heute = vorschau;
+    document.getElementById(heute < start ? 'vor-start' : 'nach-start').hidden = false;
+  })();
+  </script>
+  <script src="/rotlicht.js"></script>
+  <script src="/zaehler.js" defer></script>
+</body>
+</html>

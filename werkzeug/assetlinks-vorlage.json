@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "de.carpd.app",
+      "sha256_cert_fingerprints": ["HIER_DIE_SHA256_KENNZAHL_AUS_DER_PLAY_CONSOLE"]
+    }
+  }
+]
