@@ -26,14 +26,15 @@ HOST=access-5021898027.webspace-host.com
 BENUTZER=su1205975
 # Eltern-Ordner stehen beim Sortieren immer vor ihren Unterordnern („gewaesser“ < „gewaesser/kreis“ < „gewaesser/kreis/x“)
 ORDNER=(${(f)"$(find gewaesser -type d | LC_ALL=C sort)"})
-TECHNIK=(${(f)"$(find gewaesser -maxdepth 1 -type f \( -name '*.css' -o -name '*.js' \) | LC_ALL=C sort)"})
+# Technik oben im Ordner: CSS, JS und suche.json (Liste für die Seen-Suche auf /gewaesser/ und der Startseite)
+TECHNIK=(${(f)"$(find gewaesser -maxdepth 1 -type f \( -name '*.css' -o -name '*.js' -o -name '*.json' \) | LC_ALL=C sort)"})
 SEITEN=(${(f)"$(find gewaesser -type f -name '*.html' | LC_ALL=C sort)"})
 BATCH=$(mktemp)
 { echo "cd public"
   for d in $ORDNER; do echo "-mkdir $d"; done
   for f in $TECHNIK $SEITEN gewaesser/sitemap.xml; do echo "put \"$PWD/$f\" \"$f\""; done; } > $BATCH
 if [ "$1" = "--trocken" ]; then
-  echo "Würde hochladen: ${#ORDNER} Ordner, ${#TECHNIK} CSS/JS, ${#SEITEN} Seiten, 1 Sitemap ($(du -sh gewaesser | cut -f1))"
+  echo "Würde hochladen: ${#ORDNER} Ordner, ${#TECHNIK} CSS/JS/JSON, ${#SEITEN} Seiten, 1 Sitemap ($(du -sh gewaesser | cut -f1))"
   head -4 $BATCH; echo "…"; tail -2 $BATCH; rm -f $BATCH; exit 0
 fi
 PW=$(security find-generic-password -a $BENUTZER -s "CarpD IONOS SFTP" -w)
