@@ -1,50 +1,57 @@
 {
   "land": "Baden-Württemberg",
   "geprueft_am": "2026-12-05",
+  "freigegeben": true,
   "quellen": [
     {
       "kurz": "FischG",
       "titel": "Fischereigesetz für Baden-Württemberg",
       "url": "https://www.landesrecht-bw.de/perma?a=FischG_BW",
-      "fassung": "vom 14. November 1979 (GBl. 1979, 466, ber. 1980 S. 136), zuletzt geändert durch Artikel 1 des Gesetzes vom 15. Oktober 2024 (GBl. 2024 Nr. 85)"
+      "fassung": "vom 14. November 1979 (GBl. 1979, 466, ber. 1980 S. 136), zuletzt geändert durch Artikel 1 des Gesetzes vom 15. Oktober 2024 (GBl. 2024 Nr. 85). Geprüft 05.12.2026 (Portal ausgefallen): Gesamtausgabe Stand 18.06.2016 (juris-Ausdruck bei FAOLEX ger83654), Änderung Jugendfischereischein 10 → 7 Jahre laut Landtag Drs. 17/7459, service-bw-Leistung Fischereischein (Freigabe 16.10.2026, MLR)"
     },
     {
       "kurz": "LFischVO",
       "titel": "Landesfischereiverordnung",
       "url": "https://www.landesrecht-bw.de/perma?a=FischV_BW",
-      "fassung": "vom 3. April 1998 (GBl. 1998, 252); § 1 in der Fassung vom 18.01.2022, gültig ab 04.02.2022"
+      "fassung": "vom 3. April 1998 (GBl. 1998, 252), zuletzt geändert durch Verordnung vom 24. Oktober 2023; §§ 1 und 3 gültig ab 04.02.2022 (Gesamtausgabe Stand 19.03.2024, juris-Ausdruck bei FAOLEX ger139890; §§ 1–3 vor dem Ausfall auch direkt im Portal gelesen). Nachtangelverbot zum 04.02.2022 aufgehoben (Pressemitteilung des Landes vom 03.02.2022)"
     }
   ],
   "regeln": [
     {
       "thema": "Fischereischein",
-      "text": "Wer die Fischerei ausübt, braucht einen gültigen Fischereischein und muss ihn bei sich führen. Der Schein gilt nur mit Nachweis über die gezahlte Fischereiabgabe.",
-      "beleg": "§ 31 Abs. 1 FischG; § 36 FischG",
+      "text": "Wer angelt, braucht einen gültigen Fischereischein und muss ihn dabeihaben. Gültig ist er nur mit Nachweis der gezahlten Fischereiabgabe (12 Euro im Jahr). Fischereischeine anderer Bundesländer gelten auch hier, solange man nicht in Baden-Württemberg wohnt.",
+      "beleg": "§ 31 Abs. 1 und 5 FischG; § 36 FischG; § 12 Abs. 1 LFischVO",
       "quelle": "FischG"
     },
     {
-      "thema": "Ausnahmen vom Fischereischein",
-      "text": "Kinder ab 7 bis unter 16 Jahren können einen Jugendfischereischein bekommen. Sie dürfen nur unter Aufsicht eines mindestens 18-jährigen Scheininhabers angeln. Wer sich höchstens einen Monat in Deutschland aufhält, braucht keinen Sachkundenachweis. Dafür gibt es den Jahresfischereischein.",
-      "beleg": "§ 32 Abs. 1 und 2 FischG; § 14 Abs. 3 Nr. 3 LFischVO; § 31 Abs. 6 FischG",
+      "thema": "Kinder und Gäste",
+      "text": "Kinder von 7 bis 15 Jahren können einen Jugendfischereischein bekommen. Damit angeln sie nur unter Aufsicht eines Erwachsenen mit gültigem Fischereischein; eine Fischereiabgabe zahlen sie nicht. Wer sich höchstens einen Monat in Deutschland aufhält, braucht keine Fischerprüfung und bekommt einen Fischereischein für ein Kalenderjahr.",
+      "beleg": "§ 32 FischG; § 36 Abs. 1 FischG; § 31 Abs. 6 FischG; § 14 Abs. 3 Nr. 3 LFischVO",
       "quelle": "FischG"
     },
     {
       "thema": "Anzahl Ruten",
-      "text": "Jeder Angler darf gleichzeitig höchstens mit 2 Angelgeräten fischen. Ein Angelgerät darf höchstens 3 Angelhaken haben. Die Geräte müssen ständig beaufsichtigt werden.",
-      "beleg": "§ 3 Abs. 1 LFischVO",
+      "text": "Jeder Angler darf gleichzeitig höchstens 2 Angeln benutzen, jede mit höchstens 3 Haken. Die Angeln müssen ständig beaufsichtigt werden. Der Zocker ist verboten, ebenso das Reißen von Fischen.",
+      "beleg": "§ 3 Abs. 1 LFischVO; § 38 Abs. 1 FischG",
       "quelle": "LFischVO"
     },
     {
-      "thema": "Köderfisch",
-      "text": "Das Fischen mit lebendem Köderfisch ist unzulässig, wenn es dem Tierschutzgesetz widerspricht. Wo es erlaubt ist, werden Köderfische nur am Maul oder am Rücken angehängt.",
-      "beleg": "§ 3 Abs. 3 LFischVO",
+      "thema": "Nachtangeln",
+      "text": "Das Landesrecht verbietet Nachtangeln seit Februar 2022 nicht mehr. Ausnahmen sind der Bodensee und die Stauhaltungen des Rheins beim Kraftwerk Rheinau (Hochrhein). Künstliches Licht darf nicht zum Fischfang eingesetzt werden. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "LFischVO (Nachtangelverbot zum 04.02.2022 aufgehoben); § 4 Abs. 1 BodFischVO; § 2 RheinauFischVO; § 38 Abs. 1 FischG",
       "quelle": "LFischVO"
     },
     {
-      "thema": "Besonderheiten",
-      "text": "Auf dem Bodensee gilt eine eigene Verordnung (Bodensee-Fischereiverordnung). Auf Gewässer bis 0,25 ha ohne Verbindung zu anderen Gewässern und mit nur einem Fischereirecht ist vom Gesetz nur § 31 (Fischereischein) anwendbar.",
-      "beleg": "§ 1 Abs. 2 FischG",
-      "quelle": "FischG"
+      "thema": "Köder",
+      "text": "Lebende Köderfische sind nur erlaubt, wenn das Tierschutzgesetz es zulässt (es braucht einen vernünftigen Grund). Dann werden sie nur am Maul oder am Rücken angehängt. Süßwasserkrebse dürfen nur abgekocht oder sonst keimfrei als Köder dienen.",
+      "beleg": "§ 3 Abs. 3 und 4 LFischVO",
+      "quelle": "LFischVO"
+    },
+    {
+      "thema": "Bodensee und Hochrhein",
+      "text": "Für den Bodensee gelten eigene Verordnungen. Die Mindestmaße, Schonzeiten und Ruten-Regeln auf dieser Seite gelten dort nicht. Auch für die Stauhaltungen des Rheins beim Kraftwerk Rheinau gibt es eine eigene Verordnung.",
+      "beleg": "§ 23 Nr. 3 und 4 LFischVO",
+      "quelle": "LFischVO"
     }
   ],
   "fische": [
@@ -86,30 +93,46 @@
       "schonzeit": "15. September bis 1. März",
       "beleg": "§ 1 Abs. 1 LFischVO",
       "quelle": "LFischVO",
-      "hinweis": "Gilt nur im Rhein und seinem Gewässersystem. Für andere Gewässersysteme steht keine Regelung in der Tabelle."
+      "hinweis": "Gilt nur im Rhein und seinem Gewässersystem."
     },
     {
       "art": "Wels",
       "mindestmass": "keins",
       "schonzeit": "keine",
-      "beleg": "§ 1 Abs. 1 LFischVO (Wels nicht aufgeführt)",
+      "beleg": "keine Regelung in § 1 LFischVO (Wels nicht aufgeführt)",
       "quelle": "LFischVO",
       "hinweis": ""
     }
   ],
   "kurz": [
-    "Fischereischein und Nachweis der Fischereiabgabe: Pflicht (Jugendfischereischein ab 7 Jahren).",
-    "Karpfen: Mindestmaß 35 cm, keine Schonzeit.",
-    "Höchstens 2 Angelgeräte gleichzeitig, jedes mit höchstens 3 Haken.",
-    "Lebender Köderfisch: nur wo das Tierschutzgesetz es zulässt."
+    "Fischereischein plus Fischereiabgabe (12 Euro im Jahr); Jugendfischereischein ab 7 Jahren",
+    "Karpfen: Mindestmaß 35 cm, keine Schonzeit",
+    "Höchstens 2 Angeln gleichzeitig, je höchstens 3 Haken",
+    "Nachtangeln im Landesrecht nicht verboten – außer am Bodensee und am Kraftwerk Rheinau (Hochrhein)"
   ],
+  "tabelle": {
+    "ruten": "höchstens 2 (je höchstens 3 Haken)",
+    "nacht": "nicht verboten (außer Bodensee und Kraftwerk Rheinau)",
+    "schein": "nötig, dazu Fischereiabgabe; Jugendschein ab 7",
+    "karpfen": "Mindestmaß 35 cm, keine Schonzeit (Bodensee: eigene Regeln)",
+    "extra": "Bodensee: eigene Verordnung; Zocker verboten"
+  },
+  "eigene_regeln": {
+    "r1156846": {
+      "name": "Bodensee",
+      "kurz": [
+        "Für den Bodensee gelten eigene Verordnungen mit eigenen Mindestmaßen und Schonzeiten",
+        "Nachtangeln ist am Bodensee verboten",
+        "Fischereischein mit Fischereiabgabe nötig, dazu ein Erlaubnisschein"
+      ]
+    }
+  },
   "unsicher": [
-    "Nachtangeln, Setzkescher, Echolot und Futterboot: Nicht geprüft. Gelesen wurden FischG §§ 1, 13-21a (nur Stichwortsuche), 31-47 und LFischVO §§ 1-3, 8, 12, 14, 20c. Dort steht dazu nichts; die übrigen Paragrafen (z. B. LFischVO §§ 4-7, 9-11, 13) wurden nicht gelesen, weil das Landesrechtsportal von hier nicht mehr erreichbar war.",
-    "§ 38 Abs. 1 FischG verbietet den Fischfang mit künstlichem Licht. Ob das Stirnlampen oder Leuchtposen betrifft, ist aus dem Wortlaut allein nicht klar.",
-    "Bodensee-Fischereiverordnung: Gibt es laut Verweis auf der Seite des Regierungspräsidiums Tübingen (BodSeeFischV BW). Inhalt nicht gelesen.",
-    "Aal: Die Tabelle nennt nur den Rhein mit Gewässersystem. Für die Donau steht dort nichts, aber § 2 LFischVO (Anlandepflicht) nicht ausgewertet.",
+    "Bodenseefischereiverordnung und Unterseefischereiordnung: aktuelle Fassung nicht gelesen (Portal ausgefallen; FAOLEX-Kopie nur Stand 2011: Karpfen 25 cm, 2 Haken, Angeln 1 h vor Sonnenaufgang bis 1 h nach Sonnenuntergang). Deshalb auf der Bodensee-Seite keine Zahlen.",
+    "FischG: aktuelle Gesamtfassung wegen Portal-Ausfall nicht selbst gelesen. Geprüft an der Fassung 2016, Landtag Drs. 17/7459 und der service-bw-Leistung (Stand 16.10.2026); ein Helfer hatte §§ 31–47 vor dem Ausfall im Portal gelesen.",
     "§ 1 Abs. 5 LFischVO: Die Fischereibehörde kann Schonzeiten und Mindestmaße durch befristete Allgemeinverfügung erweitern. Solche Verfügungen wurden nicht geprüft.",
-    "Fischereiabgabe: § 12 LFischVO nennt 12 Euro je Kalenderjahr (Höhe nicht in die Seite übernommen).",
+    "§ 2 LFischVO (Anlandepflicht für nicht heimische Arten ohne Schonzeit und Mindestmaß, betrifft z. B. Graskarpfen) bewusst nicht auf der Seite: Thema Zurücksetzen.",
+    "Setzkescher, Echolot und Futterboot: im FischG (Fassung 2016) und in der LFischVO nicht geregelt.",
     "Graskarpfen: In § 1 LFischVO nicht aufgeführt, keine Regelung."
   ]
 }

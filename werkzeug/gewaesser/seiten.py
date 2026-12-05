@@ -444,6 +444,12 @@ def regeln_fehler(d):
     fehler += [f'tabelle.{k} fehlt' for k in ('ruten', 'nacht', 'schein') if not t.get(k)]
     fehler += [f'tabelle.{k} zu lang' for k, v in t.items() if len(v) > 70]
     fehler += [f'verbotene Formulierung in tabelle.{k}' for k, v in t.items() if NICHT_SCHREIBEN.search(v)]
+    # Seen mit eigener Verordnung (Schlüssel = OSM-Kennung wie "r1156846")
+    for osm, eigen in (d.get('eigene_regeln') or {}).items():
+        if not re.fullmatch(r'[rwn]\d+', osm) or not eigen.get('name') or not eigen.get('kurz'):
+            fehler.append(f'eigene_regeln {osm}: Kennung, name oder kurz fehlt')
+        fehler += [f'eigene_regeln {osm}: Punkt zu lang oder verboten: „{k[:40]}…“' for k in eigen.get('kurz', [])
+                   if len(k) > 100 or NICHT_SCHREIBEN.search(k)]
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d.get('geprueft_am', '')):
         fehler.append('geprueft_am fehlt')
     return fehler
@@ -469,17 +475,20 @@ def datum_de(iso):
     return f'{t}.{m}.{j}'
 
 
-def recht_kurz(land, see_seite=True):
-    """Kasten auf Seen- und Landkreis-Seiten: die wichtigsten Punkte und der Weg zu allen Regeln."""
+def recht_kurz(land, see_seite=True, see=None):
+    """Kasten auf Seen- und Landkreis-Seiten: die wichtigsten Punkte und der Weg zu allen Regeln.
+    Seen mit eigener Verordnung (z. B. Bodensee) stehen unter "eigene_regeln" und bekommen ihre eigenen Punkte."""
     d = regeln_von(land)
     if not d:
         return ''
-    punkte = '\n'.join(f'          <li>{e(p)}</li>' for p in d['kurz'])
+    eigen = (d.get('eigene_regeln') or {}).get(see['osm']) if see else None
+    punkte = '\n'.join(f'          <li>{e(p)}</li>' for p in (eigen['kurz'] if eigen else d['kurz']))
     wo = 'an diesem See' if see_seite else 'an einem See'
+    titel = f'Fischereirecht {"am " + eigen["name"] if eigen else in_land(land)}'
     return f'''
     <section class="recht">
       <div class="breite schmal">
-        <h2>Fischereirecht {e(in_land(land))}</h2>
+        <h2>{e(titel)}</h2>
         <ul class="paragraf">
 {punkte}
         </ul>
@@ -795,7 +804,7 @@ def seite(s, wd, nach_slug, online, teil_von=None, mehrdeutig=frozenset()):
         </dl>
       </div>
     </section>
-{recht_kurz(land)}
+{recht_kurz(land, see=s)}
     <section class="statistik">
       <div class="breite schmal">
         <h2>Fangstatistik aus CarpD</h2>
