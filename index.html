@@ -417,6 +417,9 @@
       .wir .breite { grid-template-columns: 1fr; gap: 24px; }
       .wir img { width: 110px; height: 110px; }
     }
+    /* Seit „Gewässer“ im Menü steht, wird es zwischen 981 und 1180 px eng: Rotlicht nur als Mond, etwas weniger Abstand */
+    .kopf nav a:not(.knopf) { white-space: nowrap; }
+    @media (min-width: 981px) and (max-width: 1180px) { .kopf nav { gap: 16px; } .kopf .mond span { display: none; } }
     @media (max-width: 520px) {
       body { font-size: 17px; }
       .breite { padding: 0 16px; }
@@ -455,6 +458,7 @@
     @media (max-width: 560px) { .gewinnspiel .breite { font-size: 16px; gap: 6px 10px; } .gewinnspiel .lang { display: none; } }
   </style>
   <link rel="stylesheet" href="gruender.css">
+  <link rel="stylesheet" href="gewaesser/suche.css">
 </head>
 <body>
 
@@ -470,6 +474,7 @@
         <a href="#session">Funktionen</a>
         <a href="preise.html">Kostenlos &amp; Pro</a>
         <a href="#crews">Crews</a>
+        <a href="gewaesser/">Gewässer</a>
         <a href="hilfe/">Hilfe &amp; FAQ</a>
         <a href="uk/" hreflang="en-GB" lang="en" title="English (UK)">EN</a>
         <button class="mond" type="button" data-rotlicht aria-pressed="false" title="Rotlicht-Modus">
@@ -631,6 +636,26 @@
       </div>
     </section>
 
+    <!-- Gewässer: Live-Werte für jeden See, mit Suche (nur auf Deutsch – die Seen-Seiten gibt es nur auf Deutsch) -->
+    <section class="seen-start getoent-links" id="gewaesser">
+      <div class="breite">
+        <div class="abschnitt-kopf">
+          <h2>Dein See, jetzt gerade.</h2>
+          <p>Luftdruck mit Trend, Wind, Mond und Beißindex für Seen in ganz Deutschland – live, kostenlos und ohne Anmeldung, schon jetzt im Browser.</p>
+        </div>
+        <form class="see-suche" role="search" action="gewaesser/" data-suche>
+          <label for="see-suche-feld">Finde deinen See</label>
+          <div class="feld-rahmen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+            <input id="see-suche-feld" type="search" name="see" placeholder="z. B. Steinhuder Meer oder Stuttgart" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-describedby="see-suche-status">
+          </div>
+          <p class="suche-status" id="see-suche-status" aria-live="polite"></p>
+          <ul class="treffer" aria-label="Gefundene Seen"></ul>
+        </form>
+        <p style="margin-top:22px"><a class="knopf rand" href="gewaesser/">Alle Seen nach Bundesland</a></p>
+      </div>
+    </section>
+
     <!-- Rotlicht -->
     <section class="rotlicht" id="rotlicht">
       <div class="breite">
@@ -778,7 +803,7 @@
 
   <footer>
     <div class="breite">
-      <span><strong>Tight Lines!</strong><a href="funktionen.html">Funktionen</a> · <a href="preise.html">Kostenlos &amp; Pro</a> · Gewässerdaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> · Ortssuche: <a href="https://www.geoapify.com/">Powered by Geoapify</a></span>
+      <span><strong>Tight Lines!</strong><a href="funktionen.html">Funktionen</a> · <a href="preise.html">Kostenlos &amp; Pro</a> · <a href="gewaesser/">Gewässer</a> · Gewässerdaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> · Ortssuche: <a href="https://www.geoapify.com/">Powered by Geoapify</a></span>
       <nav>
         <a href="hilfe/">Hilfe &amp; FAQ</a>
         <a href="impressum.html">Impressum</a>
@@ -906,5 +931,6 @@
 <script src="gruender.js"></script>
 <script>CarpDGruender.starten({ sprache: 'de' });</script>
 <script src="zaehler.js" defer></script>
+<script src="gewaesser/suche.js" defer></script>
 </body>
 </html>
