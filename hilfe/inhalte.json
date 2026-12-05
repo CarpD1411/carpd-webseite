@@ -1,5 +1,5 @@
 {
- "version": "2026-12-04",
+ "version": "2026-12-05",
  "kontakt": "info@carpd.de",
  "hinweis": "Zentrale Hilfe-Texte für carpd.de/hilfe und später die App. Nur Einträge mit status \"ok\" werden angezeigt und vom Assistenten benutzt.",
  "bereiche": [
@@ -453,22 +453,24 @@
    "bereich": "wetter",
    "status": "ok",
    "de": {
-    "titel": "Widgets für den Startbildschirm",
+    "titel": "Widgets für Start- und Sperrbildschirm",
     "was": "CarpD hat zwei Widgets, jeweils in klein, mittel und groß. „CarpD Heute“ zeigt dein Gewässer mit Wassertemperatur, Luftdruck mit Trend und Wind – mittel dazu Sonne und Mond, groß zusätzlich die nächsten 12 Stunden und den Luftdruck-Verlauf. „CarpD Crew“ zeigt die neuesten Fänge deiner Crews und neue Chat-Nachrichten.",
     "schritte": [
      "iPhone: Startbildschirm lange drücken → „Bearbeiten“ → „Widget hinzufügen“ → CarpD.",
      "Android: Startbildschirm lange drücken → „Widgets“ → CarpD.",
+     "iPhone-Sperrbildschirm: Sperrbildschirm gedrückt halten → „Anpassen“ → „Sperrbildschirm“ → Feld über oder unter der Uhr antippen → „CarpD Heute“. Über der Uhr: eine Zeile mit Luftdruck und Wind; darunter: Gewässer, Luftdruck mit Trend und Wind.",
      "Größe wählen und aufs Display ziehen.",
      "iPhone: Antippen öffnet CarpD – beim Crew-Widget gleich den Chat."
     ],
     "tipp": "Die Widgets zeigen den Stand vom letzten Öffnen der App – öffne CarpD kurz, dann sind sie wieder aktuell. Beide Widgets sind kostenlos – Wassertemperatur und Luftdruck-Verlauf der letzten 3 Tage zeigt „CarpD Heute“ nur mit CarpD Pro (wie in der App)."
    },
    "en": {
-    "titel": "Home screen widgets",
+    "titel": "Home and Lock Screen widgets",
     "was": "CarpD has two widgets, each in small, medium and large. “CarpD Today” shows your water with water temperature, air pressure with trend and wind – medium adds sun and moon, large also the next 12 hours and the pressure curve. “CarpD Crew” shows the latest catches from your crews and new chat messages.",
     "schritte": [
      "iPhone: press and hold the home screen → “Edit” → “Add widget” → CarpD.",
      "Android: press and hold the home screen → “Widgets” → CarpD.",
+     "iPhone Lock Screen: press and hold the Lock Screen → “Customise” → “Lock Screen” → tap the area above or below the clock → “CarpD Today”. Above the clock: one line with pressure and wind; below: water, pressure with trend and wind.",
      "Choose a size and drag it onto the screen.",
      "iPhone: tapping opens CarpD – the crew widget goes straight to the chat."
     ],
@@ -508,23 +510,27 @@
    "status": "ok",
    "de": {
     "titel": "Session beenden & Zusammenfassung",
-    "was": "Am Ende siehst du die Zusammenfassung: Dauer, Ruten, Fänge, Bisse und deinen größten Fisch. Vergisst du das Beenden, fragt CarpD nach, wann du aufgehört hast – damit Dauer und Statistik stimmen.",
+    "was": "Am Ende siehst du die Zusammenfassung: Dauer, Ruten, Fänge, Bisse und deinen größten Fisch. Gab es Fänge, kannst du die Session als Bild teilen. Vergisst du das Beenden, fragt CarpD nach, wann du aufgehört hast – damit Dauer und Statistik stimmen.",
     "schritte": [
      "Im Tab „Session“ ganz nach unten scrollen.",
      "„Session beenden“ → „Ja, beenden“.",
-     "Die Zusammenfassung ansehen und „Fertig“ tippen."
+     "Die Zusammenfassung ansehen.",
+     "Mit Fängen: „Session teilen“ macht ein Bild mit deinem größten Fisch, Dauer, Fängen und Bissen – den Gewässernamen nur, wenn du ihn einschaltest. Dann App wählen (WhatsApp, Instagram …).",
+     "„Fertig“ tippen."
     ],
-    "tipp": "Alles landet automatisch im Fangbuch unter „Sessions“. Dort kannst du eine Session später bearbeiten."
+    "tipp": "Alles landet automatisch im Fangbuch unter „Sessions“. Dort kannst du eine Session später bearbeiten. Das geteilte Bild enthält keinen Standort."
    },
    "en": {
     "titel": "Ending a session & summary",
-    "was": "At the end you get a summary: duration, rods, catches, bites and your biggest fish. If you forget to end it, CarpD asks when you stopped – so duration and statistics are right.",
+    "was": "At the end you get a summary: duration, rods, catches, bites and your biggest fish. If you caught something, you can share the session as a picture. If you forget to end it, CarpD asks when you stopped – so duration and statistics are right.",
     "schritte": [
      "Scroll to the bottom of the “Session” tab.",
      "“End session” → “Yes, end it”.",
-     "Look at the summary and tap “Done”."
+     "Look at the summary.",
+     "With catches: “Share session” makes a picture with your biggest fish, duration, catches and runs – the water name only if you switch it on. Then pick an app (WhatsApp, Instagram …).",
+     "Tap “Done”."
     ],
-    "tipp": "Everything goes into your catch log under “Sessions” automatically. You can edit a session there later."
+    "tipp": "Everything goes into your catch log under “Sessions” automatically. You can edit a session there later. The shared picture contains no location."
    }
   },
   {
@@ -568,7 +574,7 @@
      "Köder antippen oder eintippen.",
      "„Speichern & Foto“, „Speichern & Foto wählen“ oder „Nur speichern“."
     ],
-    "tipp": "Bei „Wann?“ stellst du mit „vor 5 Min.“ usw. schnell ein, wenn du erst nach dem Versorgen des Fisches einträgst."
+    "tipp": "Bei „Wann?“ stellst du mit „vor 5 Min.“ usw. schnell ein, wenn du erst nach dem Versorgen des Fisches einträgst. Neuer schwerster Karpfen? Dann fragt CarpD, sobald du zurück in der Session bist, ob du ihn ansehen und teilen willst."
    },
    "en": {
     "titel": "Logging a catch",
@@ -580,7 +586,7 @@
      "Tap or type the bait.",
      "“Save & photo”, “Save & choose photo” or “Save only”."
     ],
-    "tipp": "Under “When?” use “5 min ago” etc. if you log the catch after taking care of the fish."
+    "tipp": "Under “When?” use “5 min ago” etc. if you log the catch after taking care of the fish. New heaviest carp? Once you are back in the session, CarpD asks whether you want to see it and share it."
    }
   },
   {
@@ -851,10 +857,10 @@
     "schritte": [
      "Fangbuch → Crew → Meine Crews.",
      "„Crew gründen“ und Namen eingeben – oder „Mit Code beitreten“.",
-     "Als Chef oder Admin: „Kumpels einladen“ → Einladungs-Code erstellen und verschicken. Der Code gilt 7 Tage.",
+     "Als Chef oder Admin: „Kumpels einladen“ → Einladung erstellen und verschicken. Sie enthält einen Link und den Code; beides gilt 7 Tage.",
      "Vor dem ersten Mal den Crew-Regeln zustimmen."
     ],
-    "tipp": "Beitreten geht kostenlos, Crews gründen mit Pro. Der Chef kann Mitglieder zu Admins machen; Admins dürfen einladen und normale Mitglieder entfernen."
+    "tipp": "Beitreten geht kostenlos, Crews gründen mit Pro. Der Chef kann Mitglieder zu Admins machen; Admins dürfen einladen und normale Mitglieder entfernen. Hat dein Kumpel CarpD schon, öffnet der Link gleich „Mit Code beitreten“ mit eingetragenem Code."
    },
    "en": {
     "titel": "Founding or joining a crew",
@@ -862,10 +868,10 @@
     "schritte": [
      "Catch log → Crew → My crews.",
      "“Start a crew” and enter a name – or “Join with a code”.",
-     "As chief or admin: “Invite mates” → create an invite code and send it. The code is valid for 7 days.",
+     "As chief or admin: “Invite mates” → create an invite and send it. It contains a link and the code; both are valid for 7 days.",
      "Agree to the crew rules the first time."
     ],
-    "tipp": "Joining is free, founding a crew comes with Pro. The chief can make members admins; admins can invite and remove normal members."
+    "tipp": "Joining is free, founding a crew comes with Pro. The chief can make members admins; admins can invite and remove normal members. If your mate already has CarpD, the link opens “Join with a code” with the code filled in."
    }
   },
   {
@@ -1254,7 +1260,7 @@
    "status": "ok",
    "de": {
     "titel": "Nutzungs-Statistik",
-    "was": "Freiwillig kannst du uns helfen, CarpD besser zu machen: Die App zählt dann anonym, welche Seiten und Funktionen du wie oft benutzt – z. B. „Session gestartet: 2“. Fänge, Gewichte, Köder, Spots, Standort, Name und Konto werden nie gezählt.",
+    "was": "Freiwillig kannst du uns helfen, CarpD besser zu machen: Die App zählt dann anonym, welche Seiten und Funktionen du wie oft benutzt – z. B. „Session gestartet: 2“ oder „Fangfoto geteilt: 1“ (nur die Zahl, nie was du teilst). Fänge, Gewichte, Köder, Spots, Standort, Name und Konto werden nie gezählt.",
     "schritte": [
      "Die Frage „CarpD besser machen?“ kommt einmal beim Start – „Ja, anonym zählen“ oder „Nein danke“.",
      "Ändern jederzeit unter Mehr → Nutzungs-Statistik.",
@@ -1264,7 +1270,7 @@
    },
    "en": {
     "titel": "Usage statistics",
-    "was": "You can choose to help us improve CarpD: the app then counts anonymously which screens and features you use and how often – e.g. “session started: 2”. Catches, weights, baits, swims, location, name and account are never counted.",
+    "was": "You can choose to help us improve CarpD: the app then counts anonymously which screens and features you use and how often – e.g. “session started: 2” or “catch photo shared: 1” (just the number, never what you share). Catches, weights, baits, swims, location, name and account are never counted.",
     "schritte": [
      "The question “Help improve CarpD?” appears once at start-up – “Yes, count anonymously” or “No thanks”.",
      "Change it at any time under More → Usage statistics.",
@@ -2835,11 +2841,11 @@
    ],
    "de": {
     "f": "Was zählt die Nutzungs-Statistik?",
-    "a": "Nur, welche Seiten und Funktionen du wie oft benutzt (z. B. Futterrechner, Rotlicht, Session gestartet) – nie Fänge, Gewichte, Köder, Spots, Standort oder deinen Namen. Sie ist freiwillig und aus, bis du sie einschaltest – beim ersten Start auf der Seite „Hilf mit“ oder später. Sie lässt sich unter Mehr → Nutzungs-Statistik jederzeit aus- oder einschalten."
+    "a": "Nur, welche Seiten und Funktionen du wie oft benutzt (z. B. Futterrechner, Rotlicht, Session gestartet, Fangfoto geteilt) – nie Fänge, Gewichte, Köder, Spots, Standort oder deinen Namen. Sie ist freiwillig und aus, bis du sie einschaltest – beim ersten Start auf der Seite „Hilf mit“ oder später. Sie lässt sich unter Mehr → Nutzungs-Statistik jederzeit aus- oder einschalten."
    },
    "en": {
     "f": "What do usage statistics count?",
-    "a": "Only which screens and features you use and how often (e.g. feed calculator, red light, session started) – never catches, weights, baits, swims, location or your name. It’s optional and off until you switch it on – on the “Help out” page at first start or later. You can switch it on or off at any time under More → Usage statistics."
+    "a": "Only which screens and features you use and how often (e.g. feed calculator, red light, session started, catch photo shared) – never catches, weights, baits, swims, location or your name. It’s optional and off until you switch it on – on the “Help out” page at first start or later. You can switch it on or off at any time under More → Usage statistics."
    }
   },
   {
@@ -3110,11 +3116,11 @@
    ],
    "de": {
     "f": "Wie lade ich Kumpels in meine Crew ein?",
-    "a": "Als Chef oder Admin: in der Crew „Kumpels einladen“ → „Einladungs-Code erstellen“ und den Code per WhatsApp, SMS oder Mail schicken – oder vorlesen. Der Code gilt 7 Tage. Der Kumpel tippt dann Fangbuch → Crew → Meine Crews → „Mit Code beitreten“."
+    "a": "Als Chef oder Admin: in der Crew „Kumpels einladen“ → Einladung erstellen und per WhatsApp, SMS oder Mail schicken. Darin stehen ein Link und der Code, beides gilt 7 Tage. Hat dein Kumpel CarpD schon, tippt er einfach auf den Link – CarpD öffnet „Mit Code beitreten“ mit eingetragenem Code. Sonst führt der Link zu carpd.de, oder er gibt den Code von Hand ein: Fangbuch → Crew → Meine Crews → „Mit Code beitreten“."
    },
    "en": {
     "f": "How do I invite mates to my crew?",
-    "a": "As chief or admin: in the crew tap “Invite mates” → “Create invite code” and send the code via WhatsApp, SMS or mail – or read it out. The code is valid for 7 days. Your mate then taps Catch log → Crew → My crews → “Join with a code”."
+    "a": "As chief or admin: in the crew tap “Invite mates” → create an invite and send it via WhatsApp, SMS or mail. It contains a link and the code, both valid for 7 days. If your mate already has CarpD, they just tap the link – CarpD opens “Join with a code” with the code filled in. Otherwise the link leads to carpd.de, or they enter the code by hand: Catch log → Crew → My crews → “Join with a code”."
    }
   },
   {
