@@ -1,27 +1,132 @@
 {
   "land": "Sachsen-Anhalt",
   "geprueft_am": "2026-12-05",
+  "freigegeben": true,
   "quellen": [
     {
       "kurz": "FischG LSA",
       "titel": "Fischereigesetz des Landes Sachsen-Anhalt",
-      "url": "https://www.landesrecht.sachsen-anhalt.de/",
-      "fassung": "Fassung vom 31. August 1993 mit späteren Änderungen; aktuelle Fassung nicht abrufbar (Portal am 5. Dezember 2026 nicht erreichbar)"
+      "url": "https://www.landesrecht.sachsen-anhalt.de/bsst/document/jlr-FischGSTrahmen",
+      "fassung": "vom 31. August 1993 (GVBl. LSA S. 464), zuletzt geändert durch das Zweite Gesetz zur Änderung des Fischereigesetzes vom 21. März 2026 (GVBl. LSA S. 104), in Kraft seit 31.03.2026 (Jugendfischereischein abgeschafft, Friedfischfischereischein ab 8). Geprüft am 05.12.2026 am Änderungstext und an der Seite des Landesverwaltungsamts; das Landesrecht-Portal war ausgefallen"
     },
     {
       "kurz": "FischO LSA",
       "titel": "Fischereiordnung des Landes Sachsen-Anhalt",
-      "url": "https://www.landesrecht.sachsen-anhalt.de/",
-      "fassung": "Text nicht gelesen"
+      "url": "https://www.landesrecht.sachsen-anhalt.de/bsst/document/jlr-FischOSTrahmen",
+      "fassung": "vom 11. Januar 1994 (GVBl. LSA S. 16), zuletzt geändert durch § 2 der Verordnung vom 6. März 2013 (GVBl. LSA S. 110). Geprüft am Wortlaut bis 2006 (FAOLEX) und an den Änderungen von 2013; Mindestmaße und Schonzeiten zusätzlich am Fragenkatalog des Ministeriums (Stand 2022)"
+    },
+    {
+      "kurz": "DVO-FischG",
+      "titel": "Verordnung zur Durchführung des Fischereigesetzes (Anerkennung fremder Fischereischeine, Erlaubnisschein, Fischereiabgabe)",
+      "url": "https://lexaris.de/book/version/documentflat/head/1313891",
+      "fassung": "vom 11. Januar 1994 (GVBl. LSA S. 8), zuletzt geändert durch Verordnung vom 8. April 2026 (GVBl. LSA S. 126), in Kraft seit 14.04.2026. Geprüft an der Fassung von 2020 (lexaris, nichtamtlich) und am Änderungstext 2026"
+    },
+    {
+      "kurz": "Landesverwaltungsamt",
+      "titel": "Landesverwaltungsamt Sachsen-Anhalt (obere Fischereibehörde): Der Weg zur Fischereiausübung – Fischereischein und Fischerprüfung",
+      "url": "https://lvwa.sachsen-anhalt.de/das-lvwa/landwirtschaft-umwelt/agrarwirtschaft-laendliche-raeume-fischerei-forst-und-jagdhoheit/fischerei/fischerei/fischereischein-und-fischerpruefung",
+      "fassung": "Stand nach der Reform vom 31.03.2026, am 05.12.2026 gelesen (Arten von Fischereischeinen, Altersgrenzen, Gebühren, Fischereiabgabe)"
+    },
+    {
+      "kurz": "Fragenkatalog",
+      "titel": "Fragenkatalog zur Fischerprüfung des Ministeriums für Wirtschaft, Tourismus, Landwirtschaft und Forsten Sachsen-Anhalt",
+      "url": "https://fischerpruefung.sachsen-anhalt.de/api/exam/question/export",
+      "fassung": "Stand 28.04.2022, am 05.12.2026 gelesen (Mindestmaße, Schonzeiten, Ruten, Setzkescher)"
+    },
+    {
+      "kurz": "LAV-Gewässerordnung",
+      "titel": "Gewässerordnung des Landesanglerverbands Sachsen-Anhalt e. V. (gilt in dessen Gewässern)",
+      "url": "https://www.lav-sachsen-anhalt.de/PDF/LAV/Ordnungen_Satzung/20242020_gewaesserordnung.pdf",
+      "fassung": "zuletzt geändert am 20.04.2024, am 05.12.2026 gelesen"
+    },
+    {
+      "kurz": "LAV-Gewässerverzeichnis",
+      "titel": "Gewässerverzeichnis des Landesanglerverbands Sachsen-Anhalt e. V. (Futter- und Bootsregeln einzelner Seen)",
+      "url": "https://www.lav-sachsen-anhalt.de/PDF/Gewaesserwirtschaft/Gewaesserverzeichnis_2022.pdf",
+      "fassung": "Ausgabe 2022, am 05.12.2026 gelesen"
     }
   ],
-  "regeln": [],
-  "fische": [],
-  "kurz": [],
+  "regeln": [
+    {
+      "thema": "Fischereischein",
+      "text": "Wer angelt, braucht einen Fischereischein und den Erlaubnisschein (Angelkarte) für das Gewässer und muss beide dabeihaben. Den Fischereischein gibt es nur nach bestandener Fischerprüfung; vorher ist ein Vorbereitungslehrgang von 30 Stunden Pflicht. Den vollen Fischereischein gibt es ab 12 Jahren. Er gilt 1 bis 5 Jahre oder lebenslang. Laut Landesverwaltungsamt kostet die Prüfung 60 Euro (unter 18: 30 Euro) und der Schein 10 Euro pro Jahr (5 Jahre: 40 Euro, lebenslang: 150 Euro); dazu kommen 6 Euro Fischereiabgabe pro Jahr (lebenslang: 125 Euro). Ausgestellt wird er vom Landkreis oder der kreisfreien Stadt am Hauptwohnsitz.",
+      "beleg": "§ 3, § 28, § 29 Abs. 1, § 30, § 31 FischG LSA; § 7 Abs. 1 DVO-FischG; Gebühren laut Landesverwaltungsamt",
+      "quelle": "FischG LSA"
+    },
+    {
+      "thema": "Jugendliche, Kinder und Gäste",
+      "text": "Den Jugendfischereischein gibt es seit 31. März 2026 nicht mehr. Ab 8 Jahren gibt es nach einer mündlichen Prüfung, die viele Angelvereine abnehmen, den Friedfischfischereischein; bis 12 gibt es nur diesen. Er erlaubt nur den Friedfischfang – Karpfenangeln gehört dazu – mit Einzelhaken und pflanzlichen oder tierischen Ködern, ohne Köderfische und ohne Kunstköder für Raubfische. Unter 18 kostet der Schein 4 Euro pro Jahr plus 1 Euro Fischereiabgabe. Ohne eigenen Schein darf man einem Angler nur helfen: Gerät tragen, eine seiner Ruten auswerfen und halten oder keschern – mehr Ruten werden dadurch nicht erlaubt. Gäste ohne Hauptwohnung in Sachsen-Anhalt angeln mit dem Fischereischein ihres Bundeslands; ausländische Fischereischeine gelten nur nach Einzelprüfung durch das Landesverwaltungsamt. Einen Touristenfischereischein gibt es nicht.",
+      "beleg": "§ 28 Abs. 2 Nr. 1, § 29 FischG LSA (Fassung 2026); § 1a FischO LSA; § 4a, § 5, § 7 DVO-FischG; Landesverwaltungsamt",
+      "quelle": "FischG LSA"
+    },
+    {
+      "thema": "Anzahl Ruten",
+      "text": "Gleichzeitig höchstens 2 Wurfruten mit Rolle und dazu 1 Kopfrute ohne Rolle (Stippe). Ausgelegte Ruten müssen in Sichtweite sein und ständig beaufsichtigt werden. Wer mit Spinn- oder Fliegenrute angelt, darf keine weitere Rute benutzen. An jeder Rute höchstens 3 Haken (Einzel-, Doppel- oder Drillingshaken).",
+      "beleg": "§ 1 Abs. 1 Nr. 2 und Abs. 4 FischO LSA",
+      "quelle": "FischO LSA"
+    },
+    {
+      "thema": "Nachtangeln",
+      "text": "Ein Nachtangelverbot gibt es im Landesrecht nicht. In den Gewässern des Landesanglerverbands ist Nachtangeln erlaubt, nur nicht in Salmonidengewässern; als Nacht gilt dort die Zeit von 1 Stunde nach Sonnenuntergang bis 1 Stunde vor Sonnenaufgang. Ein Schirm als Wetterschutz ist dort erlaubt, Zelten nur auf dafür vorgesehenen Plätzen. Bei anderen Bewirtschaftern regelt der Erlaubnisschein die Angelzeiten.",
+      "beleg": "Gewässerordnung des Landesanglerverbands, Nr. 4.5 und 4.9; im Landesrecht kein Verbot",
+      "quelle": "LAV-Gewässerordnung"
+    },
+    {
+      "thema": "Köder und Futter",
+      "text": "Lebende Köderfische und andere lebende Wirbeltiere sind als Köder verboten. Anfüttern zum Angeln ist erlaubt, Fische einfach so zu füttern dagegen nicht. Die Fischereibehörde kann das Anfüttern an einzelnen Gewässern begrenzen oder verbieten; eine feste Höchstmenge nennt das Landesrecht nicht. In Gewässern des Landesanglerverbands darf man nur während des Angelns anfüttern. Für einzelne Seen stehen im Gewässerverzeichnis des Verbands Futterverbote oder Grenzen wie 0,5 Liter oder 1 kg pro Tag.",
+      "beleg": "§ 1 Abs. 3, § 15 FischO LSA; Gewässerordnung des Landesanglerverbands, Nr. 4.9; Gewässerverzeichnis 2022",
+      "quelle": "FischO LSA"
+    },
+    {
+      "thema": "Setzkescher",
+      "text": "Fische dürfen im Setzkescher nur mit vernünftigem Grund und nur so lange wie nötig gehältert werden, in einem ausreichend großen, knotenfreien Setzkescher. Verboten ist das Hältern von Forellen, Äschen, Maränen, Zandern, Hechten und Barschen, außerdem in Gewässern mit Schiffs- oder Motorbootverkehr und vom fahrenden Boot aus.",
+      "beleg": "§ 10 FischO LSA",
+      "quelle": "FischO LSA"
+    },
+    {
+      "thema": "Echolot und Futterboot",
+      "text": "Echolot und Futterboot sind im Landesrecht nicht geregelt. Was am Gewässer erlaubt ist, steht im Erlaubnisschein – er nennt die zugelassenen Fanggeräte und Fahrzeuge. Im Gewässerverzeichnis des Landesanglerverbands steht bei vielen Seen zum Beispiel „Boote ohne Motor“.",
+      "beleg": "§ 3 Abs. 1 DVO-FischG (Inhalt des Erlaubnisscheins); Gewässerverzeichnis 2022",
+      "quelle": "DVO-FischG"
+    },
+    {
+      "thema": "Besonderheiten",
+      "text": "Ganzjährig geschützt sind unter anderem Bitterling, Moderlieschen, Schlammpeitzger, Nase, Lachs und Meerforelle. Gemeinsames Fischen mit Bewertung der Fänge ist verboten; Ausnahmen genehmigt die Fischereibehörde nur mit vernünftigem Grund – Preise und Pokale zählen nicht dazu. In Gewässern des Landesanglerverbands gilt zusätzlich: pro Angeltag höchstens 3 Fische von Arten wie Karpfen, Schleie, Hecht oder Zander behalten; nicht heimische Arten ohne Mindestmaß und Schonzeit (zum Beispiel Graskarpfen) und Welse aus stehenden Gewässern unter 10 ha müssen angelandet werden.",
+      "beleg": "§ 2 Abs. 1, § 21 FischO LSA; Gewässerordnung des Landesanglerverbands, Nr. 5.1.1 und 5.5",
+      "quelle": "FischO LSA"
+    }
+  ],
+  "fische": [
+    {"art": "Karpfen", "mindestmass": "35 cm", "schonzeit": "keine", "beleg": "§ 3 und § 4 FischO LSA", "quelle": "FischO LSA", "hinweis": "In Gewässern des Landesanglerverbands höchstens 3 pro Angeltag behalten."},
+    {"art": "Schleie", "mindestmass": "25 cm", "schonzeit": "keine", "beleg": "§ 3 und § 4 FischO LSA", "quelle": "FischO LSA", "hinweis": ""},
+    {"art": "Hecht", "mindestmass": "50 cm", "schonzeit": "15. Februar bis 30. April", "beleg": "§ 3 und § 4 FischO LSA", "quelle": "FischO LSA", "hinweis": ""},
+    {"art": "Zander", "mindestmass": "50 cm", "schonzeit": "15. Februar bis 31. Mai", "beleg": "§ 3 und § 4 FischO LSA", "quelle": "FischO LSA", "hinweis": ""},
+    {"art": "Aal", "mindestmass": "50 cm", "schonzeit": "keine", "beleg": "§ 3 und § 4 FischO LSA", "quelle": "FischO LSA", "hinweis": ""},
+    {"art": "Wels", "mindestmass": "keins", "schonzeit": "keine", "beleg": "keine Regelung in § 3 und § 4 FischO LSA (Fragenkatalog 2022: kein Mindestmaß)", "quelle": "FischO LSA", "hinweis": "In stehenden Gewässern des Landesanglerverbands unter 10 ha muss der Wels angelandet werden."}
+  ],
+  "kurz": [
+    "Höchstens 2 Ruten mit Rolle plus 1 Stippe ohne Rolle; ausgelegte Ruten immer in Sichtweite",
+    "Nachtangeln im Landesrecht nicht verboten; an Verbandsgewässern erlaubt (außer Salmonidengewässer)",
+    "Karpfen: Mindestmaß 35 cm, keine Schonzeit",
+    "Fischereischein ab 12 mit Prüfung; ab 8 Friedfischschein – damit ist auch Karpfenangeln erlaubt"
+  ],
+  "tabelle": {
+    "ruten": "höchstens 2 mit Rolle, dazu 1 Stippe ohne Rolle",
+    "nacht": "nicht verboten (Verbandsgewässer: erlaubt, außer Salmonidengewässer)",
+    "schein": "nötig (Prüfung, ab 12); ab 8 Friedfischschein",
+    "karpfen": "Mindestmaß 35 cm, keine Schonzeit",
+    "extra": "Ruten in Sichtweite; Verbandsgewässer: höchstens 3 Fische pro Tag"
+  },
   "unsicher": [
-    "NICHT GEPRÜFT: Das Portal landesrecht.sachsen-anhalt.de war am 5. Dezember 2026 nicht erreichbar (alle Abrufe liefen in Zeitüberschreitung). Aus dem amtlichen Gesetzestext wurde nichts gelesen. Alle Hauptfelder bleiben deshalb leer.",
-    "Nur aus Behördenseiten (Landesverwaltungsamt, Bürgerservice; nicht am Gesetz belegt): Fischereischein nach § 28 FischG LSA mit Fischerprüfung (30-Stunden-Lehrgang); daneben Friedfischfischereischein und Sonderfischereischein nach § 29; der Jugendfischereischein wurde zum 31. März 2026 abgeschafft. Das spricht für eine Gesetzesänderung 2026, die am Text geprüft werden muss.",
-    "Nur aus Sekundärquellen (nicht belegt): Mindestmaße und Schonzeiten stehen laut Angelkarten-Merkblatt in §§ 3 und 4 FischO LSA. Genannt wurden Hecht 15. Februar bis 30. April und 50 cm sowie Zander 15. Februar bis 31. Mai und 50 cm. Karpfen, Schleie, Aal, Wels: nichts Belastbares gefunden.",
-    "Nicht geprüft: Fischereiabgabe, Nachtangeln, Anzahl Ruten, Setzkescher, Echolot und Futterboot, Köderfisch, Besonderheiten. Der Name der Verordnung (FischO LSA oder Fischereiverordnung/DVO-FischG) und ihre aktuelle Fassung sind ungeklärt."
+    "landesrecht.sachsen-anhalt.de (juris) seit dem 05.12. ausgefallen; die Links auf FischG und FischO zeigen auf die amtlichen Dokumente dort. Geprüft: FischO LSA im Wortlaut bis 2006 (FAOLEX ger75286) und die Änderungsverordnung vom 06.03.2013 (GVBl. LSA S. 110) für §§ 1, 1a und 2 (umwelt-online-Auszug). §§ 3 und 4 in der Fassung nach 2013 nicht im Wortlaut gelesen, sondern am amtlichen Fragenkatalog (Stand 28.04.2022) und an der Gewässerordnung des Landesanglerverbands (Stand 20.04.2024) geprüft – beide stimmen überein: Aal 50 cm (bis 2013: 45), Wels ohne Mindestmaß (bis 2013: 70 cm) und ohne Schonzeit (bis 2013: 15.2.–30.6.), Hecht 15.2.–30.4./50 cm, Zander 15.2.–31.5./50 cm, Karpfen 35 cm, Schleie 25 cm. Wenn das Portal wieder läuft: §§ 3, 4, 10 und 20a am Wortlaut nachprüfen und die Wels-Schonzeit bestätigen.",
+    "FischG LSA: Änderung vom 21.03.2026 (GVBl. LSA S. 104) im Änderungstext gelesen (umwelt-online, nichtamtlich); DVO-FischG-Änderung vom 08.04.2026 (GVBl. LSA S. 126, Fischereiabgabe) ebenso. Gebühren und Altersgrenzen von der Seite des Landesverwaltungsamts (nach der Reform aktualisiert). Den konsolidierten FischG-Text (§§ 28 bis 31) konnte ich nicht lesen.",
+    "Mindestalter: Laut Gesetz (2026) und Landesverwaltungsamt gibt es den vollen Fischereischein ab 12. Die Fischerprüfungsordnung (Stand 2021) nannte noch 13 als Mindestalter für die Fischerprüfung; ob sie 2026 angepasst wurde, ist nicht geprüft (Presse: Prüfung ab 12).",
+    "Nachtangeln: In der FischO LSA (Wortlaut 2006 und Änderungen 2013) kein Verbot. Den FischG-Volltext konnte ich nicht lesen; Fragenkatalog, Landesverwaltungsamt und Landesanglerverband enthalten keinen Hinweis auf ein Verbot.",
+    "§ 1a FischO (Friedfischhandangel: Einzelhaken, keine Köderfische, keine Raubfisch-Kunstköder) steht auf der Seite nur beim Friedfischfischereischein. Ob er auch Inhaber des vollen Scheins beim Friedfischangeln bindet, ist unklar.",
+    "§ 20a FischO (Aalfischerei, vermutlich 2013 eingefügt) nicht gelesen; betrifft nach Überschrift die Aalfischerei, Angler-Regeln dazu sind im Fragenkatalog und in der Gewässerordnung nicht erwähnt.",
+    "Die Regeln des Landesanglerverbands (Fangbegrenzung, Anlandepflicht, Nachtangeln, Futter, Boote) gelten nur in dessen Gewässern (laut Verband rund 1.200 Gewässer). Andere Bewirtschafter (zweiter Landesverband, Vereine, Berufsfischer, Privatgewässer) haben eigene Regeln. Ob ein See ein Verbandsgewässer ist, können wir nicht erkennen; die Seiten sagen deshalb immer „in Gewässern des Landesanglerverbands“.",
+    "Bewusst nicht auf der Seite: § 5 FischO (Pflichten nach dem Fang) und die Verbandsregel zu Raubfischen beim Friedfischangeln – Thema Zurücksetzen.",
+    "Naturschutzgebiete und Natura-2000-Verordnungen (z. B. Mittelelbe) schränken das Angeln an einzelnen Gewässern zusätzlich ein (Begleitdokument des Landesverwaltungsamts).",
+    "Die Erlaubnisscheine der Vereine können strengere Regeln enthalten (Geräte, Boote, Angelzeiten)."
   ]
 }
