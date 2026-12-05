@@ -103,6 +103,55 @@ def abstand_km(a, b):
     return math.hypot((a['lat'] - b['lat']) * 111.2, (a['lon'] - b['lon']) * 111.2 * math.cos(math.radians(a['lat'])))
 
 
+# „Gemeinden“ aus OSM, die keine Orte sind (Küstengewässer, gemeindefreie Gebiete): Der See bekommt dann keinen Ort,
+# den Landkreis nimmt er vom nächsten See im selben Land (höchstens 15 km).
+KEIN_ORT = re.compile(r'küstengewässer|festlandsockel|gemeindefrei', re.I)
+
+# Namen mit Firmennamen aus OSM – gekürzt (OSM-Kennung → Name)
+NAMEN_KORREKTUR = {
+    'w27675681': 'Steinbruchsee Steinbruch Süd',   # „… Heidelberg Materials AG“ (Hannover)
+}
+
+
+def daten_korrigieren(seen):
+    """Korrigiert Orte, die keine sind, und Namen mit Firmennamen. Adresse (slug) wird wie in daten.py neu gebildet,
+    die Verweise der Nachbarseen ziehen mit."""
+    vergeben = {s['slug'] for s in seen}
+    neu = {}
+    for s in seen:
+        geaendert = False
+        if s['osm'] in NAMEN_KORREKTUR:
+            s['name'] = NAMEN_KORREKTUR[s['osm']]
+            geaendert = True
+        if KEIN_ORT.search(s['gemeinde'] or ''):
+            s['gemeinde'] = ''
+            if not s['kreis']:
+                nah = min((t for t in seen if t is not s and t['kreis'] and t['bundesland'] == s['bundesland']),
+                          key=lambda t: abstand_km(s, t), default=None)
+                if nah and abstand_km(s, nah) <= 15:
+                    s['kreis'] = nah['kreis']
+            geaendert = True
+        if not geaendert:
+            continue
+        alt = s['slug']
+        basis = slug_einfach(s['name'])
+        ort = slug_einfach(s['gemeinde']) if s['gemeinde'] else ''
+        if ort and ort[:max(5, len(ort) - 2)] not in basis:
+            basis = f'{basis}-{ort}'
+        kandidat, nr = basis, 2
+        while kandidat in vergeben and kandidat != alt:
+            kandidat, nr = f'{basis}-{nr}', nr + 1
+        vergeben.discard(alt)
+        vergeben.add(kandidat)
+        s['slug'] = kandidat
+        neu[alt] = (kandidat, s['name'])
+    for s in seen:
+        for n in s.get('nachbarn', []):
+            if n['slug'] in neu:
+                n['slug'], n['name'] = neu[n['slug']]
+    return neu
+
+
 # ---------- Zahlen auf Deutsch ----------
 
 def zahl(x, stellen=0):
@@ -685,11 +734,14 @@ def seite(s, wd, nach_slug, online, teil_von=None, mehrdeutig=frozenset()):
     ort_klammer = '' if name_h1 != name else (f' ({ort_kurz})' if ort and ort.lower()[:5] not in name.lower() else '')
     if s['slug'] in mehrdeutig:   # gleichnamiger See im selben Ort: Größe dazu, damit die Titel verschieden sind
         ort_klammer = f' ({ort_kurz}, {hektar(s["ha"])})' if ort and name_h1 == name else f' ({hektar(s["ha"])})'
+    titel_name = f'{name_h1}{ort_klammer}'
+    if name_h1.endswith(')') and ort_klammer.startswith(' ('):   # „See (Unterbecken) (Edertal)“ → „See (Unterbecken, Edertal)“
+        titel_name = f'{name_h1[:-1]}, {ort_klammer[2:]}'
     # Titel: so viel wie in ~60 Zeichen passt
-    for t in (f'{name_h1}{ort_klammer}: Karpfenangeln, Luftdruck & Beißindex | CarpD',
-              f'{name_h1}{ort_klammer}: Karpfenangeln, Luftdruck & Beißindex',
-              f'{name_h1}{ort_klammer}: Karpfenangeln & Luftdruck', f'{name_h1}{ort_klammer} – Karpfenangeln',
-              f'{name_h1}{ort_klammer}'):
+    for t in (f'{titel_name}: Karpfenangeln, Luftdruck & Beißindex | CarpD',
+              f'{titel_name}: Karpfenangeln, Luftdruck & Beißindex',
+              f'{titel_name}: Karpfenangeln & Luftdruck', f'{titel_name} – Karpfenangeln',
+              titel_name):
         if len(t) <= 62:
             break
     titel = t
@@ -817,7 +869,7 @@ def seite(s, wd, nach_slug, online, teil_von=None, mehrdeutig=frozenset()):
 {nachbarn_abschnitt}
 {quellen(mit_wikidata)}
   </main>'''
-    return rahmen(titel, beschreibung, url, ld, hauptteil, f'{name_h1}{ort_klammer}: Luftdruck, Wind, Mond und Beißindex', True)
+    return rahmen(titel, beschreibung, url, ld, hauptteil, f'{titel_name}: Luftdruck, Wind, Mond und Beißindex', True)
 
 
 # ---------- Übersichtsseiten: Deutschland, Bundesland, Landkreis ----------
@@ -978,6 +1030,7 @@ def dateien_kopieren():
 
 if __name__ == '__main__':
     seen = json.load(open(os.path.join(DATEN, 'seen.json')))
+    daten_korrigieren(seen)
     wd_datei = os.path.join(DATEN, 'wikidata.json')
     wd = json.load(open(wd_datei)) if os.path.exists(wd_datei) else {}
     nach_slug = {s['slug']: s for s in seen}
