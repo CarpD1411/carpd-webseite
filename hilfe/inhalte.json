@@ -1284,7 +1284,7 @@
      "Mehr → Einstellungen.",
      "Gewünschte Einstellung antippen und wählen."
     ],
-    "tipp": "Gewässer in deinem Heimatland sind kostenlos, andere Länder gibt es mit Pro. Das Heimatland wird beim ersten Start aus dem Handy übernommen und lässt sich genau einmal ändern."
+    "tipp": "Gewässer in deinem Heimatland sind kostenlos, andere Länder gibt es mit Pro – außer du stehst selbst dort am Wasser. Das Heimatland wird beim ersten Start aus dem Handy übernommen und lässt sich genau einmal ändern."
    },
    "en": {
     "titel": "Settings: design, units, home country",
@@ -1293,7 +1293,7 @@
      "More → Settings.",
      "Tap a setting and choose."
     ],
-    "tipp": "Waters in your home country are free, other countries come with Pro. The home country is taken from your phone on first launch and can be changed exactly once."
+    "tipp": "Waters in your home country are free, other countries come with Pro – unless you are standing at the water yourself. The home country is taken from your phone on first launch and can be changed exactly once."
    }
   },
   {
@@ -3062,11 +3062,11 @@
    ],
    "de": {
     "f": "Was bedeutet „Heimatland“?",
-    "a": "Die Gewässer in deinem Heimatland sind kostenlos, andere Länder gibt es mit Pro. Das Heimatland übernimmt CarpD beim ersten Start vom Handy. Stimmt es nicht, kannst du es unter Mehr → Einstellungen genau einmal ändern."
+    "a": "Die Gewässer in deinem Heimatland sind kostenlos, andere Länder gibt es mit Pro. Stehst du selbst an einem Gewässer im Ausland (zum Beispiel im Urlaub), siehst du es dort auch ohne Pro – nur das Planen von zu Hause braucht Pro. Das Heimatland übernimmt CarpD beim ersten Start vom Handy. Stimmt es nicht, kannst du es unter Mehr → Einstellungen genau einmal ändern."
    },
    "en": {
     "f": "What does “home country” mean?",
-    "a": "Waters in your home country are free, other countries come with Pro. CarpD takes the home country from your phone on first launch. If it’s wrong, you can change it exactly once under More → Settings."
+    "a": "Waters in your home country are free, other countries come with Pro. If you are standing at a water abroad yourself (on holiday, for example), you see it there without Pro too – only planning from home needs Pro. CarpD takes the home country from your phone on first launch. If it’s wrong, you can change it exactly once under More → Settings."
    }
   },
   {
