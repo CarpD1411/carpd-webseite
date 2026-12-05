@@ -693,7 +693,7 @@
           <p class="leise gross" style="margin-top:22px">100 spots for anglers in England: test CarpD <strong style="color:var(--text)">now</strong> on iPhone or Android. As a thank you, you get <strong style="color:var(--text)">1 year of CarpD Pro free, with all features</strong>.</p>
           <ol class="schritte">
             <li><div><b>Sign up</b><span>Enter your email and choose your phone – that’s it, you’re in straight away.</span></div></li>
-            <li><div><b>Get the app</b><span>iPhone: right after you sign up, via TestFlight. Android: within 1 to 2 days, via Google Play.</span></div></li>
+            <li><div><b>Get the app</b><span>iPhone: right after you sign up, via TestFlight. Android: also right after you sign up, via Google Play.</span></div></li>
             <li><div><b>Fish and give feedback</b><span>Use CarpD on your sessions and tell us right in the app what works and what is missing.</span></div></li>
           </ol>
         </div>
@@ -712,7 +712,7 @@
                 <label><input type="radio" name="handy" value="android"><span>Android</span></label>
               </div>
             </fieldset>
-            <p class="android-hinweis" id="testHinweis"><b>Important for Android:</b> enter the email you are signed in with in the <b>Play Store</b> (usually @gmail.com). Only with this address can Google unlock the test for you. You will find it in the Play Store when you tap your profile picture at the top right.</p>
+            <p class="android-hinweis" id="testHinweis"><b>Android:</b> right after you sign up you get the Google Play link. Open it on your phone and tap “Become a tester” – done.</p>
             <label class="zustimmung"><input type="checkbox" name="zustimmung"><span>I have read the <a href="privacy.html#testangler">privacy notice</a> and agree that you may contact me by email about the test phase and my free year and founder price (unsubscribe at any time).</span></label>
             <input type="text" name="firma" tabindex="-1" autocomplete="off" class="falle" aria-hidden="true">
             <button class="knopf" type="submit">Become a test angler</button>
@@ -828,12 +828,6 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return meldung(m, 'Please check your email address.');
         if (!handy) return meldung(m, 'Please choose: iPhone or Android.');
         if (!f.zustimmung.checked) return meldung(m, 'Please tick the privacy box.');
-        // Android mit einer Adresse, die kein Gmail ist: einmal nachfragen – Google schaltet nur die Adresse des Google-Kontos frei
-        // (Testangler 01.12.2026 mit web.de/t-online kamen nicht in die App). Zweiter Tipp mit derselben Adresse = bestätigt.
-        if (handy === 'android' && !/@(gmail|googlemail)\.com$/i.test(email) && f.dataset.gefragt !== email) {
-          f.dataset.gefragt = email;
-          return meldung(m, 'Are you really signed in to the Play Store with ' + email + '? Google can only unlock you with the email of your Google account (usually @gmail.com) – otherwise the invitation never arrives. If the address is right, just tap the button again. If not, enter your Google address above.');
-        }
         // Seit 02.12.2026 ohne Bestätigungs-Mail: Die Anmeldung gilt sofort, danach direkt die Ergebnis-Seite
         // (iPhone: Knopf zu TestFlight, Android: Link zu Google Play). Vorschau: Ergebnis-Seite mit Beispiel-Nummer.
         function ergebnisSeite(d) {

@@ -702,7 +702,7 @@
           <p class="leise gross" style="margin-top:22px">Prova CarpD <strong style="color:var(--text)">adesso</strong> su iPhone o Android. Per ringraziarti ricevi <strong style="color:var(--text)">1 anno di CarpD Pro gratis, con tutte le funzioni</strong>.</p>
           <ol class="schritte">
             <li><div><b>Iscriviti</b><span>Inserisci la tua e-mail e scegli il tuo telefono – fatto, sei subito dentro.</span></div></li>
-            <li><div><b>Scarica l’app</b><span>iPhone: subito dopo l’iscrizione, tramite TestFlight. Android: entro 1 o 2 giorni, tramite Google Play.</span></div></li>
+            <li><div><b>Scarica l’app</b><span>iPhone: subito dopo l’iscrizione, tramite TestFlight. Android: anche subito dopo l’iscrizione, tramite Google Play.</span></div></li>
             <li><div><b>Pesca e dicci la tua</b><span>Usa CarpD nelle tue sessioni e dicci direttamente nell’app cosa va bene e cosa manca.</span></div></li>
           </ol>
         </div>
@@ -721,7 +721,7 @@
                 <label><input type="radio" name="handy" value="android"><span>Android</span></label>
               </div>
             </fieldset>
-            <p class="android-hinweis" id="testHinweis"><b>Importante su Android:</b> qui sopra inserisci l’e-mail con cui hai fatto l’accesso al <b>Play Store</b> (di solito @gmail.com). Solo con questo indirizzo Google può abilitarti al test. La trovi nel Play Store toccando l’immagine del profilo in alto a destra.</p>
+            <p class="android-hinweis" id="testHinweis"><b>Android:</b> subito dopo l’iscrizione ricevi il link a Google Play. Aprilo sul telefono e tocca «Diventa un tester» – fatto.</p>
             <label class="zustimmung"><input type="checkbox" name="zustimmung"><span>Ho letto l’<a href="privacy.html#testangler">informativa sulla privacy</a> e accetto che mi contattiate via e-mail per la fase di test, il mio anno gratis e il prezzo fondatore (disiscrizione in qualsiasi momento).</span></label>
             <input type="text" name="firma" tabindex="-1" autocomplete="off" class="falle" aria-hidden="true">
             <button class="knopf" type="submit">Iscriviti come tester</button>
@@ -835,12 +835,6 @@
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return meldung(m, 'Controlla il tuo indirizzo e-mail.');
         if (!handy) return meldung(m, 'Scegli: iPhone o Android.');
         if (!f.zustimmung.checked) return meldung(m, 'Spunta la casella della privacy.');
-        // Android mit einer Adresse, die kein Gmail ist: einmal nachfragen – Google schaltet nur die Adresse des Google-Kontos frei
-        // (wie ../index.html). Zweiter Tipp mit derselben Adresse = bestätigt.
-        if (handy === 'android' && !/@(gmail|googlemail)\.com$/i.test(email) && f.dataset.gefragt !== email) {
-          f.dataset.gefragt = email;
-          return meldung(m, 'Hai davvero fatto l’accesso al Play Store con ' + email + '? Google ti abilita solo con l’indirizzo del tuo account Google (di solito @gmail.com) – altrimenti l’invito non arriva mai. Se l’indirizzo è giusto, tocca di nuovo il pulsante. Altrimenti inserisci qui sopra il tuo indirizzo Google.');
-        }
         // Seit 02.12.2026 ohne Bestätigungs-Mail (wie ../index.html): Anmeldung gilt sofort, danach direkt die Ergebnis-Seite
         // auf Italienisch (iPhone: Knopf zu TestFlight, Android: Link zu Google Play). Vorschau: Ergebnis-Seite mit Beispiel-Nummer.
         function ergebnisSeite(d) {

@@ -51,7 +51,7 @@
       // Ergebnis-Texte (nach dem Knopfdruck bzw. über ?s= aus alten Links)
       var ergebnis = {
         ok: ['Danke – du bist dabei!', 'Deine E-Mail-Adresse ist bestätigt. Wir schreiben dir, sobald CarpD im App Store und bei Google Play ist (geplant am 01.03.2027). Tight Lines!'],
-        testok: ['Danke – du bist Testangler!', 'Du bist dabei. Deine Einladung kommt per Mail: fürs iPhone in wenigen Minuten (TestFlight), für Android innerhalb von 1 bis 2 Tagen (Google Play). Schau auch im Spam-Ordner nach. Tight Lines!'],
+        testok: ['Danke – du bist Testangler!', 'Du bist dabei. Deine Einladung kommt per Mail: in wenigen Minuten – fürs iPhone über TestFlight, für Android über Google Play. Schau auch im Spam-Ordner nach. Tight Lines!'],
         abgemeldet: ['Abgemeldet', 'Deine E-Mail-Adresse ist gelöscht. Wir schreiben dir nicht mehr.'],
         testvoll: ['Leider schon voll', 'Gerade eben sind die letzten Testangler-Plätze vergeben worden. Sichere dir stattdessen den Gründerpreis auf carpd.de/gruender – Tight Lines!'],
         fehler: ['Link ungültig', 'Dieser Link ist abgelaufen oder wurde schon benutzt. Trag dich auf der Startseite einfach noch einmal ein.'],
@@ -76,7 +76,7 @@
         if (fuss) fuss.innerHTML = '<span><strong style="color:var(--text)">Tight Lines!</strong> · <a href="uk/">carpd.de/uk</a></span><span><a href="hilfe/?lang=en">Help &amp; FAQ</a> · <a href="uk/legal.html">Legal notice</a> · <a href="uk/privacy.html">Privacy</a></span>';
         ergebnis = {
           ok: ['Thanks – you are in!', 'Your email address is confirmed and your founder price is reserved. We will email you at launch on 1 March 2027. Tight Lines!'],
-          testok: ['Thanks – you are a test angler!', 'You’re in. Your invitation arrives by email: on iPhone within a few minutes (TestFlight), on Android within 1 to 2 days (Google Play). Please check your spam folder too. Tight lines!'],
+          testok: ['Thanks – you are a test angler!', 'You’re in. Your invitation arrives by email: within a few minutes – on iPhone via TestFlight, on Android via Google Play. Please check your spam folder too. Tight lines!'],
           abgemeldet: ['Unsubscribed', 'Your email address has been deleted. We will not email you again.'],
           testvoll: ['Sorry, already full', 'The last test angler places have just been taken. Secure the founder price instead on carpd.de/uk – Tight Lines!'],
           fehler: ['Link no longer valid', 'This link has expired or has already been used. Simply sign up again at carpd.de/uk.'],
@@ -95,7 +95,7 @@
         if (fussHr) fussHr.innerHTML = '<span><strong style="color:var(--text)">Bistro!</strong> · <a href="hr/">carpd.de/hr</a></span><span><a href="hr/impresum.html">Impresum</a> · <a href="hr/privatnost.html">Privatnost</a></span>';
         ergebnis = {
           ok: ['Hvala – na listi si!', 'Tvoja e-mail adresa je potvrđena, a osnivačka cijena rezervirana. Javit ćemo ti se na pokretanju 1. 3. 2027. Bistro!'],
-          testok: ['Hvala – sada si tester!', 'Unutra si. Pozivnica stiže e-mailom: za iPhone za nekoliko minuta (TestFlight), za Android u roku od 1 do 2 dana (Google Play). Pogledaj i u mapu neželjene pošte. Bistro!'],
+          testok: ['Hvala – sada si tester!', 'Unutra si. Pozivnica stiže e-mailom: za nekoliko minuta – za iPhone preko TestFlighta, za Android preko Google Playa. Pogledaj i u mapu neželjene pošte. Bistro!'],
           abgemeldet: ['Odjava je gotova', 'Tvoja e-mail adresa je izbrisana. Više ti nećemo pisati.'],
           testvoll: ['Nažalost, već je popunjeno', 'Upravo su popunjena zadnja mjesta za testere. Umjesto toga osiguraj osnivačku cijenu na carpd.de/hr – Bistro!'],
           fehler: ['Poveznica više ne vrijedi', 'Ova poveznica je istekla ili je već iskorištena. Jednostavno se ponovno upiši na carpd.de/hr.'],
@@ -114,7 +114,7 @@
         if (fussIt) fussIt.innerHTML = '<span><strong style="color:var(--text)">Tight Lines!</strong> · <a href="it/">carpd.de/it</a></span><span><a href="it/note-legali.html">Note legali</a> · <a href="it/privacy.html">Privacy</a></span>';
         ergebnis = {
           ok: ['Grazie – ci sei!', 'Il tuo indirizzo e-mail è confermato e il tuo prezzo fondatore è riservato. Ti scriveremo al lancio, il 1º marzo 2027. Tight Lines!'],
-          testok: ['Grazie – ora fai parte dei tester!', 'Ci sei. L’invito arriva via e-mail: per iPhone tra pochi minuti (TestFlight), per Android entro 1–2 giorni (Google Play). Controlla anche la cartella spam. Tight Lines!'],
+          testok: ['Grazie – ora fai parte dei tester!', 'Ci sei. L’invito arriva via e-mail: tra pochi minuti – per iPhone tramite TestFlight, per Android tramite Google Play. Controlla anche la cartella spam. Tight Lines!'],
           abgemeldet: ['Disiscrizione completata', 'Il tuo indirizzo e-mail è stato cancellato. Non ti scriveremo più.'],
           testvoll: ['Peccato, è già tutto pieno', 'Gli ultimi posti da tester sono appena stati assegnati. Assicurati invece il prezzo fondatore su carpd.de/it – Tight Lines!'],
           fehler: ['Link non più valido', 'Questo link è scaduto o è già stato usato. Iscriviti di nuovo su carpd.de/it.'],
@@ -157,17 +157,17 @@
             '<p class="klein">Bist du gerade am Computer? Der Link steht auch in der Mail, die du gerade bekommen hast (schau notfalls im Spam-Ordner). Öffne ihn auf dem iPhone.</p><p><a href="testplan.html">Was soll ich testen? Zum kurzen Testplan</a></p>';
           text.parentNode.insertBefore(kasten, text.nextSibling);
         }
-        // Android (seit 02.12.2026, Anmeldung ohne Bestätigungs-Link): Google muss erst freischalten. Derselbe Link wie in der
+        // Android (seit 06.12.2026 offener Test bei Google Play: sofort, keine Freischaltung mehr). Derselbe Link wie in der
         // Einladungs-Mail der Funktion testmail (Test-Teilnahme bei Google Play) – zum Merken/Kopieren.
         if (s === 'testok' && app === 'android') {
           var PLAY = 'https://play.google.com/apps/testing/de.carpd.app';
           text.textContent = hr
-            ? 'Unutra si. U roku od 1 do 2 dana te odobravamo. Tada aplikaciju možeš preuzeti ovdje:'
+            ? 'Unutra si. Možeš odmah krenuti – otvori ovu poveznicu na Android mobitelu:'
             : it
-            ? 'Ci sei. Entro 1–2 giorni ti diamo l’accesso. Poi puoi scaricare l’app qui:'
+            ? 'Ci sei. Puoi iniziare subito – apri questo link sul tuo telefono Android:'
             : en
-            ? 'You’re in. We’ll unlock you within 1 to 2 days. Then you can get the app here:'
-            : 'Du bist dabei. In 1–2 Tagen schalten wir dich frei. Dann kannst du die App hier laden:';
+            ? 'You’re in. You can start right away – open this link on your Android phone:'
+            : 'Du bist dabei. Du kannst sofort loslegen – öffne diesen Link auf deinem Android-Handy:';
           var kastenA = document.createElement('div');
           kastenA.innerHTML =
             '<div class="play-link"><code></code><button type="button" class="knopf klein leer"></button></div>' +
@@ -183,12 +183,12 @@
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PLAY).then(fertig, function () {});
           });
           kastenA.querySelector('p.klein').textContent = hr
-            ? 'Vrijedi tek nakon odobrenja – prije toga Google javlja grešku. Otvori poveznicu na mobitelu s Google računom čiju si adresu upisao/la. Poveznicu ti šaljemo i e-mailom čim te odobrimo (po potrebi pogledaj u neželjenu poštu).'
+            ? 'Dodirni „Postani tester”, a zatim instaliraj CarpD preko Google Playa. Poveznicu ti šaljemo i e-mailom (po potrebi pogledaj u neželjenu poštu).'
             : it
-            ? 'Funziona solo dopo che ti abbiamo dato l’accesso – prima Google mostra un errore. Aprilo sul telefono con l’account Google il cui indirizzo hai indicato. Ti mandiamo il link anche via e-mail appena l’accesso è attivo (se serve, guarda nello spam).'
+            ? 'Tocca «Diventa un tester» e poi installa CarpD da Google Play. Ti mandiamo il link anche via e-mail (se serve, guarda nello spam).'
             : en
-            ? 'It only works once you’re unlocked – before that Google shows an error. Open it on your phone with the Google account whose address you signed up with. We’ll also email you the link as soon as you’re unlocked (check your spam folder if needed).'
-            : 'Er funktioniert erst nach der Freischaltung – vorher zeigt Google einen Fehler. Öffne ihn auf dem Handy mit dem Google-Konto, dessen Adresse du angegeben hast. Wir schicken dir den Link auch per Mail, sobald du freigeschaltet bist (schau notfalls im Spam-Ordner).';
+            ? 'Tap “Become a tester”, then install CarpD from Google Play. We’ll also email you the link (check your spam folder if needed).'
+            : 'Tippe auf „Tester werden“ und installiere CarpD danach über Google Play. Wir schicken dir den Link auch per Mail (schau notfalls im Spam-Ordner).';
           text.parentNode.insertBefore(kastenA, text.nextSibling);
         }
         knopf.hidden = true;
