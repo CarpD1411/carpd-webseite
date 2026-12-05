@@ -109,6 +109,12 @@ h3 { font-size: 24px; margin: 22px 0 6px; }
 .preis li { padding: 9px 0 9px 26px; position: relative; border-top: 1px solid var(--linie); }
 .preis li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--oliv); }
 .preis.pro li::before { background: var(--oliv); box-shadow: 0 0 10px var(--schein-stark); }
+.preis li b { color: var(--text); font-weight: 600; }
+.preis .leitsatz { margin: 18px 0 0; font-size: 17px; color: var(--text); }
+.preis .gruppe-titel { font-family: var(--marke); font-weight: 600; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--oliv-hell); margin: 22px 0 0; }
+.preis .gruppe-titel + ul { margin-top: 8px; }
+.preis .alle { margin: 20px 0 0; font-size: 16px; }
+h2[id] { scroll-margin-top: 90px; }
 
 /* Vergleichstabelle */
 .tabelle { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--rund); overflow: hidden; margin: 0 0 30px; }
