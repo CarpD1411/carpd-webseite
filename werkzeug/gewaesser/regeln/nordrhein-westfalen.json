@@ -1,0 +1,131 @@
+{
+  "land": "Nordrhein-Westfalen",
+  "geprueft_am": "2026-12-05",
+  "quellen": [
+    {
+      "kurz": "LFischG",
+      "titel": "Landesfischereigesetz (Nordrhein-Westfalen)",
+      "url": "https://recht.nrw.de/lrgv/gesetz/01072026-landesfischereigesetz-bekanntmachung-der-neufassung/",
+      "fassung": "in der Fassung der Bekanntmachung vom 22. Juni 1994 (GV. NRW. S. 516, ber. S. 864), zuletzt geändert durch Artikel 1 des Gesetzes vom 22. Juni 2026 (GV. NRW. S. 383); Fassung gültig ab 01.07.2026"
+    },
+    {
+      "kurz": "LFischVO",
+      "titel": "Landesfischereiverordnung (LFischVO)",
+      "url": "https://recht.nrw.de/lrgv/rechtsverordnung/03072026-landesfischereiverordnung-lfischvo/",
+      "fassung": "vom 9. März 2010 (GV. NRW. S. 172), zuletzt geändert durch Artikel 2 der Verordnung vom 1. Juli 2026 (GV. NRW. S. 414); Fassung gültig ab 03.07.2026"
+    }
+  ],
+  "regeln": [
+    {
+      "thema": "Fischereischein",
+      "text": "Wer angelt, braucht einen gültigen Fischereischein. Er gilt nur mit Nachweis über die bezahlte Fischereiabgabe. Die Abgabe kostet 10 Euro für ein Jahr oder 30 Euro für fünf Jahre.",
+      "beleg": "§ 31 Abs. 1 und § 34 LFischG; § 22a Abs. 1 und § 22b LFischVO",
+      "quelle": "LFischG"
+    },
+    {
+      "thema": "Ausnahmen vom Fischereischein",
+      "text": "Kinder und Jugendliche ab 10 bis unter 16 Jahren brauchen keinen Schein, wenn ein Scheininhaber dabei ist. Eigentümer von Privatgewässern brauchen keinen Schein. Wer nicht oder höchstens ein Jahr in Deutschland gemeldet ist, kann einen Jahresfischereischein ohne Prüfung bekommen. Ein Schein nur für Friedfische ist nicht vorgesehen.",
+      "beleg": "§ 31 Abs. 3 Nr. 2 und 3, Abs. 4 und Abs. 6 LFischG",
+      "quelle": "LFischG"
+    },
+    {
+      "thema": "Nachtangeln",
+      "text": "Das Landesrecht verbietet Nachtangeln nicht. Künstliches Licht darf nicht zum Fischfang eingesetzt werden. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "§ 39 Abs. 1 LFischG; keine Zeitbeschränkung in LFischG und LFischVO",
+      "quelle": "LFischG"
+    },
+    {
+      "thema": "Anzahl Ruten",
+      "text": "Das Landesrecht nennt keine Höchstzahl an Ruten. Der Erlaubnisschein nennt die zugelassenen Fanggeräte.",
+      "beleg": "keine Regelung in LFischG und LFischVO; § 38 Abs. 1 Nr. 5 LFischG",
+      "quelle": "LFischG"
+    },
+    {
+      "thema": "Setzkescher",
+      "text": "Das Landesrecht regelt Setzkescher nicht.",
+      "beleg": "keine Regelung in LFischG und LFischVO",
+      "quelle": ""
+    },
+    {
+      "thema": "Echolot und Futterboot",
+      "text": "Das Landesrecht regelt Echolote und Futterboote nicht. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "keine Regelung in LFischG und LFischVO",
+      "quelle": ""
+    },
+    {
+      "thema": "Köderfisch",
+      "text": "Lebende Köderfische dürfen nicht mitgeführt und nicht verwendet werden. Köderfische dürfen nur in dem Gewässer verwendet werden, aus dem sie stammen, oder in damit verbundenen Gewässern.",
+      "beleg": "§ 6 Abs. 1 und 2 LFischVO",
+      "quelle": "LFischVO"
+    },
+    {
+      "thema": "Besonderheiten",
+      "text": "Talsperren und Schifffahrtskanäle gelten als stehende Gewässer. Für Privatgewässer gelten nur wenige Vorschriften des Gesetzes. Wettfischen ist verboten.",
+      "beleg": "§ 1 Abs. 2, 4 und 5 und § 50 Abs. 2 LFischG",
+      "quelle": "LFischG"
+    }
+  ],
+  "fische": [
+    {
+      "art": "Karpfen",
+      "mindestmass": "35 cm",
+      "schonzeit": "keine",
+      "beleg": "§ 3 LFischVO; keine Schonzeit in § 1 und § 2 LFischVO",
+      "quelle": "LFischVO",
+      "hinweis": "Gemessen von der Kopfspitze bis zum Ende der Schwanzflosse."
+    },
+    {
+      "art": "Schleie",
+      "mindestmass": "25 cm",
+      "schonzeit": "keine",
+      "beleg": "§ 3 LFischVO; keine Schonzeit in § 1 und § 2 LFischVO",
+      "quelle": "LFischVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Hecht",
+      "mindestmass": "45 cm",
+      "schonzeit": "15. Februar bis 30. April",
+      "beleg": "§ 3 und § 2 Nr. 6 LFischVO",
+      "quelle": "LFischVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Zander",
+      "mindestmass": "40 cm",
+      "schonzeit": "1. April bis 31. Mai",
+      "beleg": "§ 3 und § 2 Nr. 4 LFischVO",
+      "quelle": "LFischVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Aal",
+      "mindestmass": "50 cm",
+      "schonzeit": "keine",
+      "beleg": "§ 3 LFischVO; § 2 Nr. 2 LFischVO",
+      "quelle": "LFischVO",
+      "hinweis": "Eine Schonzeit vom 1. Oktober bis 1. März gilt nur im Rheinhauptstrom, nicht in dessen Nebengewässern."
+    },
+    {
+      "art": "Wels",
+      "mindestmass": "keins",
+      "schonzeit": "keine",
+      "beleg": "keine Regelung in §§ 1 bis 3 LFischVO",
+      "quelle": "LFischVO",
+      "hinweis": ""
+    }
+  ],
+  "kurz": [
+    "Fischereischein plus bezahlte Fischereiabgabe nötig (10 Euro im Jahr)",
+    "Karpfen: Mindestmaß 35 cm, keine Schonzeit",
+    "Ruten und Nachtangeln: im Landesrecht nicht begrenzt – es gilt der Erlaubnisschein",
+    "Kinder von 10 bis 15 Jahren dürfen mit einem Scheininhaber ohne Schein angeln"
+  ],
+  "unsicher": [
+    "Ob eine Stirnlampe als künstliches Licht nach § 39 Abs. 1 LFischG gilt, sagt der Gesetzestext nicht.",
+    "Die Neufassung von § 31 LFischG gilt erst seit 01.07.2026. Frühere Auskünfte (zum Beispiel zu Jugendfischereischein, § 32a) sind überholt.",
+    "Verwaltungsvorschriften, Hegepläne und Bundesrecht (zum Beispiel Tierschutzgesetz) wurden nicht geprüft.",
+    "Gewässer- und Vereinsregeln im Erlaubnisschein (Ruten, Nacht, Setzkescher, Boote) sind nicht Teil dieser Prüfung."
+  ],
+  "freigegeben": true
+}

@@ -1,0 +1,115 @@
+{
+  "land": "Baden-Württemberg",
+  "geprueft_am": "2026-12-05",
+  "quellen": [
+    {
+      "kurz": "FischG",
+      "titel": "Fischereigesetz für Baden-Württemberg",
+      "url": "https://www.landesrecht-bw.de/perma?a=FischG_BW",
+      "fassung": "vom 14. November 1979 (GBl. 1979, 466, ber. 1980 S. 136), zuletzt geändert durch Artikel 1 des Gesetzes vom 15. Oktober 2024 (GBl. 2024 Nr. 85)"
+    },
+    {
+      "kurz": "LFischVO",
+      "titel": "Landesfischereiverordnung",
+      "url": "https://www.landesrecht-bw.de/perma?a=FischV_BW",
+      "fassung": "vom 3. April 1998 (GBl. 1998, 252); § 1 in der Fassung vom 18.01.2022, gültig ab 04.02.2022"
+    }
+  ],
+  "regeln": [
+    {
+      "thema": "Fischereischein",
+      "text": "Wer die Fischerei ausübt, braucht einen gültigen Fischereischein und muss ihn bei sich führen. Der Schein gilt nur mit Nachweis über die gezahlte Fischereiabgabe.",
+      "beleg": "§ 31 Abs. 1 FischG; § 36 FischG",
+      "quelle": "FischG"
+    },
+    {
+      "thema": "Ausnahmen vom Fischereischein",
+      "text": "Kinder ab 7 bis unter 16 Jahren können einen Jugendfischereischein bekommen. Sie dürfen nur unter Aufsicht eines mindestens 18-jährigen Scheininhabers angeln. Wer sich höchstens einen Monat in Deutschland aufhält, braucht keinen Sachkundenachweis. Dafür gibt es den Jahresfischereischein.",
+      "beleg": "§ 32 Abs. 1 und 2 FischG; § 14 Abs. 3 Nr. 3 LFischVO; § 31 Abs. 6 FischG",
+      "quelle": "FischG"
+    },
+    {
+      "thema": "Anzahl Ruten",
+      "text": "Jeder Angler darf gleichzeitig höchstens mit 2 Angelgeräten fischen. Ein Angelgerät darf höchstens 3 Angelhaken haben. Die Geräte müssen ständig beaufsichtigt werden.",
+      "beleg": "§ 3 Abs. 1 LFischVO",
+      "quelle": "LFischVO"
+    },
+    {
+      "thema": "Köderfisch",
+      "text": "Das Fischen mit lebendem Köderfisch ist unzulässig, wenn es dem Tierschutzgesetz widerspricht. Wo es erlaubt ist, werden Köderfische nur am Maul oder am Rücken angehängt.",
+      "beleg": "§ 3 Abs. 3 LFischVO",
+      "quelle": "LFischVO"
+    },
+    {
+      "thema": "Besonderheiten",
+      "text": "Auf dem Bodensee gilt eine eigene Verordnung (Bodensee-Fischereiverordnung). Auf Gewässer bis 0,25 ha ohne Verbindung zu anderen Gewässern und mit nur einem Fischereirecht ist vom Gesetz nur § 31 (Fischereischein) anwendbar.",
+      "beleg": "§ 1 Abs. 2 FischG",
+      "quelle": "FischG"
+    }
+  ],
+  "fische": [
+    {
+      "art": "Karpfen",
+      "mindestmass": "35 cm",
+      "schonzeit": "keine",
+      "beleg": "§ 1 Abs. 1 LFischVO",
+      "quelle": "LFischVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Schleie",
+      "mindestmass": "25 cm",
+      "schonzeit": "15. Mai bis 30. Juni",
+      "beleg": "§ 1 Abs. 1 LFischVO",
+      "quelle": "LFischVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Hecht",
+      "mindestmass": "50 cm",
+      "schonzeit": "15. Februar bis 15. Mai",
+      "beleg": "§ 1 Abs. 1 LFischVO",
+      "quelle": "LFischVO",
+      "hinweis": "Im Main gilt 1. Februar bis 30. April."
+    },
+    {
+      "art": "Zander",
+      "mindestmass": "45 cm",
+      "schonzeit": "1. April bis 15. Mai",
+      "beleg": "§ 1 Abs. 1 LFischVO",
+      "quelle": "LFischVO",
+      "hinweis": "Im Main gilt 1. Februar bis 30. April und 50 cm."
+    },
+    {
+      "art": "Aal",
+      "mindestmass": "50 cm",
+      "schonzeit": "15. September bis 1. März",
+      "beleg": "§ 1 Abs. 1 LFischVO",
+      "quelle": "LFischVO",
+      "hinweis": "Gilt nur im Rhein und seinem Gewässersystem. Für andere Gewässersysteme steht keine Regelung in der Tabelle."
+    },
+    {
+      "art": "Wels",
+      "mindestmass": "keins",
+      "schonzeit": "keine",
+      "beleg": "§ 1 Abs. 1 LFischVO (Wels nicht aufgeführt)",
+      "quelle": "LFischVO",
+      "hinweis": ""
+    }
+  ],
+  "kurz": [
+    "Fischereischein und Nachweis der Fischereiabgabe: Pflicht (Jugendfischereischein ab 7 Jahren).",
+    "Karpfen: Mindestmaß 35 cm, keine Schonzeit.",
+    "Höchstens 2 Angelgeräte gleichzeitig, jedes mit höchstens 3 Haken.",
+    "Lebender Köderfisch: nur wo das Tierschutzgesetz es zulässt."
+  ],
+  "unsicher": [
+    "Nachtangeln, Setzkescher, Echolot und Futterboot: Nicht geprüft. Gelesen wurden FischG §§ 1, 13-21a (nur Stichwortsuche), 31-47 und LFischVO §§ 1-3, 8, 12, 14, 20c. Dort steht dazu nichts; die übrigen Paragrafen (z. B. LFischVO §§ 4-7, 9-11, 13) wurden nicht gelesen, weil das Landesrechtsportal von hier nicht mehr erreichbar war.",
+    "§ 38 Abs. 1 FischG verbietet den Fischfang mit künstlichem Licht. Ob das Stirnlampen oder Leuchtposen betrifft, ist aus dem Wortlaut allein nicht klar.",
+    "Bodensee-Fischereiverordnung: Gibt es laut Verweis auf der Seite des Regierungspräsidiums Tübingen (BodSeeFischV BW). Inhalt nicht gelesen.",
+    "Aal: Die Tabelle nennt nur den Rhein mit Gewässersystem. Für die Donau steht dort nichts, aber § 2 LFischVO (Anlandepflicht) nicht ausgewertet.",
+    "§ 1 Abs. 5 LFischVO: Die Fischereibehörde kann Schonzeiten und Mindestmaße durch befristete Allgemeinverfügung erweitern. Solche Verfügungen wurden nicht geprüft.",
+    "Fischereiabgabe: § 12 LFischVO nennt 12 Euro je Kalenderjahr (Höhe nicht in die Seite übernommen).",
+    "Graskarpfen: In § 1 LFischVO nicht aufgeführt, keine Regelung."
+  ]
+}

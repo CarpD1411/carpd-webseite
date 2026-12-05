@@ -1,0 +1,130 @@
+{
+  "land": "Sachsen",
+  "geprueft_am": "2026-12-05",
+  "quellen": [
+    {
+      "kurz": "SächsFischG",
+      "titel": "Sächsisches Fischereigesetz (Fischereigesetz für den Freistaat Sachsen)",
+      "url": "https://www.revosax.sachsen.de/vorschrift/9553-Saechsisches-Fischereigesetz",
+      "fassung": "vom 9. Juli 2007 (SächsGVBl. S. 310), zuletzt geändert durch Gesetz vom 29. April 2012 (SächsGVBl. S. 254); REVOSax-Fassung gültig ab 26. Mai 2012, Abruf am 5. Dezember 2026"
+    },
+    {
+      "kurz": "SächsFischVO",
+      "titel": "Sächsische Fischereiverordnung",
+      "url": "https://www.revosax.sachsen.de/vorschrift/19620",
+      "fassung": "vom 22. April 2022 (SächsGVBl. S. 318), zuletzt geändert durch Artikel 15 der Verordnung vom 4. November 2026 (SächsGVBl. S. 379); Fassung gültig ab 21. November 2026"
+    }
+  ],
+  "regeln": [
+    {
+      "thema": "Fischereischein",
+      "text": "Wer angelt, braucht einen gültigen Fischereischein und muss ihn mitführen. Voraussetzung ist die Fischereiprüfung. Mindestalter für den Schein: 14 Jahre. Dazu kommt ein Erlaubnisschein des Gewässerbewirtschafters.",
+      "beleg": "§ 20 Abs. 1, § 21 Abs. 1 und 2, § 19 Abs. 1 SächsFischG",
+      "quelle": "SächsFischG"
+    },
+    {
+      "thema": "Ausnahmen vom Fischereischein",
+      "text": "Jugendfischereischein ohne Prüfung ab 9 Jahren bis zum 16. Geburtstag. Gastfischereischein ohne Prüfung für Personen mit Hauptwohnsitz außerhalb des Grundgesetz-Geltungsbereichs. An bewirtschafteten Anlagen ist unter Aufsicht und nach Unterweisung der Betreiber Angeln ohne Schein möglich.",
+      "beleg": "§ 22 Abs. 1 und 3, § 3 Abs. 3 SächsFischG; § 5 SächsFischVO",
+      "quelle": "SächsFischG"
+    },
+    {
+      "thema": "Nachtangeln",
+      "text": "Das Landesrecht verbietet Nachtangeln nicht. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "keine Regelung in SächsFischG und SächsFischVO",
+      "quelle": ""
+    },
+    {
+      "thema": "Anzahl Ruten",
+      "text": "Höchstens 2 Handangeln gleichzeitig. Jede Handangel darf nur eine Anbissstelle haben (Haken oder System aus höchstens 3 Haken). Handangeln müssen ständig beaufsichtigt werden. Elektronische Bissanzeiger ersetzen die Aufsicht nicht.",
+      "beleg": "§ 4 Abs. 1 bis 4, § 1 Nr. 1 SächsFischVO",
+      "quelle": "SächsFischVO"
+    },
+    {
+      "thema": "Setzkescher",
+      "text": "Setzkescher sind für die Hälterung erlaubt. Sie dürfen den Gesundheitszustand der Fische nicht vermeidbar beeinträchtigen. Die Sauerstoffversorgung muss ausreichen. Die Hälterung ist auf das erforderliche Maß zu beschränken.",
+      "beleg": "§ 16 SächsFischVO",
+      "quelle": "SächsFischVO"
+    },
+    {
+      "thema": "Echolot und Futterboot",
+      "text": "Das Landesrecht regelt Echolot und Futterboot nicht. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "keine Regelung in SächsFischG und SächsFischVO",
+      "quelle": ""
+    },
+    {
+      "thema": "Köderfisch",
+      "text": "Köderfische müssen vor dem Anbringen am Haken waidgerecht getötet werden. Sie dürfen nur in dem Gewässer verwendet werden, in dem sie gefangen wurden. Vom 1. Februar bis 30. April ist kein Köder erlaubt, der Raubfische fängt.",
+      "beleg": "§ 6 Abs. 1, § 12 Abs. 3, § 4 Abs. 5 SächsFischVO",
+      "quelle": "SächsFischVO"
+    },
+    {
+      "thema": "Besonderheiten",
+      "text": "Schleppangeln braucht eine Genehmigung der Fischereibehörde. Abstand zu Netzen, Reusen und ständigen Fischereivorrichtungen: mindestens 50 Meter. Kleinteiche, in denen die Fische nicht herrenlos sind, fallen nicht unter das Fischereigesetz.",
+      "beleg": "§ 4 Abs. 4 und 6 SächsFischVO; § 2 Abs. 2 und § 4 Nr. 13 SächsFischG",
+      "quelle": "SächsFischVO"
+    }
+  ],
+  "fische": [
+    {
+      "art": "Karpfen",
+      "mindestmass": "40 cm",
+      "schonzeit": "keine",
+      "beleg": "Anlage (zu § 2 Abs. 1) Nr. 21 SächsFischVO",
+      "quelle": "SächsFischVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Schleie",
+      "mindestmass": "25 cm",
+      "schonzeit": "keine",
+      "beleg": "Anlage (zu § 2 Abs. 1) Nr. 34 SächsFischVO",
+      "quelle": "SächsFischVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Hecht",
+      "mindestmass": "50 cm",
+      "schonzeit": "1. Februar bis 30. April",
+      "beleg": "Anlage (zu § 2 Abs. 1) Nr. 19 SächsFischVO",
+      "quelle": "SächsFischVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Zander",
+      "mindestmass": "50 cm",
+      "schonzeit": "1. Februar bis 31. Mai",
+      "beleg": "Anlage (zu § 2 Abs. 1) Nr. 44 SächsFischVO",
+      "quelle": "SächsFischVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Aal",
+      "mindestmass": "50 cm",
+      "schonzeit": "keine",
+      "beleg": "Anlage (zu § 2 Abs. 1) Nr. 1 SächsFischVO",
+      "quelle": "SächsFischVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Wels",
+      "mindestmass": "keins",
+      "schonzeit": "keine",
+      "beleg": "Wels steht nicht in der Anlage zu § 2 Abs. 1 SächsFischVO",
+      "quelle": "SächsFischVO",
+      "hinweis": ""
+    }
+  ],
+  "kurz": [
+    "Fischereischein mit Prüfung nötig; Jugendfischereischein ab 9 Jahren",
+    "Karpfen: Mindestmaß 40 cm, keine Schonzeit",
+    "Höchstens 2 Ruten (Handangeln), je Rute nur eine Anbissstelle",
+    "Nachtangeln im Landesrecht nicht verboten; Bissanzeiger ersetzen keine Aufsicht"
+  ],
+  "unsicher": [
+    "Die Anlage der SächsFischVO nennt weder Wels noch Graskarpfen. Hier steht deshalb 'keins'. Der Erlaubnisschein kann strengere Regeln enthalten.",
+    "Eine eigene Fischereiabgabe für Angler wurde im SächsFischG nicht gefunden (§ 34 nennt nur Mittel der Fischereiabgabe zum Stand 30. Juni 2012). Gebühren und Abgaben nicht weiter geprüft.",
+    "Schutzgebiete, Schonbezirke und gewässerspezifische Regeln (Hegepläne, Allgemeinverfügungen nach § 2 SächsFischVO) wurden nicht geprüft."
+  ],
+  "freigegeben": true
+}

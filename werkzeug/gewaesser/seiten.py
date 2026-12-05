@@ -17,7 +17,7 @@ DATEN = os.path.expanduser('~/CarpD-Gewaesserdaten/seiten')
 WEB = os.path.expanduser('~/CarpD-Webseite')
 ZIEL = os.path.join(WEB, 'gewaesser')
 VORLAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vorlage')
-DATEIEN = ('see.css', 'see.js', 'suncalc.js', 'aufruf.js')
+DATEIEN = ('see.css', 'see.js', 'suncalc.js', 'aufruf.js', 'suche.js', 'suche.css')
 DOMAIN = 'https://carpd.de'
 BEISPIELE = ['r2334933', 'r1348735', 'r387679']   # Max-Eyth-See, Großer Brombachsee, Pleidelsheimer Baggersee
 
@@ -292,6 +292,37 @@ def knopf(klasse):
             f'data-nach-start-link="{NACH_START_LINK}">{e(AUFRUF_TEXT)}</a>')
 
 
+# Suchfeld: auf der Gewässer-Übersicht und (von Hand eingefügt, gleicher Aufbau) auf der Startseite index.html.
+# Die Suche läuft im Browser über /gewaesser/suche.json (siehe vorlage/suche.js) – nichts geht an fremde Dienste.
+SUCHE_ABSCHNITT = '''    <section class="suche-abschnitt">
+      <div class="breite schmal">
+        <form class="see-suche" role="search" action="/gewaesser/" data-suche>
+          <label for="see-suche-feld">Finde deinen See</label>
+          <div class="feld-rahmen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+            <input id="see-suche-feld" type="search" name="see" placeholder="z. B. Steinhuder Meer oder Stuttgart" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-describedby="see-suche-status">
+          </div>
+          <p class="suche-status" id="see-suche-status" aria-live="polite"></p>
+          <ul class="treffer" aria-label="Gefundene Seen"></ul>
+        </form>
+      </div>
+    </section>
+'''
+
+LAND_KUERZEL = {'Baden-Württemberg': 'BW', 'Bayern': 'BY', 'Berlin': 'BE', 'Brandenburg': 'BB', 'Bremen': 'HB', 'Hamburg': 'HH',
+                'Hessen': 'HE', 'Mecklenburg-Vorpommern': 'MV', 'Niedersachsen': 'NI', 'Nordrhein-Westfalen': 'NW',
+                'Rheinland-Pfalz': 'RP', 'Saarland': 'SL', 'Sachsen': 'SN', 'Sachsen-Anhalt': 'ST', 'Schleswig-Holstein': 'SH',
+                'Thüringen': 'TH'}
+
+
+def suche_schreiben(auswahl):
+    """/gewaesser/suche.json: [Name, Adresse, Ort, Land-Kürzel, Hektar] für jeden veröffentlichten See, größte zuerst."""
+    liste = [[anzeige(s), s['slug'], re.sub(r'\s*\(([^)]*)\)', r'/\1', ort_von(s) or s['kreis']),   # „Waren (Müritz)“ → „Waren/Müritz“
+              LAND_KUERZEL.get(s['bundesland'], ''), round(s['ha'], 1)]
+             for s in sorted(auswahl, key=lambda s: -s['ha'])]
+    schreiben(os.path.join(ZIEL, 'suche.json'), json.dumps(liste, ensure_ascii=False, separators=(',', ':')))
+
+
 MEHR_KASTEN = f'''    <section class="mehr" id="mehr">
       <div class="breite schmal">
         <div class="aufruf">
@@ -330,8 +361,10 @@ def brotkrumen(pfad_teile):
     return html_teile, ld
 
 
-def rahmen(titel, beschreibung, url, ld, hauptteil, og_titel, see_seite):
+def rahmen(titel, beschreibung, url, ld, hauptteil, og_titel, see_seite, mit_suche=False):
     skript_see = '\n  <script type="module" src="/gewaesser/see.js"></script>' if see_seite else ''
+    skript_see += '\n  <script src="/gewaesser/suche.js" defer></script>' if mit_suche else ''
+    css_suche = '\n  <link rel="stylesheet" href="/gewaesser/suche.css">' if mit_suche else ''
     return f'''<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -351,7 +384,7 @@ def rahmen(titel, beschreibung, url, ld, hauptteil, og_titel, see_seite):
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/seite.css">
-  <link rel="stylesheet" href="/gewaesser/see.css">
+  <link rel="stylesheet" href="/gewaesser/see.css">{css_suche}
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -382,6 +415,115 @@ def rahmen(titel, beschreibung, url, ld, hauptteil, og_titel, see_seite):
   <script src="/zaehler.js" defer></script>
 </body>
 </html>
+'''
+
+
+# ---------- Fischereirecht der Bundesländer ----------
+# Daten: werkzeug/gewaesser/regeln/<land>.json (aus den Gesetzestexten gesammelt, mit Paragraf und Quelle).
+# Gezeigt wird ein Land erst, wenn die Datei "freigegeben": true hat – das setze ich erst nach eigener Prüfung.
+
+REGELN_ORDNER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'regeln')
+# Nie etwas, das nach „Fisch wieder freilassen“ klingt (Catch & Release ist in Deutschland heikel)
+NICHT_SCHREIBEN = re.compile(r'zur[üu]ck\s*(zu)?setz|zur[üu]ckgesetzt|zur[üu]ck ins wasser|catch|release|freilass|wieder einsetz', re.I)
+_regeln = {}
+
+
+def regeln_fehler(d):
+    fehler = []
+    quellen_kurz = {q.get('kurz') for q in d.get('quellen', [])}
+    if not d.get('quellen') or not all(q.get('url', '').startswith('https://') for q in d['quellen']):
+        fehler.append('Quellen fehlen oder ohne https-Adresse')
+    texte = list(d.get('kurz', [])) + [r.get('text', '') for r in d.get('regeln', [])] + \
+        [' '.join(str(f.get(k, '')) for k in ('mindestmass', 'schonzeit', 'hinweis')) for f in d.get('fische', [])]
+    fehler += [f'verbotene Formulierung: „{t[:60]}“' for t in texte if NICHT_SCHREIBEN.search(t)]
+    fehler += [f'Quelle „{r["quelle"]}“ nicht in quellen' for r in d.get('regeln', []) + d.get('fische', [])
+               if r.get('quelle') and r['quelle'] not in quellen_kurz]
+    fehler += [f'Kurzpunkt zu lang: „{k[:40]}…“' for k in d.get('kurz', []) if len(k) > 100]
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d.get('geprueft_am', '')):
+        fehler.append('geprueft_am fehlt')
+    return fehler
+
+
+def regeln_von(land):
+    """Geprüftes Fischereirecht eines Bundeslands – oder None (noch nicht da oder noch nicht freigegeben)."""
+    if land not in _regeln:
+        pfad = os.path.join(REGELN_ORDNER, slug_einfach(land) + '.json')
+        d = json.load(open(pfad)) if os.path.exists(pfad) else None
+        if d and d.get('freigegeben') is True:
+            fehler = regeln_fehler(d)
+            if fehler:
+                sys.exit(f'Fischereirecht {land}: ' + ' · '.join(fehler))
+        else:
+            d = None
+        _regeln[land] = d
+    return _regeln[land]
+
+
+def datum_de(iso):
+    j, m, t = iso.split('-')
+    return f'{t}.{m}.{j}'
+
+
+def recht_kurz(land, see_seite=True):
+    """Kasten auf Seen- und Landkreis-Seiten: die wichtigsten Punkte und der Weg zu allen Regeln."""
+    d = regeln_von(land)
+    if not d:
+        return ''
+    punkte = '\n'.join(f'          <li>{e(p)}</li>' for p in d['kurz'])
+    wo = 'an diesem See' if see_seite else 'an einem See'
+    return f'''
+    <section class="recht">
+      <div class="breite schmal">
+        <h2>Fischereirecht {e(in_land(land))}</h2>
+        <ul class="paragraf">
+{punkte}
+        </ul>
+        <p class="klein">Landesrecht, geprüft am {datum_de(d['geprueft_am'])}, ohne Gewähr. Was {wo} gilt, steht in deinem Erlaubnisschein – Verein oder Pächter können strengere Regeln haben.</p>
+        <p class="recht-link"><a href="{e(url_land(land))}#fischereirecht">Alle Regeln, Schonzeiten und Mindestmaße {e(in_land(land))}</a></p>
+      </div>
+    </section>
+'''
+
+
+def recht_voll(land):
+    """Abschnitt auf der Bundesland-Seite: Tabelle mit Mindestmaßen/Schonzeiten, alle Regeln mit Paragraf, Quellen."""
+    d = regeln_von(land)
+    if not d:
+        return ''
+    zeilen = '\n'.join(f'              <tr><th scope="row">{e(f["art"])}</th><td>{e(f["mindestmass"])}</td><td>{e(f["schonzeit"])}</td></tr>'
+                       for f in d['fische'])
+    hinweise = ''.join(f'\n          <li><b>{e(f["art"])}:</b> {e(f["hinweis"])}</li>' for f in d['fische'] if f.get('hinweis'))
+    hinweise_html = f'\n        <ul class="hinweise klein">{hinweise}\n        </ul>' if hinweise else ''
+    # „keine Regelung in …“ zeigt die Tabelle schon mit „keins/keine“ – unter der Tabelle nur echte Fundstellen
+    belege = list(dict.fromkeys(f['beleg'] for f in d['fische']
+                                if f.get('beleg') and not f['beleg'].lower().startswith('keine')))
+    grundlage = f'\n        <p class="klein">Grundlage: {e(", ".join(belege))}</p>' if belege else ''
+    regeln_html = '\n'.join(
+        f'          <div><dt>{e(r["thema"])}</dt><dd>{e(r["text"])}'
+        + (f' <span class="klein">({e(r["beleg"])})</span>' if r.get('beleg') else '') + '</dd></div>' for r in d['regeln'])
+    quellen_html = '; '.join(f'<a href="{e(q["url"])}" rel="nofollow">{e(q["titel"])}</a>' + (f' ({e(q["kurz"])})' if q.get('kurz') else '')
+                             for q in d['quellen'])
+    return f'''
+    <section class="recht" id="fischereirecht">
+      <div class="breite schmal">
+        <h2>Fischereirecht {e(in_land(land))}</h2>
+        <p class="neben">So regelt das Landesrecht das Angeln {e(in_land(land))}. Was an einem See gilt, steht in deinem Erlaubnisschein – Verein oder Pächter können strengere Regeln haben.</p>
+        <h3>Mindestmaße und Schonzeiten</h3>
+        <div class="fischtabelle-rahmen">
+          <table class="fischtabelle">
+            <thead><tr><th scope="col">Fisch</th><th scope="col">Mindestmaß</th><th scope="col">Schonzeit</th></tr></thead>
+            <tbody>
+{zeilen}
+            </tbody>
+          </table>
+        </div>{hinweise_html}{grundlage}
+        <h3>Weitere Regeln</h3>
+        <dl class="steckbrief regeln">
+{regeln_html}
+        </dl>
+        <p class="klein">Quellen: {quellen_html}. Geprüft am {datum_de(d['geprueft_am'])}. Angaben ohne Gewähr – maßgeblich sind der aktuelle Gesetzestext und dein Erlaubnisschein.</p>
+      </div>
+    </section>
 '''
 
 
@@ -543,7 +685,7 @@ def seite(s, wd, nach_slug, online, teil_von=None, mehrdeutig=frozenset()):
         </dl>
       </div>
     </section>
-
+{recht_kurz(land)}
     <section class="statistik">
       <div class="breite schmal">
         <h2>Fangstatistik aus CarpD</h2>
@@ -587,7 +729,7 @@ def see_eintrag(s, mit_land=False):
     return anzeige(s), url_see(s), f"{wo}, {hektar(s['ha'])}"
 
 
-def uebersicht(titel, beschreibung, pfad_teile, h1, einleitung, abschnitte):
+def uebersicht(titel, beschreibung, pfad_teile, h1, einleitung, abschnitte, zusatz='', suche=False):
     url = DOMAIN + pfad_teile[-1][1]
     pfad_html, pfad_ld = brotkrumen(pfad_teile)
     ld = {'@context': 'https://schema.org', '@graph': [
@@ -604,13 +746,13 @@ def uebersicht(titel, beschreibung, pfad_teile, h1, einleitung, abschnitte):
         <p>{e(einleitung)}</p>
       </div>
     </div>
-
-{''.join(abschnitt(u, ein) for u, ein in abschnitte if ein)}
+{SUCHE_ABSCHNITT if suche else ''}
+{''.join(abschnitt(u, ein) for u, ein in abschnitte if ein)}{zusatz}
 {MEHR_KASTEN}
 
 {quellen(mit_wetter=False)}
   </main>'''
-    return rahmen(titel, beschreibung, url, ld, hauptteil, h1, False)
+    return rahmen(titel, beschreibung, url, ld, hauptteil, h1, False, suche)
 
 
 def kreis_sortierung(kreis):
@@ -640,7 +782,7 @@ def uebersichten_bauen(auswahl, alle):
         f'Für {zahl(n)} Seen zeigen wir, wie Luftdruck, Wind und Mond gerade stehen, dazu den Beißindex für Karpfen und einen '
         f'Steckbrief mit Größe, Ufer und Seen in der Nähe. Kostenlos und ohne Anmeldung. Wähle dein Bundesland oder einen der großen Seen.'
         + (spaeter if n < sum(gesamt_land.values()) else ''),
-        [('Bundesländer', laender), ('Die größten Seen', [see_eintrag(s, True) for s in gross(auswahl, 15)])]))
+        [('Bundesländer', laender), ('Die größten Seen', [see_eintrag(s, True) for s in gross(auswahl, 15)])], suche=True))
     adressen.append('/gewaesser/')
 
     # Bundesländer
@@ -663,8 +805,10 @@ def uebersichten_bauen(auswahl, alle):
             + (' Nach Landkreis sortiert.' if kreise else ''),
             [('Gewässer', '/gewaesser/'), (land, url_land(land))], f'Karpfenangeln {in_land(land)}',
             f'{anzahl_seen(len(seen))} {in_land(land)} mit Live-Wetter, Luftdruck-Trend und Beißindex für Karpfen. '
-            + ('Wähle deinen Landkreis oder einen der größten Seen.' if kreise else 'Sortiert nach Größe.') + mehr_kommt,
-            abschnitte))
+            + ('Wähle deinen Landkreis oder einen der größten Seen.' if kreise else 'Sortiert nach Größe.')
+            + (' Weiter unten: Schonzeiten, Mindestmaße und die wichtigsten Regeln aus dem Fischereigesetz.' if regeln_von(land) else '')
+            + mehr_kommt,
+            abschnitte, recht_voll(land)))
         adressen.append(url_land(land))
 
         # Landkreise
@@ -676,7 +820,7 @@ def uebersichten_bauen(auswahl, alle):
                 [('Gewässer', '/gewaesser/'), (land, url_land(land)), (kreis, url_kreis(kreis))], f'Karpfenangeln {im_kreis(kreis)}',
                 f'{anzahl_seen(len(kseen))} {im_kreis(kreis)} ({land}), sortiert nach Größe. Für jeden See siehst du Live-Wetter, '
                 f'Luftdruck-Trend und Beißindex für Karpfen.' + mehr_kommt,
-                [(f'Seen {im_kreis(kreis)}', [see_eintrag(s) for s in gross(kseen, 1000)])]))
+                [(f'Seen {im_kreis(kreis)}', [see_eintrag(s) for s in gross(kseen, 1000)])], recht_kurz(land, see_seite=False)))
             adressen.append(url_kreis(kreis))
     return adressen
 
@@ -724,6 +868,7 @@ if __name__ == '__main__':
             schreiben(os.path.join(ZIEL, s['slug'], 'index.html'), seite(s, wd, nach_slug, online, teil_von, mehrdeutig))
         hubs = uebersichten_bauen(auswahl, [s for s in seen if s['slug'] not in teil_von])
         sitemap_schreiben(hubs + [url_see(s) for s in sorted(auswahl, key=lambda s: s['slug'])])
+        suche_schreiben(auswahl)
         print(f'Welle bis {bis}: {len(auswahl)} Seen, {len(hubs)} Übersichtsseiten, Sitemap mit {len(hubs) + len(auswahl)} Adressen')
     else:
         wahl = set(sys.argv[1:] or BEISPIELE)

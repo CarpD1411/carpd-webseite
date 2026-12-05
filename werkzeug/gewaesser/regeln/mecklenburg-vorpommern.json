@@ -1,0 +1,138 @@
+{
+  "land": "Mecklenburg-Vorpommern",
+  "geprueft_am": "2026-12-05",
+  "quellen": [
+    {
+      "kurz": "LFischG M-V",
+      "titel": "Fischereigesetz für das Land Mecklenburg-Vorpommern (Landesfischereigesetz)",
+      "url": "https://www.lallf.de/fileadmin/media/PDF/fischer/3_Gesetze/MV_2005_LFischG_2026.pdf",
+      "fassung": "vom 13. April 2005 (GVOBl. M-V S. 153), zuletzt geändert durch Gesetz vom 8. Juli 2026 (GVOBl. M-V S. 719); Arbeitskopie des Landesamts für Landwirtschaft, Lebensmittelsicherheit und Fischerei (LALLF)"
+    },
+    {
+      "kurz": "BiFVO M-V",
+      "titel": "Verordnung zur Ausübung der Fischerei in den Binnengewässern (Binnenfischereiverordnung)",
+      "url": "https://www.lallf.de/fileadmin/media/PDF/fischer/3_Gesetze/MV_2005_BiFO_kdf2011.pdf",
+      "fassung": "vom 15. August 2005 (GVOBl. M-V S. 423), zuletzt geändert am 27. Januar 2011 (GVOBl. M-V S. 59); konsolidierte Fassung des LALLF"
+    },
+    {
+      "kurz": "FSchVO M-V",
+      "titel": "Verordnung über die Erteilung der Fischereischeine und Erhebung der Fischereiabgabe (Fischereischeinverordnung)",
+      "url": "https://www.lallf.de/fileadmin/media/PDF/fischer/3_Gesetze/MV_2018_FSchVO_2025_Arbeitskopie.pdf",
+      "fassung": "vom 2. Dezember 2018 (GVOBl. M-V S. 425), zuletzt geändert am 24. Juli 2025 (GVOBl. M-V S. 478); Arbeitskopie des LALLF"
+    }
+  ],
+  "regeln": [
+    {
+      "thema": "Fischereischein",
+      "text": "Wer angelt und mindestens 14 Jahre alt ist, braucht einen Fischereischein. Voraussetzung ist die Fischereischeinprüfung. Außerdem sind eine Fischereierlaubnis und die Fischereiabgabe (10 Euro je Kalenderjahr) nötig.",
+      "beleg": "§ 7 Abs. 1 und 3, § 6, § 9 Abs. 1 LFischG M-V; § 3 Abs. 1 FSchVO M-V",
+      "quelle": "LFischG M-V"
+    },
+    {
+      "thema": "Ausnahmen vom Fischereischein",
+      "text": "Es gibt einen zeitlich befristeten Fischereischein (Touristenfischereischein) ohne Prüfung. Er gilt bis zu 28 Tage und kostet 24 Euro inklusive Fischereiabgabe. Mit schwerer Behinderung oder Attest entfällt die Scheinpflicht unter Aufsicht einer volljährigen Person mit Schein. Scheine anderer Bundesländer gelten bei Hauptwohnsitz außerhalb von Mecklenburg-Vorpommern.",
+      "beleg": "§ 10 Nr. 2, § 7 Abs. 7 und 8 LFischG M-V; § 1 Abs. 3, § 3 Abs. 3 FSchVO M-V",
+      "quelle": "FSchVO M-V"
+    },
+    {
+      "thema": "Nachtangeln",
+      "text": "Das Landesrecht verbietet Nachtangeln nicht. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "keine Regelung in LFischG M-V und BiFVO M-V",
+      "quelle": ""
+    },
+    {
+      "thema": "Anzahl Ruten",
+      "text": "Das Landesrecht nennt keine Höchstzahl von Handangeln. Die Fischerei ist grundsätzlich nur mit der Handangel oder der Köderfischsenke erlaubt. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "§ 11 Abs. 1 LFischG M-V; keine Mengenregel in BiFVO M-V",
+      "quelle": "LFischG M-V"
+    },
+    {
+      "thema": "Setzkescher",
+      "text": "Das Landesrecht regelt den Setzkescher nicht. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "keine Regelung in LFischG M-V und BiFVO M-V",
+      "quelle": ""
+    },
+    {
+      "thema": "Echolot und Futterboot",
+      "text": "Das Landesrecht regelt Echolot und Futterboot nicht. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "keine Regelung in LFischG M-V und BiFVO M-V",
+      "quelle": ""
+    },
+    {
+      "thema": "Köderfisch",
+      "text": "Lebende Köderfische sind verboten. Die obere Fischereibehörde kann Ausnahmen für die berufsmäßige Fischerei zulassen.",
+      "beleg": "§ 12 Abs. 2 Satz 1 Nr. 2 und Satz 3 LFischG M-V",
+      "quelle": "LFischG M-V"
+    },
+    {
+      "thema": "Besonderheiten",
+      "text": "Wettfischveranstaltungen sind verboten. Die Binnenfischereiverordnung gilt für Binnengewässer. Küstengewässer (Ostsee, Bodden, Haffe und einzelne Wasserlauf-Strecken) fallen unter die Küstenfischereiverordnung. Schonbezirke und Naturschutzgebiete können eigene Regeln haben.",
+      "beleg": "§ 12 Abs. 2 Satz 1 Nr. 1, § 1 Abs. 2, § 13, § 18 LFischG M-V; § 1 BiFVO M-V",
+      "quelle": "LFischG M-V"
+    }
+  ],
+  "fische": [
+    {
+      "art": "Karpfen",
+      "mindestmass": "40 cm",
+      "schonzeit": "keine",
+      "beleg": "§ 4 Nr. 7 BiFVO M-V; § 5 nennt keine Schonzeit",
+      "quelle": "BiFVO M-V",
+      "hinweis": "Gilt für Binnengewässer."
+    },
+    {
+      "art": "Schleie",
+      "mindestmass": "25 cm",
+      "schonzeit": "keine",
+      "beleg": "§ 4 Nr. 13 BiFVO M-V; § 5 nennt keine Schonzeit",
+      "quelle": "BiFVO M-V",
+      "hinweis": "Gilt für Binnengewässer."
+    },
+    {
+      "art": "Hecht",
+      "mindestmass": "45 cm",
+      "schonzeit": "keine",
+      "beleg": "§ 4 Nr. 6 BiFVO M-V; § 5 nennt keine Schonzeit",
+      "quelle": "BiFVO M-V",
+      "hinweis": "Gilt für Binnengewässer."
+    },
+    {
+      "art": "Zander",
+      "mindestmass": "45 cm",
+      "schonzeit": "keine",
+      "beleg": "§ 4 Nr. 16 BiFVO M-V; § 5 nennt keine Schonzeit",
+      "quelle": "BiFVO M-V",
+      "hinweis": "Gilt für Binnengewässer."
+    },
+    {
+      "art": "Aal",
+      "mindestmass": "50 cm",
+      "schonzeit": "1. Dezember bis 28. Februar",
+      "beleg": "§ 4 Nr. 1, § 5 Nr. 1 BiFVO M-V",
+      "quelle": "BiFVO M-V",
+      "hinweis": "Gilt für Binnengewässer."
+    },
+    {
+      "art": "Wels",
+      "mindestmass": "70 cm",
+      "schonzeit": "1. Mai bis 30. Juni",
+      "beleg": "§ 4 Nr. 15, § 5 Nr. 14 BiFVO M-V",
+      "quelle": "BiFVO M-V",
+      "hinweis": "Gilt für Binnengewässer."
+    }
+  ],
+  "kurz": [
+    "Fischereischein mit Prüfung ab 14 Jahren; Touristenschein ohne Prüfung bis 28 Tage",
+    "Karpfen: Mindestmaß 40 cm, keine Schonzeit (Binnengewässer)",
+    "Nachtangeln und Anzahl Ruten: im Landesrecht nicht geregelt",
+    "Lebende Köderfische sind verboten; Wettfischen ist verboten"
+  ],
+  "unsicher": [
+    "Die drei Texte stammen als Arbeitskopien bzw. konsolidierte Fassungen vom Landesamt LALLF (lallf.de), nicht aus dem Portal landesrecht-mv.de. Dieses war am 5. Dezember 2026 nicht erreichbar. Ein Abgleich mit dem Gesetz- und Verordnungsblatt fehlt.",
+    "Die Binnenfischereiverordnung liegt nur in der Fassung mit Stand 27. Januar 2011 vor. Ob sie seither geändert wurde (z. B. durch das Bürokratieentlastungsgesetz vom 8. Juli 2026), wurde nicht geprüft. Der Verweis in § 1 BiFVO auf 'Binnengewässer nach § 1 Abs. 3 LFischG' passt nicht mehr zur heutigen Nummerierung des Gesetzes.",
+    "Die Küstenfischereiverordnung (Küstengewässer, Bodden, Haffe) wurde nicht geprüft. Dort können andere Mindestmaße und Schonzeiten gelten.",
+    "Begriff 'Touristenfischereischein': Das Gesetz spricht vom 'zeitlich befristeten Fischereischein' (§ 10 Nr. 2 LFischG M-V, § 1 Abs. 3 FSchVO M-V). Die Beschreibung 'Touristenfischereischein' stammt von der LALLF-Webseite.",
+    "Naturschutzgebiete und Nationalparke (Nationalpark-Fischereiverordnung) und Schonbezirke wurden nicht geprüft."
+  ],
+  "freigegeben": true
+}

@@ -1,0 +1,139 @@
+{
+  "land": "Schleswig-Holstein",
+  "geprueft_am": "2026-12-05",
+  "quellen": [
+    {
+      "kurz": "LFischG",
+      "titel": "Fischereigesetz für das Land Schleswig-Holstein (Landesfischereigesetz)",
+      "url": "https://www.schleswig-holstein.de/DE/Fachinhalte/F/fischerei/gesetzeVerordnungen.html",
+      "fassung": "vom 10. Februar 1996 (GVOBl. Schl.-H. S. 211); gelesen im Lexaris-Spiegel der juris-Fassung (https://www.lexaris.de/book/version/documentflat/head/1283825), letzte berücksichtigte Änderung Artikel 26 des Gesetzes vom 17. März 2022 (GVOBl. S. 301); die PDF-Fassung der Landesregierung ist auf dem Stand 26.10.2011"
+    },
+    {
+      "kurz": "LFischG-DVO",
+      "titel": "Landesverordnung zur Durchführung des Landesfischereigesetzes",
+      "url": "https://www.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-FischGDVSH2018rahmen/part/X",
+      "fassung": "vom 1. Juni 2018; gelesen im Lexaris-Spiegel (https://www.lexaris.de/book/version/documentflat/head/1281724), berücksichtigt bis Landesverordnung vom 22. September 2021 (GVOBl. S. 1287)"
+    },
+    {
+      "kurz": "BiFVO",
+      "titel": "Landesverordnung über die Ausübung der Fischerei in den Binnengewässern (Binnenfischereiverordnung)",
+      "url": "https://www.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-BiFischVSH2016pELS/part/X",
+      "fassung": "vom 29. Juni 2016 (GVOBl. Schl.-H. S. 557); gelesen im Lexaris-Spiegel (https://www.lexaris.de/book/version/documentflat/head/1281745), berücksichtigt bis Landesverordnung vom 26. Mai 2021 (GVOBl. S. 733)"
+    }
+  ],
+  "regeln": [
+    {
+      "thema": "Fischereischein",
+      "text": "Wer angelt, muss einen gültigen Fischereischein mit sich führen. Er gilt nur mit Nachweis über die bezahlte Fischereiabgabe. Der Schein wird auf Lebenszeit erteilt. Die Abgabe ist auch mit Scheinen anderer Bundesländer zu zahlen.",
+      "beleg": "§ 26 Abs. 1 und 3, § 29 Abs. 1 LFischG; § 9 Abs. 1 und 4 LFischG-DVO",
+      "quelle": "LFischG"
+    },
+    {
+      "thema": "Ausnahmen vom Fischereischein",
+      "text": "Der Urlauberfischereischein gilt höchstens 28 aufeinander folgende Tage und kann zweimal im Kalenderjahr erteilt werden. Kinder unter 12 Jahren erhalten keinen Schein und brauchen die Aufsicht eines Scheininhabers. Scheine anderer Bundesländer gelten, solange die Hauptwohnung nicht in Schleswig-Holstein liegt. An gewerblichen Angelteichen kann der Betreiber das Angeln ohne Schein zulassen.",
+      "beleg": "§ 26 Abs. 2, 4 und 5 LFischG; § 5 Abs. 1 und 5 LFischG-DVO",
+      "quelle": "LFischG"
+    },
+    {
+      "thema": "Nachtangeln",
+      "text": "Das Landesrecht verbietet Nachtangeln nicht. Künstliches Licht darf nicht zum Fischfang eingesetzt werden. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "§ 31 Abs. 1 LFischG; keine Zeitbeschränkung in LFischG, LFischG-DVO und BiFVO",
+      "quelle": "LFischG"
+    },
+    {
+      "thema": "Anzahl Ruten",
+      "text": "Das Landesrecht nennt keine Höchstzahl an Ruten. Handangeln muss der Angler ständig beaufsichtigen. Feststehende Haken sind nur als Einzelhaken erlaubt. Der Erlaubnisschein kann Fangmittel beschränken.",
+      "beleg": "§ 7 Abs. 1 und 3 BiFVO; § 14 Abs. 3 Nr. 2 LFischG",
+      "quelle": "BiFVO"
+    },
+    {
+      "thema": "Setzkescher",
+      "text": "Setzkescher sind zur Frischhaltung des Fanges als Lebensmittel erlaubt. Sie müssen aus knotenlosem Material sein, mindestens 3,50 Meter lang sein und mindestens 0,50 Meter Ringdurchmesser haben. Bei starkem Wellenschlag, bei Schiffsverkehr und von nicht verankerten Wasserfahrzeugen aus sind sie verboten. Fische dürfen höchstens bis zum Ende des Fangtages im Setzkescher bleiben.",
+      "beleg": "§ 11 Abs. 1 bis 4 LFischG-DVO",
+      "quelle": "LFischG-DVO"
+    },
+    {
+      "thema": "Echolot und Futterboot",
+      "text": "Das Landesrecht regelt Echolote und Futterboote nicht.",
+      "beleg": "keine Regelung in LFischG, LFischG-DVO und BiFVO",
+      "quelle": ""
+    },
+    {
+      "thema": "Köderfisch",
+      "text": "Lebende Wirbeltiere als Köder sind verboten. In offenen Binnengewässern dürfen nur heimische Fische aus dem Gewässersystem oder aus Aquakultur als Köder dienen.",
+      "beleg": "§ 39 Abs. 1 Satz 2 Nr. 2 LFischG; § 8 BiFVO",
+      "quelle": "BiFVO"
+    },
+    {
+      "thema": "Besonderheiten",
+      "text": "Mindestmaße und Schonzeiten der Binnenfischereiverordnung gelten in offenen Binnengewässern. Geschlossene Gewässer sind angelegte Gewässer ohne Fischwechsel und private Kleingewässer bis 0,5 Hektar. In den Küstengewässern ist der Fischfang mit der Handangel frei. Wettfischen ist verboten.",
+      "beleg": "§ 2 Abs. 4 und § 4 Abs. 2 LFischG; § 2 Abs. 1 BiFVO; § 39 Abs. 1 Nr. 1 LFischG",
+      "quelle": "BiFVO"
+    }
+  ],
+  "fische": [
+    {
+      "art": "Karpfen",
+      "mindestmass": "35 cm",
+      "schonzeit": "keine",
+      "beleg": "Anlage 1 zu § 2 BiFVO",
+      "quelle": "BiFVO",
+      "hinweis": "Gilt in offenen Binnengewässern."
+    },
+    {
+      "art": "Schleie",
+      "mindestmass": "25 cm",
+      "schonzeit": "keine",
+      "beleg": "Anlage 1 zu § 2 BiFVO",
+      "quelle": "BiFVO",
+      "hinweis": "Gilt in offenen Binnengewässern."
+    },
+    {
+      "art": "Hecht",
+      "mindestmass": "45 cm",
+      "schonzeit": "15. Februar bis 15. April",
+      "beleg": "Anlage 1 zu § 2 BiFVO",
+      "quelle": "BiFVO",
+      "hinweis": "Gilt in offenen Binnengewässern."
+    },
+    {
+      "art": "Zander",
+      "mindestmass": "45 cm",
+      "schonzeit": "15. März bis 15. Mai",
+      "beleg": "Anlage 1 zu § 2 BiFVO",
+      "quelle": "BiFVO",
+      "hinweis": "Gilt in offenen Binnengewässern."
+    },
+    {
+      "art": "Aal",
+      "mindestmass": "50 cm",
+      "schonzeit": "keine",
+      "beleg": "Anlage 1 zu § 2 BiFVO",
+      "quelle": "BiFVO",
+      "hinweis": "Gilt in offenen Binnengewässern."
+    },
+    {
+      "art": "Wels",
+      "mindestmass": "keins",
+      "schonzeit": "keine",
+      "beleg": "keine Regelung in Anlage 1 zu § 2 BiFVO",
+      "quelle": "BiFVO",
+      "hinweis": ""
+    }
+  ],
+  "kurz": [
+    "Fischereischein plus bezahlte Fischereiabgabe nötig; Urlauberschein für 28 Tage",
+    "Karpfen: Mindestmaß 35 cm, keine Schonzeit (offene Binnengewässer)",
+    "Setzkescher erlaubt, mit festen Vorgaben (Länge, Material, bis Ende Fangtag)",
+    "Nachtangeln und Rutenzahl: im Landesrecht nicht geregelt"
+  ],
+  "unsicher": [
+    "Das juris-Portal von Schleswig-Holstein lädt nur per JavaScript. Ich habe die Texte über Lexaris-Spiegel gelesen (Stand 09.06.2023). Die PDF-Fassung des LFischG bei der Landesregierung ist auf dem Stand 2011.",
+    "Seit 01.10.2025 läuft die Fischereiabgabe laut Landesseite nur noch digital, ohne Abgabemarken. Die gelesene LFischG-DVO (Stand 2021) nennt noch Marken; sie wurde daher wohl geändert. Die Höhe von 10 Euro ist deshalb nicht aktuell bestätigt und steht nicht in der Tabelle der Regeln.",
+    "Die Landesseite nennt Kinder unter 14 Jahren ohne Schein, das Gesetz in der gelesenen Fassung nennt 12 Jahre. Der Widerspruch ist ungeklärt.",
+    "Für einige Fischarten gibt es laut Landesseite befristete Allgemeinverfügungen mit abweichenden Regeln. Sie wurden nicht geprüft.",
+    "Ob Nord-Ostsee-Kanal und Elbe-Lübeck-Kanal Binnengewässer sind, steht nur auf der Landesseite, nicht im gelesenen Gesetzestext.",
+    "Ob eine Stirnlampe als künstliches Licht nach § 31 Abs. 1 LFischG gilt, sagt der Gesetzestext nicht.",
+    "Ob die Binnenfischereiverordnung nach dem Stand 2021 geändert wurde, konnte ich nicht prüfen."
+  ]
+}

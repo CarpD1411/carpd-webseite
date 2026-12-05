@@ -1,0 +1,131 @@
+{
+  "land": "Brandenburg",
+  "geprueft_am": "2026-12-05",
+  "quellen": [
+    {
+      "kurz": "BbgFischG",
+      "titel": "Fischereigesetz für das Land Brandenburg",
+      "url": "https://bravors.brandenburg.de/gesetze/bbgfischg",
+      "fassung": "vom 13. Mai 1993 (GVBl. I/93, Nr. 12, S. 178), zuletzt geändert durch Artikel 7 des Gesetzes vom 23. April 2026 (GVBl. I/26, Nr. 13)"
+    },
+    {
+      "kurz": "BbgFischO",
+      "titel": "Fischereiordnung des Landes Brandenburg",
+      "url": "https://bravors.brandenburg.de/verordnungen/bbgfischo",
+      "fassung": "vom 14. November 1997 (GVBl. II/97, Nr. 34, S. 867), zuletzt geändert durch Verordnung vom 24. August 2026 (GVBl. II/26, Nr. 39)"
+    }
+  ],
+  "regeln": [
+    {
+      "thema": "Fischereischein",
+      "text": "Wer angelt, braucht einen Fischereischein. Voraussetzung ist die bestandene Anglerprüfung. Außerdem sind eine Angelkarte und die Fischereiabgabe nötig.",
+      "beleg": "§ 17 Abs. 1 Nr. 2, § 19 Abs. 1, § 18 Abs. 2, § 22 Abs. 2 BbgFischG",
+      "quelle": "BbgFischG"
+    },
+    {
+      "thema": "Ausnahmen vom Fischereischein",
+      "text": "Keinen Fischereischein braucht, wer mit der Friedfischangel angelt: einer Handangel mit nur einem einschenkligen Haken und tierischem oder pflanzlichem Köder. Einen Jugendfischereischein gibt es ab 8 Jahren bis zum 18. Geburtstag (nur Friedfischangel). Gäste ohne Hauptwohnsitz in Deutschland, die sich nur kurz im Land aufhalten, brauchen keinen Schein. Die Fischereiabgabe entfällt dann ebenfalls.",
+      "beleg": "§ 17 Abs. 4 Nr. 3 und 4, § 17 Abs. 6, § 22 Abs. 4 Nr. 2 BbgFischG",
+      "quelle": "BbgFischG"
+    },
+    {
+      "thema": "Nachtangeln",
+      "text": "Das Landesrecht verbietet Nachtangeln nicht. Nur bei Koppelfischerei darf mit der Handangel nur von 1 Stunde vor Sonnenaufgang bis 1 Stunde nach Sonnenuntergang gefischt werden. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "§ 7 Abs. 4 BbgFischO; § 9 Abs. 1 BbgFischG (Begriff Koppelfischerei)",
+      "quelle": "BbgFischO"
+    },
+    {
+      "thema": "Anzahl Ruten",
+      "text": "Höchstens 2 Handangeln gleichzeitig. Ausgelegte Handangeln müssen ständig und unmittelbar beaufsichtigt werden. Beim Friedfischangeln mit tierischen oder pflanzlichen Ködern ist nur ein einschenkliger Haken erlaubt.",
+      "beleg": "§ 7 Abs. 1 und 3 BbgFischO",
+      "quelle": "BbgFischO"
+    },
+    {
+      "thema": "Setzkescher",
+      "text": "Hältern ist erlaubt, aber nur bis zum Ende des Fangtages und nur in strömungsberuhigten Zonen. Von fahrenden Wasserfahrzeugen aus ist der Setzkescher verboten. Er muss geräumig sein und genug Sauerstoff sichern.",
+      "beleg": "§ 11 Abs. 1 bis 3 BbgFischO",
+      "quelle": "BbgFischO"
+    },
+    {
+      "thema": "Echolot und Futterboot",
+      "text": "Das Landesrecht regelt Echolot und Futterboot nicht. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "keine Regelung in BbgFischG und BbgFischO",
+      "quelle": ""
+    },
+    {
+      "thema": "Köderfisch",
+      "text": "Lebende Fische und andere lebende Wirbeltiere als Köder sind verboten. Die Behörde kann für bestimmte Gewässer Ausnahmen zulassen. Köderfische dürfen nur dort verwendet werden, wo sie gefangen wurden. Tiefgefrorene oder konservierte Köderfische sind davon ausgenommen.",
+      "beleg": "§ 6 Abs. 1 und 2 BbgFischO",
+      "quelle": "BbgFischO"
+    },
+    {
+      "thema": "Besonderheiten",
+      "text": "Für geschlossene Teiche und Fischzuchtanlagen mit nicht herrenlosen Fischen gelten Mindestmaße, Schonzeiten und mehrere Regeln der Fischereiordnung nicht. Aal: höchstens 3 Stück je Fangtag mit der Handangel (Ausnahme: Gewässer ohne Verbindung zu anderen Gewässern und Zuchtanlagen).",
+      "beleg": "§ 27 BbgFischO; § 2a Abs. 6 BbgFischO",
+      "quelle": "BbgFischO"
+    }
+  ],
+  "fische": [
+    {
+      "art": "Karpfen",
+      "mindestmass": "35 cm",
+      "schonzeit": "keine",
+      "beleg": "Anlage zu § 2 Abs. 1 BbgFischO",
+      "quelle": "BbgFischO",
+      "hinweis": ""
+    },
+    {
+      "art": "Schleie",
+      "mindestmass": "25 cm",
+      "schonzeit": "keine",
+      "beleg": "Anlage zu § 2 Abs. 1 BbgFischO",
+      "quelle": "BbgFischO",
+      "hinweis": ""
+    },
+    {
+      "art": "Hecht",
+      "mindestmass": "45 cm",
+      "schonzeit": "1. Februar bis 31. März",
+      "beleg": "Anlage zu § 2 Abs. 1 BbgFischO",
+      "quelle": "BbgFischO",
+      "hinweis": "Gilt für den Fang mit der Handangel. Für Fanggeräte der Erwerbsfischerei gilt eine andere Schonzeit (4 Wochen nach Hegeplan)."
+    },
+    {
+      "art": "Zander",
+      "mindestmass": "45 cm",
+      "schonzeit": "1. April bis 31. Mai",
+      "beleg": "Anlage zu § 2 Abs. 1 BbgFischO",
+      "quelle": "BbgFischO",
+      "hinweis": "Gilt für den Fang mit der Handangel. Für Fanggeräte der Erwerbsfischerei gilt eine andere Schonzeit (4 Wochen nach Hegeplan)."
+    },
+    {
+      "art": "Aal",
+      "mindestmass": "50 cm",
+      "schonzeit": "keine",
+      "beleg": "Anlage zu § 2 Abs. 1 BbgFischO",
+      "quelle": "BbgFischO",
+      "hinweis": "Mit der Handangel höchstens 3 Aale je Fangtag (§ 2a Abs. 6 BbgFischO)."
+    },
+    {
+      "art": "Wels",
+      "mindestmass": "keins",
+      "schonzeit": "keine",
+      "beleg": "Wels steht nicht in der Anlage zu § 2 Abs. 1 BbgFischO",
+      "quelle": "BbgFischO",
+      "hinweis": ""
+    }
+  ],
+  "kurz": [
+    "Fischereischein nötig – mit der Friedfischangel (nur ein Einzelhaken) geht es auch ohne",
+    "Karpfen: Mindestmaß 35 cm, keine Schonzeit",
+    "Höchstens 2 Ruten (Handangeln) gleichzeitig",
+    "Nachtangeln nicht verboten, außer bei Koppelfischerei"
+  ],
+  "unsicher": [
+    "Die Anlage der BbgFischO nennt keinen Wels und keinen Graskarpfen. Hier steht deshalb 'keins'. Gewässer-Regeln im Erlaubnisschein können strenger sein.",
+    "Ob eine Karpfenmontage mit Haar und Einzelhaken als 'Friedfischangel' im Sinne des § 17 Abs. 4 Nr. 3 BbgFischG gilt, steht nicht ausdrücklich im Gesetz. Die Friedfischhandangel ist in § 7 Abs. 1 BbgFischO beschrieben.",
+    "Regeln für Naturschutzgebiete und einzelne Gewässer (z. B. Verordnungen nach § 32 Abs. 3 BbgFischG) wurden nicht geprüft.",
+    "Die Höhe der Fischereiabgabe und Gebühren wurde nicht geprüft."
+  ],
+  "freigegeben": true
+}

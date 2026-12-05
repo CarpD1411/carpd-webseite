@@ -1,0 +1,24 @@
+/* CarpD-Gewässersuche – auf der Startseite (Farben aus index.html: --schilf, --ufer) und unter /gewaesser/
+   (Farben aus seite.css: --neben, --flaeche). Deshalb überall mit Ersatzwert. Rotlicht kommt über die Variablen mit. */
+.see-suche { max-width: 640px; margin: 0; }
+.see-suche label { display: block; margin: 0 0 10px; font-family: var(--marke); font-weight: 600; font-size: 21px; color: var(--text); }
+.see-suche .feld-rahmen { position: relative; }
+.see-suche .feld-rahmen svg { position: absolute; left: 18px; top: 50%; width: 22px; height: 22px; transform: translateY(-50%);
+  fill: none; stroke: var(--neben, var(--schilf)); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.see-suche input { box-sizing: border-box; width: 100%; min-height: 60px; margin: 0; padding: 0 16px 0 52px;
+  border: 1.5px solid var(--linie); border-radius: var(--app-rund, 16px); background: var(--flaeche, var(--ufer)); color: var(--text);
+  font-family: inherit; font-size: 19px; -webkit-appearance: none; appearance: none;
+  transition: border-color var(--farbe, 400ms) ease, background-color var(--farbe, 400ms) ease, box-shadow 200ms ease; }
+.see-suche input::placeholder { color: var(--neben, var(--schilf)); opacity: .85; }
+.see-suche input:focus { outline: none; border-color: var(--oliv); box-shadow: 0 0 0 4px var(--schein, transparent); }
+.see-suche .suche-status { min-height: 1.4em; margin: 10px 0 0; font-size: 15px; line-height: 1.4; color: var(--neben, var(--schilf)); }
+.see-suche .treffer { list-style: none; margin: 2px 0 0; padding: 0; }
+.see-suche .treffer:empty { display: none; }
+.see-suche .treffer a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 14px;
+  min-height: 56px; box-sizing: border-box; padding: 14px 4px; border-top: 1px solid var(--linie); color: var(--text); text-decoration: none; }
+.see-suche .treffer b { font-family: var(--marke); font-weight: 600; font-size: 21px; line-height: 1.2; }
+.see-suche .treffer span { font-size: 15px; color: var(--neben, var(--schilf)); }
+.see-suche .treffer a:focus-visible { outline: 2px solid var(--oliv-hell); outline-offset: -2px; border-radius: 8px; }
+@media (hover: hover) and (pointer: fine) { .see-suche .treffer a:hover b { color: var(--oliv-hell); } }
+/* Kein blaues „x“ vom Browser (passt nicht ins Design und wäre im Rotlicht blau) – Leeren geht mit Löschen oder Esc */
+.see-suche input::-webkit-search-cancel-button, .see-suche input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }

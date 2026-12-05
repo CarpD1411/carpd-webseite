@@ -1,0 +1,131 @@
+{
+  "land": "Niedersachsen",
+  "geprueft_am": "2026-12-05",
+  "quellen": [
+    {
+      "kurz": "Nds. FischG",
+      "titel": "Niedersächsisches Fischereigesetz",
+      "url": "https://voris.wolterskluwer-online.de/browse/document/55a09733-9b3f-312e-9d2a-1100c2ade51a",
+      "fassung": "vom 1. Februar 1978 (Nds. GVBl. S. 81, 375), zuletzt geändert durch Artikel 8 des Gesetzes vom 22. September 2022 (Nds. GVBl. S. 593); aktuelle Fassung ab 01.01.2023, § 44 und § 57 am 05.12.2026 direkt in NI-VORIS gelesen"
+    },
+    {
+      "kurz": "BiFischO",
+      "titel": "Verordnung über die Fischerei in Binnengewässern (Binnenfischereiordnung)",
+      "url": "https://www.laves.niedersachsen.de/download/42526/Binnenfischereiordnung.pdf",
+      "fassung": "vom 6. Juli 1989 (Nds. GVBl. S. 289), Text beim LAVES; ein Ausdruck aus NI-VORIS (fv-loeningen.de) nennt als letzte Änderung Artikel 5 der Verordnung vom 22. Dezember 2005 (Nds. GVBl. S. 475)"
+    }
+  ],
+  "regeln": [
+    {
+      "thema": "Fischereischein",
+      "text": "Das Landesrecht verlangt keinen Fischereischein. Wer in einem fremden Gewässer angelt, muss einen Fischereischein oder einen Personalausweis sowie den Erlaubnisschein bei sich haben. Eine Fischereiabgabe kennt das Gesetz nicht.",
+      "beleg": "§ 57 Abs. 1 Nds. FischG; § 62 Abs. 1 Nr. 12 Nds. FischG",
+      "quelle": "Nds. FischG"
+    },
+    {
+      "thema": "Ausnahmen vom Fischereischein",
+      "text": "Einen Fischereischein gibt es auf Antrag ab 14 Jahren nach bestandener Fischerprüfung. Er gilt unbefristet. Jugendlichen unter 14 Jahren darf eine Fischereierlaubnis nur zur Vorbereitung auf die Fischerprüfung und nur unter Aufsicht erteilt werden. Einen eigenen Urlauber- oder Touristenschein gibt es nicht.",
+      "beleg": "§ 59 Abs. 1 und § 15 Nds. FischG",
+      "quelle": "Nds. FischG"
+    },
+    {
+      "thema": "Nachtangeln",
+      "text": "Das Landesrecht verbietet Nachtangeln nicht. Verboten sind Leuchten und Fackeln, die Tiere anlocken oder zusammentreiben. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "§ 44 Abs. 1 Nr. 3 Nds. FischG; keine Zeitbeschränkung in Nds. FischG und BiFischO",
+      "quelle": "Nds. FischG"
+    },
+    {
+      "thema": "Anzahl Ruten",
+      "text": "Das Landesrecht nennt keine Höchstzahl an Ruten. Der Erlaubnisschein nennt die zugelassenen Fanggeräte.",
+      "beleg": "keine Regelung in Nds. FischG und BiFischO; § 58 Abs. 1 Nr. 5 Nds. FischG",
+      "quelle": "Nds. FischG"
+    },
+    {
+      "thema": "Setzkescher",
+      "text": "Das Landesrecht regelt Setzkescher nicht.",
+      "beleg": "keine Regelung in Nds. FischG und BiFischO",
+      "quelle": ""
+    },
+    {
+      "thema": "Echolot und Futterboot",
+      "text": "Das Landesrecht regelt Echolote und Futterboote nicht.",
+      "beleg": "keine Regelung in Nds. FischG und BiFischO",
+      "quelle": ""
+    },
+    {
+      "thema": "Köderfisch",
+      "text": "Fische der ganzjährig geschützten Arten und untermaßige Fische dürfen nicht als Köder dienen. Weitere Regeln zu Köderfischen enthalten Gesetz und Verordnung nicht.",
+      "beleg": "§ 5 Abs. 3 BiFischO",
+      "quelle": "BiFischO"
+    },
+    {
+      "thema": "Besonderheiten",
+      "text": "In den Küstengewässern ist der Fischfang frei. Die Binnenfischereiordnung gilt für die Binnengewässer. Landkreise können Schonbezirke festlegen.",
+      "beleg": "§ 16 Abs. 1 und § 43 Nds. FischG; § 1 BiFischO",
+      "quelle": "Nds. FischG"
+    }
+  ],
+  "fische": [
+    {
+      "art": "Karpfen",
+      "mindestmass": "keins",
+      "schonzeit": "keine",
+      "beleg": "keine Regelung in §§ 2 bis 4 BiFischO",
+      "quelle": "BiFischO",
+      "hinweis": ""
+    },
+    {
+      "art": "Schleie",
+      "mindestmass": "keins",
+      "schonzeit": "keine",
+      "beleg": "keine Regelung in §§ 2 bis 4 BiFischO",
+      "quelle": "BiFischO",
+      "hinweis": ""
+    },
+    {
+      "art": "Hecht",
+      "mindestmass": "40 cm",
+      "schonzeit": "1. Februar bis 15. April",
+      "beleg": "§ 3 Abs. 1 und § 4 Abs. 1 BiFischO",
+      "quelle": "BiFischO",
+      "hinweis": ""
+    },
+    {
+      "art": "Zander",
+      "mindestmass": "35 cm",
+      "schonzeit": "15. März bis 30. April",
+      "beleg": "§ 3 Abs. 1 und § 4 Abs. 1 BiFischO",
+      "quelle": "BiFischO",
+      "hinweis": ""
+    },
+    {
+      "art": "Aal",
+      "mindestmass": "35 cm",
+      "schonzeit": "keine",
+      "beleg": "§ 3 Abs. 1 und Abs. 2 BiFischO",
+      "quelle": "BiFischO",
+      "hinweis": "In einigen Landkreisen an der Küste (Leer, Aurich, Friesland, Wittmund, Ammerland, Wesermarsch, Cuxhaven, Stade, Emden, Wilhelmshaven) gilt 28 cm."
+    },
+    {
+      "art": "Wels",
+      "mindestmass": "50 cm",
+      "schonzeit": "keine",
+      "beleg": "§ 3 Abs. 1 BiFischO",
+      "quelle": "BiFischO",
+      "hinweis": ""
+    }
+  ],
+  "kurz": [
+    "Kein Fischereischein-Zwang: Schein oder Personalausweis plus Erlaubnisschein",
+    "Karpfen: kein Mindestmaß und keine Schonzeit im Landesrecht",
+    "Ruten, Nachtangeln, Setzkescher und Futterboot: im Landesrecht nicht geregelt"
+  ],
+  "unsicher": [
+    "Den Volltext des Nds. FischG habe ich über einen Spiegel (lexaris.de) gelesen, weil NI-VORIS per JavaScript lädt. NI-VORIS bestätigt die Fassung ab 01.01.2023, zuletzt geändert 22.09.2022.",
+    "Die Binnenfischereiordnung habe ich nur als LAVES-PDF (Fassung 1989) und als Ausdruck eines Vereins (Stand 2005) lesen können. Beide nennen dieselben Zahlen. Ob NI-VORIS spätere Änderungen zeigt, konnte ich nicht prüfen.",
+    "Verbandsregeln nennen oft strengere Werte, zum Beispiel ein Karpfen-Mindestmaß von 40 cm. Das steht nicht im Landesrecht und wurde nicht aufgenommen.",
+    "Die Aal-Verordnung (NAalVO) und Küstenregeln wurden nicht geprüft.",
+    "Ob eine Stirnlampe unter Leuchten nach § 44 Abs. 1 Nr. 3 fällt, sagt der Gesetzestext nicht; er nennt nur Leuchten und Fackeln, die Tiere anlocken oder zusammentreiben."
+  ],
+  "freigegeben": true
+}

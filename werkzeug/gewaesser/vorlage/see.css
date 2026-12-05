@@ -10,7 +10,7 @@
 .pfad a { color: var(--neben); text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .pfad a:hover { color: var(--text); } }
 
-section.lage, section.mehr, section.fakten, section.statistik, section.nachbarn, section.quellen { padding: 26px 0; }
+section.lage, section.mehr, section.fakten, section.statistik, section.nachbarn, section.quellen, section.recht { padding: 26px 0; }
 .lage-raster { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 
 /* Umriss des Sees: das Bild, an dem man die Seite wiedererkennt */
@@ -89,3 +89,30 @@ section.lage, section.mehr, section.fakten, section.statistik, section.nachbarn,
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a5 5 0 0 0-5 5v4H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9z'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a5 5 0 0 0-5 5v4H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .jetzt .erklaerung { margin: 14px 0 0; }
+
+/* Fischereirecht des Bundeslands: Kurzpunkte mit §, Tabelle Mindestmaß/Schonzeit, Regeln mit Paragraf */
+.recht h2 { font-size: clamp(28px, 3.4vw, 38px); }
+.recht h3 { margin: 26px 0 8px; font-size: 21px; }
+.paragraf { list-style: none; margin: 12px 0 14px; padding: 0; }
+.paragraf li { position: relative; padding: 10px 0 10px 30px; border-top: 1px solid var(--linie); color: var(--text); font-size: 17px; line-height: 1.45; }
+.paragraf li::before { content: "§"; position: absolute; left: 3px; top: 8px; font-family: var(--marke); font-weight: 700; font-size: 20px; color: var(--oliv-hell); }
+/* Link zu allen Regeln: mit §-Zeichen statt Schloss (die Regeln sind frei, kein Pro) */
+.recht-link { margin: 14px 0 0; }
+.recht-link a { position: relative; display: inline-block; padding-left: 22px; color: var(--oliv-hell); text-decoration: none;
+  font-family: var(--marke); font-weight: 600; font-size: 18px; line-height: 1.3; }
+.recht-link a::before { content: "§"; position: absolute; left: 0; top: 0; font-weight: 700; }
+@media (hover: hover) and (pointer: fine) { .recht-link a:hover { text-decoration: underline; } }
+.fischtabelle-rahmen { overflow-x: auto; margin: 4px 0 8px; }
+.fischtabelle { width: 100%; border-collapse: collapse; font-size: 17px; font-variant-numeric: tabular-nums; }
+.fischtabelle th, .fischtabelle td { padding: 11px 10px 11px 0; border-top: 1px solid var(--linie); text-align: left; vertical-align: top; }
+.fischtabelle thead th { border-top: 0; padding-top: 4px; font-family: var(--marke); font-weight: 600; font-size: 16px; color: var(--neben); }
+.fischtabelle tbody th { font-family: var(--marke); font-weight: 600; font-size: 19px; color: var(--text); white-space: nowrap; }
+.fischtabelle td { color: var(--text); }
+.hinweise { margin: 6px 0 4px; padding-left: 18px; color: var(--neben); }
+.hinweise li { margin: 4px 0; }
+.hinweise b { color: var(--text); font-weight: 600; }
+.steckbrief.regeln { grid-template-columns: 1fr; }
+.steckbrief.regeln dd { font-size: 17px; line-height: 1.45; }
+
+/* Suchfeld oben auf der Gewässer-Übersicht (Aussehen in suche.css) */
+section.suche-abschnitt { padding: 4px 0 14px; }

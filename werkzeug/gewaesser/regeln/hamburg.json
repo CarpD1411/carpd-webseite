@@ -1,0 +1,131 @@
+{
+  "land": "Hamburg",
+  "geprueft_am": "2026-12-05",
+  "quellen": [
+    {
+      "kurz": "HmbFAnG",
+      "titel": "Hamburgisches Fischerei- und Angelgesetz",
+      "url": "https://www.hamburg.de/politik-und-verwaltung/behoerden/bukea/themen/agrarwirtschaft/fischerei/fischerei-179416",
+      "fassung": "vom 28. Mai 2019 (HmbGVBl. S. 142), in Kraft seit 01.06.2019; gelesen in der FAOLEX-Wiedergabe des amtlichen Textes (https://faolex.fao.org/docs/pdf/ger220745.pdf); Amtsseite verweist auf landesrecht-hamburg.de"
+    },
+    {
+      "kurz": "HmbFAnGDVO",
+      "titel": "Verordnung zur Durchführung des Hamburgischen Fischerei- und Angelgesetzes",
+      "url": "https://www.hamburg.de/politik-und-verwaltung/behoerden/bukea/themen/agrarwirtschaft/fischerei/fischerei-179416",
+      "fassung": "vom 4. Juni 2019 (HmbGVBl. S. 169); gelesen im Lexaris-Spiegel von landesrecht-hamburg.de (https://lexaris.de/book/version/documentflat/head/1335875), letzte berücksichtigte Änderung Verordnung vom 1. Februar 2022 (HmbGVBl. S. 88)"
+    }
+  ],
+  "regeln": [
+    {
+      "thema": "Fischereischein",
+      "text": "Wer angelt, braucht einen Fischereischein mit fest eingefügtem Nachweis über die bezahlte Fischereiabgabe. Er muss im Original mitgeführt werden. Die Fischereiabgabe beträgt 10 Euro je Kalenderjahr und kann für bis zu drei Jahre bezahlt werden. Der Schein wird ab 12 Jahren nach bestandener Angelprüfung erteilt.",
+      "beleg": "§ 9 Abs. 1, § 10 Abs. 1 und 2, § 12 Abs. 1 HmbFAnG; § 1 Abs. 1 HmbFAnGDVO",
+      "quelle": "HmbFAnG"
+    },
+    {
+      "thema": "Ausnahmen vom Fischereischein",
+      "text": "Personen unter 15 Jahren dürfen mit einer Handangel ohne Schein angeln, wenn ein volljähriger Scheininhaber sie beaufsichtigt. Scheine aus anderen Bundesländern gelten, wenn der Inhaber nicht in Hamburg wohnt und die Prüfung gleichwertig war. Wer im Inland keinen Wohnsitz hat, kann einen bis Jahresende befristeten Schein bekommen.",
+      "beleg": "§ 9 Abs. 2 und 4, § 10 Abs. 3 HmbFAnG",
+      "quelle": "HmbFAnG"
+    },
+    {
+      "thema": "Nachtangeln",
+      "text": "Das Landesrecht verbietet Nachtangeln nicht. Künstliches Licht darf nicht zum Fischfang eingesetzt werden. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "§ 15 Abs. 1 HmbFAnG; keine Zeitbeschränkung in HmbFAnG und HmbFAnGDVO",
+      "quelle": "HmbFAnG"
+    },
+    {
+      "thema": "Anzahl Ruten",
+      "text": "Angler dürfen mit zwei Handangeln mit jeweils bis zu zwei Anbissstellen angeln. Weiteres Fischereigerät darf nicht einsatzbereit sein. Handangeln müssen aus unmittelbarer Nähe bedient werden.",
+      "beleg": "§ 4 Abs. 1 und 2 HmbFAnGDVO",
+      "quelle": "HmbFAnGDVO"
+    },
+    {
+      "thema": "Setzkescher",
+      "text": "Das Hältern von Fischen ist verboten. Ausnahmen gelten für die Hamenfischerei und für Hegemaßnahmen.",
+      "beleg": "§ 15 Abs. 2 Satz 2 HmbFAnG",
+      "quelle": "HmbFAnG"
+    },
+    {
+      "thema": "Echolot und Futterboot",
+      "text": "Das Landesrecht regelt Echolote und Futterboote nicht. Die Behörde kann das Angeln vom Boot und bestimmte Fischereigeräte beschränken.",
+      "beleg": "keine Regelung zu Echolot und Futterboot; § 4 Abs. 9 HmbFAnGDVO",
+      "quelle": "HmbFAnGDVO"
+    },
+    {
+      "thema": "Köderfisch",
+      "text": "Der Fischfang mit lebenden Köderfischen oder anderen Wirbeltieren ist verboten. In der Zanderschonzeit sind tote Köderfische, Fischfetzen und Kunstköder verboten, mit Ausnahmen für einzelne Gewässerteile.",
+      "beleg": "§ 15 Abs. 2 Satz 3 HmbFAnG; § 8 Abs. 2 HmbFAnGDVO",
+      "quelle": "HmbFAnG"
+    },
+    {
+      "thema": "Besonderheiten",
+      "text": "Die Elbe und der Hamburger Hafen sind Binnengewässer. In Freien Gewässern (öffentlich, nicht verpachtet) ist kein Erlaubnisschein nötig. In einigen Gewässern ist der Fischfang ganzjährig verboten.",
+      "beleg": "§ 2 Nr. 13, § 3, § 6 Abs. 3, § 7 Abs. 3 HmbFAnG; § 9 HmbFAnGDVO",
+      "quelle": "HmbFAnG"
+    }
+  ],
+  "fische": [
+    {
+      "art": "Karpfen",
+      "mindestmass": "35 cm",
+      "schonzeit": "keine",
+      "beleg": "Anlage 1 und Anlage 2 zu § 7 und § 8 HmbFAnGDVO",
+      "quelle": "HmbFAnGDVO",
+      "hinweis": "Kein Höchstmaß, keine Tageshöchstmenge."
+    },
+    {
+      "art": "Schleie",
+      "mindestmass": "25 cm",
+      "schonzeit": "keine",
+      "beleg": "Anlage 1 zu § 7 HmbFAnGDVO; keine Schonzeit in Anlage 2",
+      "quelle": "HmbFAnGDVO",
+      "hinweis": "Höchstmaß 45 cm (Entnahmefenster 25 bis 45 cm)."
+    },
+    {
+      "art": "Hecht",
+      "mindestmass": "45 cm",
+      "schonzeit": "1. Februar bis 31. Mai",
+      "beleg": "Anlage 1 und Anlage 2 HmbFAnGDVO",
+      "quelle": "HmbFAnGDVO",
+      "hinweis": "Höchstmaß 75 cm (Entnahmefenster 45 bis 75 cm). Höchstens 2 Stück am Tag (nur in Freien Gewässern)."
+    },
+    {
+      "art": "Zander",
+      "mindestmass": "45 cm",
+      "schonzeit": "1. Februar bis 31. Mai",
+      "beleg": "Anlage 1 und Anlage 2 HmbFAnGDVO",
+      "quelle": "HmbFAnGDVO",
+      "hinweis": "Höchstmaß 75 cm (Entnahmefenster 45 bis 75 cm). Höchstens 2 Stück am Tag (nur in Freien Gewässern)."
+    },
+    {
+      "art": "Aal",
+      "mindestmass": "45 cm",
+      "schonzeit": "keine",
+      "beleg": "Anlage 1 HmbFAnGDVO; keine Schonzeit in Anlage 2",
+      "quelle": "HmbFAnGDVO",
+      "hinweis": "Höchstmaß 75 cm (Entnahmefenster 45 bis 75 cm). Höchstens 3 Stück am Tag (nur in Freien Gewässern)."
+    },
+    {
+      "art": "Wels",
+      "mindestmass": "keins",
+      "schonzeit": "keine",
+      "beleg": "keine Regelung in Anlage 1 und Anlage 2 HmbFAnGDVO",
+      "quelle": "HmbFAnGDVO",
+      "hinweis": ""
+    }
+  ],
+  "kurz": [
+    "Fischereischein mit bezahlter Fischereiabgabe (10 Euro im Jahr) nötig",
+    "Karpfen: Mindestmaß 35 cm, keine Schonzeit, keine Tagesmenge",
+    "Höchstens 2 Handangeln mit je bis zu 2 Anbissstellen",
+    "Setzkescher (Hältern) und lebende Köderfische verboten"
+  ],
+  "unsicher": [
+    "Das Landesrecht-Portal von Hamburg lädt nur per JavaScript. Ich habe den amtlichen Text über die FAOLEX-Wiedergabe (HmbFAnG, Stand 2019) und einen Lexaris-Spiegel (Verordnung, Stand Änderung vom 01.02.2022) gelesen.",
+    "Ob das Gesetz oder die Verordnung seit 2022 geändert wurde, konnte ich nicht prüfen. Die Amtsseiten der Stadt (Stand 2026) zitieren weiter die Fassung von 2019.",
+    "Die Zahlen für Hecht, Zander und Aal sind Entnahmefenster mit unterem und oberem Maß, kein einfaches Mindestmaß.",
+    "Ob eine Stirnlampe als künstliches Licht nach § 15 Abs. 1 HmbFAnG gilt, sagt der Gesetzestext nicht.",
+    "Die Höhe der Fischereiabgabe steht in der Verordnung und kann sich ändern."
+  ]
+}

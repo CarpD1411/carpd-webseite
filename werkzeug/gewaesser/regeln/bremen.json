@@ -1,0 +1,132 @@
+{
+  "land": "Bremen",
+  "geprueft_am": "2026-12-05",
+  "quellen": [
+    {
+      "kurz": "BremFiG",
+      "titel": "Bremisches Fischereigesetz",
+      "url": "https://www.transparenz.bremen.de/metainformationen/bremisches-fischereigesetz-bremfig-vom-17-september-1991-296395?template=20_gp_ifg_meta_detail_d",
+      "fassung": "vom 17. September 1991 (Brem.GBl. S. 309), aktuelle Fassung in Kraft seit 30.06.2025, zuletzt geändert durch Geschäftsverteilung des Senats vom 02.09.2025 (Brem.GBl. S. 674); Text aus der PDF-Fassung des Transparenzportals"
+    },
+    {
+      "kurz": "BremBiFVO",
+      "titel": "Bremische Binnenfischereiverordnung",
+      "url": "https://www.transparenz.bremen.de/metainformationen/bremische-binnenfischereiverordnung-vom-30-september-2011-66577?template=20_gp_ifg_meta_detail_d",
+      "fassung": "vom 30. September 2011 (Brem.GBl. S. 410), in Kraft seit 03.11.2011; das Portal nennt keine Änderung"
+    }
+  ],
+  "regeln": [
+    {
+      "thema": "Fischereischein",
+      "text": "Wer angelt, braucht einen auf seinen Namen lautenden Fischereischein. Er muss ihn bei sich führen. Der Schein gilt unbefristet. Eine Fischereiabgabe sieht das Gesetz nicht vor.",
+      "beleg": "§ 34 Abs. 1, § 35 Abs. 3 BremFiG",
+      "quelle": "BremFiG"
+    },
+    {
+      "thema": "Ausnahmen vom Fischereischein",
+      "text": "Fischereischeine aus anderen Bundesländern und aus der EU gelten auch in Bremen. Kinder unter 14 Jahren dürfen nur in Begleitung und unter Aufsicht eines Scheininhabers angeln. Helfer von Fischereiberechtigten brauchen keinen Schein. Einen Urlauber- oder Touristenschein sieht das Gesetz nicht vor.",
+      "beleg": "§ 34 Abs. 2 und 4, § 36 Abs. 1 BremFiG",
+      "quelle": "BremFiG"
+    },
+    {
+      "thema": "Nachtangeln",
+      "text": "Das Landesrecht verbietet Nachtangeln nicht. Verboten sind Leuchten und Fackeln, die Tiere anlocken oder zusammentreiben. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "§ 21 Abs. 1 Nr. 3 BremFiG; keine Zeitbeschränkung in BremFiG und BremBiFVO",
+      "quelle": "BremFiG"
+    },
+    {
+      "thema": "Anzahl Ruten",
+      "text": "Höchstens 2 Ruten (Stockangeln) gleichzeitig. Angler müssen einen Unterfangkescher, ein Maß, einen Schlagstock, einen Hakenlöser und ein Messer mitführen. Wo es geht, wird der Fisch mit dem Unterfangkescher gelandet.",
+      "beleg": "§ 7 Abs. 3 und 4 BremBiFVO",
+      "quelle": "BremBiFVO"
+    },
+    {
+      "thema": "Setzkescher",
+      "text": "Die Lebendhalterung gefangener Fische in Setzkeschern ist verboten.",
+      "beleg": "§ 19 Abs. 4 BremFiG",
+      "quelle": "BremFiG"
+    },
+    {
+      "thema": "Echolot und Futterboot",
+      "text": "Das Landesrecht regelt Echolote und Futterboote nicht.",
+      "beleg": "keine Regelung in BremFiG und BremBiFVO",
+      "quelle": ""
+    },
+    {
+      "thema": "Köderfisch",
+      "text": "Lebende Köderfische sind verboten. In offenen Binnengewässern sind nur Köderfische aus dem Gewässersystem oder aus Teichwirtschaften erlaubt. In der Raubfischschonzeit vom 1. Februar bis 15. Mai ist das Fischen mit Köderfisch verboten.",
+      "beleg": "§ 21 Abs. 1 Nr. 6 BremFiG; § 4 Abs. 2 und 3 BremBiFVO",
+      "quelle": "BremBiFVO"
+    },
+    {
+      "thema": "Besonderheiten",
+      "text": "Küstengewässer sind die Weserflächen von Bremerhaven, dort ist die Fischerei frei. Alle übrigen Gewässer sind Binnengewässer. Wettfischen ist verboten.",
+      "beleg": "§ 10, § 11 und § 19 Abs. 4 BremFiG",
+      "quelle": "BremFiG"
+    }
+  ],
+  "fische": [
+    {
+      "art": "Karpfen",
+      "mindestmass": "keins",
+      "schonzeit": "keine",
+      "beleg": "keine Regelung in §§ 2 bis 4 BremBiFVO",
+      "quelle": "BremBiFVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Schleie",
+      "mindestmass": "keins",
+      "schonzeit": "keine",
+      "beleg": "keine Regelung in §§ 2 bis 4 BremBiFVO",
+      "quelle": "BremBiFVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Hecht",
+      "mindestmass": "60 cm",
+      "schonzeit": "1. Februar bis 15. Mai",
+      "beleg": "§ 3 Abs. 2 Nr. 6 und § 4 Abs. 1 Nr. 1 b BremBiFVO",
+      "quelle": "BremBiFVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Zander",
+      "mindestmass": "40 cm",
+      "schonzeit": "1. Februar bis 15. Mai",
+      "beleg": "§ 3 Abs. 2 Nr. 9 und § 4 Abs. 1 Nr. 1 c BremBiFVO",
+      "quelle": "BremBiFVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Aal",
+      "mindestmass": "45 cm",
+      "schonzeit": "keine",
+      "beleg": "§ 3 Abs. 2 Nr. 1 BremBiFVO",
+      "quelle": "BremBiFVO",
+      "hinweis": ""
+    },
+    {
+      "art": "Wels",
+      "mindestmass": "keins",
+      "schonzeit": "keine",
+      "beleg": "keine Regelung in §§ 2 bis 4 BremBiFVO",
+      "quelle": "BremBiFVO",
+      "hinweis": ""
+    }
+  ],
+  "kurz": [
+    "Fischereischein nötig, gilt unbefristet; keine Fischereiabgabe im Gesetz",
+    "Karpfen: kein Mindestmaß und keine Schonzeit im Landesrecht",
+    "Höchstens 2 Ruten (Stockangeln) gleichzeitig",
+    "Setzkescher verboten; lebende Köderfische verboten"
+  ],
+  "unsicher": [
+    "Wo die erlaubte Zahl der Fanggeräte im Fischereischein steht, regelt der Text nicht (§ 7 Abs. 4 BremBiFVO). Eine feste Rutenzahl nennt das Landesrecht nicht.",
+    "Im Portaltext der Verordnung steht beim Mindestmaß der Äsche „35 m“ (offenbarer Tippfehler). Für Karpfenangler ohne Bedeutung.",
+    "Ob die Verordnung von 2011 später geändert wurde, zeigt das Portal nicht; es führt nur eine Fassung.",
+    "Ob eine Stirnlampe unter Leuchten nach § 21 Abs. 1 Nr. 3 BremFiG fällt, sagt der Gesetzestext nicht.",
+    "Die Stockangelei (Weser, Kleine Weser) wurde nicht aufgenommen; sie betrifft keine Seen."
+  ],
+  "freigegeben": true
+}

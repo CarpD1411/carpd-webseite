@@ -1,0 +1,140 @@
+{
+  "land": "Bayern",
+  "geprueft_am": "2026-12-05",
+  "quellen": [
+    {
+      "kurz": "BayFiG",
+      "titel": "Bayerisches Fischereigesetz",
+      "url": "https://www.gesetze-bayern.de/Content/Document/BayFischG",
+      "fassung": "in der Fassung der Bekanntmachung vom 10. Oktober 2008 (GVBl. S. 840, 2009 S. 6), zuletzt geändert durch § 11 des Gesetzes vom 23. Dezember 2024 (GVBl. S. 619); Text gilt ab 01.01.2025"
+    },
+    {
+      "kurz": "AVBayFiG",
+      "titel": "Verordnung zur Ausführung des Bayerischen Fischereigesetzes",
+      "url": "https://www.gesetze-bayern.de/Content/Document/BayAVFiG",
+      "fassung": "in der Fassung der Bekanntmachung vom 10. Mai 2004 (GVBl. S. 177, 270), zuletzt geändert durch Verordnung vom 10. April 2025 (GVBl. S. 126); Text gilt ab 01.06.2025"
+    },
+    {
+      "kurz": "BoFiV",
+      "titel": "Verordnung über die Ausübung der Fischerei im Bodensee (Bodenseefischereiverordnung)",
+      "url": "https://www.gesetze-bayern.de/Content/Document/BayBoFiV",
+      "fassung": "vom 1. Dezember 1995 (GVBl. S. 825), zuletzt geändert durch Verordnung vom 20. Oktober 2026 (GVBl. S. 716); Text gilt ab 01.12.2025"
+    }
+  ],
+  "regeln": [
+    {
+      "thema": "Fischereischein",
+      "text": "Wer angelt, braucht einen auf seine Person ausgestellten gültigen Fischereischein. Er muss ihn und den Nachweis über die Fischereiabgabe mitführen.",
+      "beleg": "Art. 46 Abs. 1 BayFiG; Art. 50 Abs. 1 BayFiG",
+      "quelle": "BayFiG"
+    },
+    {
+      "thema": "Ausnahmen vom Fischereischein",
+      "text": "Kinder und Jugendliche von 7 bis 17 Jahren dürfen nur in Begleitung eines volljährigen Scheininhabers angeln. Erwachsene, die nur vorübergehend in Deutschland sind und hier nicht wohnen, können einen Fischereischein ohne Prüfung bekommen. Fischereischeine aus anderen Bundesländern gelten auch in Bayern, wenn der Inhaber bei der Ausstellung nicht in Bayern gewohnt und eine Fischerprüfung abgelegt hat.",
+      "beleg": "Art. 47 Abs. 2 BayFiG; § 3 Satz 1 Nr. 1 AVBayFiG; § 2 Abs. 1 AVBayFiG",
+      "quelle": "AVBayFiG"
+    },
+    {
+      "thema": "Nachtangeln",
+      "text": "Das Landesrecht verbietet Nachtangeln nicht. Elektrische Lichtquellen dürfen nicht zum Fischfang eingesetzt werden. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "§ 15 Abs. 1 Nr. 1 AVBayFiG; sonst keine Regelung zur Nacht in BayFiG und AVBayFiG",
+      "quelle": ""
+    },
+    {
+      "thema": "Anzahl Ruten",
+      "text": "Höchstens 2 Handangeln gleichzeitig. Zusammen dürfen sie nicht mehr als 6 Anbissstellen (Haken) haben. Eine Handangel darf höchstens 5 Anbissstellen haben und muss ständig beaufsichtigt werden.",
+      "beleg": "§ 15 Abs. 1 Nr. 6 AVBayFiG; § 16 Abs. 1 und 2 AVBayFiG",
+      "quelle": "AVBayFiG"
+    },
+    {
+      "thema": "Setzkescher",
+      "text": "Setzkescher sind erlaubt. Sie müssen geräumig sein und aus knotenfreiem Textil bestehen. Das Hältern ist auf die kürzeste mögliche Dauer zu beschränken.",
+      "beleg": "§ 20 Abs. 1 AVBayFiG",
+      "quelle": "AVBayFiG"
+    },
+    {
+      "thema": "Echolot und Futterboot",
+      "text": "Echolot und Futterboot sind in BayFiG und AVBayFiG nicht geregelt. Verboten ist das Fischen mit Drohnen.",
+      "beleg": "§ 15 Abs. 1 Nr. 1 AVBayFiG; sonst keine Regelung (Volltext geprüft)",
+      "quelle": "AVBayFiG"
+    },
+    {
+      "thema": "Köderfisch",
+      "text": "Das Fischen mit lebendem Köderfisch ist verboten. Tote Fische dürfen als Köderfische verwendet werden.",
+      "beleg": "§ 15 Abs. 1 Nr. 3 AVBayFiG; § 21 Abs. 2 Satz 2 Nr. 1 AVBayFiG",
+      "quelle": "AVBayFiG"
+    },
+    {
+      "thema": "Besonderheiten",
+      "text": "Für den Bodensee gilt zusätzlich die Bodenseefischereiverordnung. Die Bezirke und Kreisverwaltungsbehörden können Schonzeiten, Schonmaße und Fangarten abweichend regeln. Baggerseen ohne Verbindung zu einem natürlichen Gewässer sind \"geschlossene Gewässer\" (Art. 2 Nr. 3 BayFiG).",
+      "beleg": "BoFiV; § 11 Abs. 5 und § 15 Abs. 2 und 3 AVBayFiG; Art. 2 Nr. 3 BayFiG",
+      "quelle": "AVBayFiG"
+    }
+  ],
+  "fische": [
+    {
+      "art": "Karpfen",
+      "mindestmass": "35 cm",
+      "schonzeit": "keine",
+      "beleg": "Anlage zu § 11 AVBayFiG, Nr. 2.38",
+      "quelle": "AVBayFiG",
+      "hinweis": "Gilt in allen Flussgebieten (Donau, Elbe, Rhein, Weser)."
+    },
+    {
+      "art": "Schleie",
+      "mindestmass": "26 cm",
+      "schonzeit": "1. Mai bis 30. Juni",
+      "beleg": "Anlage zu § 11 AVBayFiG",
+      "quelle": "AVBayFiG",
+      "hinweis": "Gilt in allen Flussgebieten."
+    },
+    {
+      "art": "Hecht",
+      "mindestmass": "50 cm",
+      "schonzeit": "15. Februar bis 30. April",
+      "beleg": "Anlage zu § 11 AVBayFiG, Nr. 2.36",
+      "quelle": "AVBayFiG",
+      "hinweis": "Gilt in allen Flussgebieten."
+    },
+    {
+      "art": "Zander",
+      "mindestmass": "50 cm",
+      "schonzeit": "15. Februar bis 30. April",
+      "beleg": "Anlage zu § 11 AVBayFiG",
+      "quelle": "AVBayFiG",
+      "hinweis": "Gilt in allen Flussgebieten."
+    },
+    {
+      "art": "Aal",
+      "mindestmass": "50 cm",
+      "schonzeit": "1. Oktober bis 31. Dezember",
+      "beleg": "Anlage zu § 11 AVBayFiG, Nr. 2.30",
+      "quelle": "AVBayFiG",
+      "hinweis": "Gilt nur in den Flussgebieten Elbe, Rhein und Weser. Im Donau-Gebiet steht in der Anlage keine Regelung."
+    },
+    {
+      "art": "Wels",
+      "mindestmass": "keins",
+      "schonzeit": "keine",
+      "beleg": "Anlage zu § 11 AVBayFiG (Fische ohne Schonbestimmungen)",
+      "quelle": "AVBayFiG",
+      "hinweis": ""
+    }
+  ],
+  "kurz": [
+    "Fischereischein und Nachweis der Fischereiabgabe mitführen",
+    "Karpfen: Mindestmaß 35 cm, keine Schonzeit",
+    "Höchstens 2 Ruten (Handangeln) mit zusammen höchstens 6 Haken",
+    "Nachtangeln im Landesrecht nicht verboten; Fischen mit Drohnen verboten"
+  ],
+  "unsicher": [
+    "Rutenzahl und Schonzeiten können per Verordnung der Bezirke oder befristete Anordnung der Kreisverwaltungsbehörde abweichen (§ 11 Abs. 5, § 15 Abs. 2 und 3 AVBayFiG). Bezirksverordnungen wurden nicht geprüft.",
+    "§ 15 Abs. 1 Nr. 1 AVBayFiG verbietet das Fischen unter Verwendung von elektrischen Lichtquellen. Ob das Stirnlampen oder Bissanzeiger-Leuchten betrifft, ist aus dem Gesetzestext allein nicht klar.",
+    "Bodenseefischereiverordnung (BoFiV): nur Existenz und Geltung geprüft, Mindestmaße/Schonzeiten für Karpfen dort nicht ausgewertet.",
+    "Graskarpfen: in der Anlage nicht aufgeführt, keine Regelung gefunden (Volltext der Anlage nur per Suchbegriff geprüft).",
+    "Aufgrund von Art. 46 Abs. 2 BayFiG braucht man in geschlossenen Gewässern (Art. 2 Nr. 1 und 2) für andere Fangarten als Handangel keinen Schein; für Karpfenangler mit Handangel ohne Bedeutung.",
+    "Fischereiabgabe laut § 9 AVBayFiG: 40 EUR für fünf Jahre, 15 EUR für den Jahresfischereischein (Beträge können sich ändern, nicht in die Seite aufgenommen).",
+    "Schonmaß wird laut § 11 Abs. 3 AVBayFiG von der Kopfspitze bis zum Ende der zusammengelegten Schwanzflosse gemessen."
+  ],
+  "freigegeben": true
+}
