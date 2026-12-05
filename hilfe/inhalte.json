@@ -2993,11 +2993,11 @@
    "links": [],
    "de": {
     "f": "Wie bekomme ich die App als Testangler?",
-    "a": "Melde dich auf carpd.de an – ohne Bestätigungs-Mail, die Anmeldung gilt sofort. iPhone: Gleich danach zeigt dir die Seite den Knopf „App jetzt laden (TestFlight)“, der Link kommt auch per Mail – lade TestFlight aus dem App Store, öffne den Link und tippe auf „Akzeptieren“ und „Installieren“. Android: Gleich danach zeigt dir die Seite den Link zu Google Play, er kommt auch per Mail – öffne ihn auf dem Handy, am besten in Chrome, tippe auf „Tester werden“ und installiere CarpD."
+    "a": "Melde dich auf carpd.de an – ohne Bestätigungs-Mail, die Anmeldung gilt sofort. iPhone: Gleich danach zeigt dir die Seite den Knopf „App jetzt laden (TestFlight)“, der Link kommt auch per Mail – lade TestFlight aus dem App Store, öffne den Link und tippe auf „Akzeptieren“ und „Installieren“. Android: Gleich danach zeigt dir die Seite den Knopf „CarpD auf Android einrichten“, er kommt auch per Mail – öffne ihn auf dem Handy, dann führen dich zwei Schritte durch: „Tester werden“ und „CarpD installieren“ (carpd.de/android.html)."
    },
    "en": {
     "f": "How do I get the app as a test angler?",
-    "a": "Sign up on carpd.de/uk – no confirmation email, your sign-up counts straight away. Your invitation arrives by email (on iPhone the page also shows the TestFlight button right away): on iPhone and Android within a few minutes (TestFlight or Google Play). On Android the page also shows the Google Play link right away – open it on your phone, ideally in Chrome, and tap “Become a tester”."
+    "a": "Sign up on carpd.de/uk – no confirmation email, your sign-up counts straight away. Your invitation arrives by email (on iPhone the page also shows the TestFlight button right away): on iPhone and Android within a few minutes (TestFlight or Google Play). On Android the page also shows the button “Set up CarpD on Android” right away – open it on your phone and follow the two steps: “Become a tester” and “Install CarpD” (carpd.de/android.html?l=en)."
    }
   },
   {

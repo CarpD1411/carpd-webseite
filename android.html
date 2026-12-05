@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CarpD auf Android einrichten</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="seite.css">
+  <link rel="stylesheet" href="marke.css">
+  <style>
+    /* Android-Einrichtung (seit 06.12.2026, offener Test bei Google Play): immer nur EIN Schritt sichtbar,
+       damit niemand „Tester werden“ überspringt. Link kommt aus der Einladungs-Mail (testmail) und von warteliste.html. */
+    .fortschritt { display: flex; gap: 8px; margin: 8px 0 22px; }
+    .fortschritt span { flex: 1; height: 6px; border-radius: 3px; background: var(--linie); transition: background 200ms ease; }
+    .fortschritt span.an { background: var(--oliv); }
+    .zaehl { font-family: var(--marke); font-weight: 600; font-size: 20px; color: var(--neben); margin: 0; }
+    .schritt h1 { margin-top: 4px; }
+    .schritt[hidden] { display: none; }
+    .gross-knopf { width: 100%; max-width: 440px; min-height: 72px; font-size: 26px; margin: 18px 0 10px; }
+    .weiter { width: 100%; max-width: 440px; margin-top: 14px; }
+    .hinweis { margin: 6px 0 0; }
+    .zurueck { background: none; border: 0; padding: 12px 0; color: var(--oliv-hell); font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    details.hilfe { margin-top: 34px; padding: 16px 18px; border-radius: 16px; background: var(--flaeche); }
+    details.hilfe summary { cursor: pointer; font-family: var(--marke); font-weight: 600; font-size: 20px; }
+    details.hilfe ol { padding-left: 22px; margin: 12px 0 0; }
+    details.hilfe li { margin: 8px 0; }
+    .iphone-hinweis { padding: 12px 14px; border-left: 4px solid var(--oliv); background: var(--schein); border-radius: 10px; }
+  </style>
+</head>
+<body class="unterseite-schein">
+  <header class="leiste">
+    <div class="breite">
+      <a class="marke" href="index.html"><img src="logo.svg" alt="" width="36" height="36"><span>Carp<span class="d">D</span></span></a>
+      <nav>
+        <a href="hilfe/">Hilfe &amp; FAQ</a>
+        <button class="mond" type="button" data-rotlicht aria-pressed="false" title="Rotlicht-Modus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Rotlicht</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="text">
+    <p class="iphone-hinweis" id="iphone" hidden></p>
+    <div class="fortschritt" aria-hidden="true"><span></span><span></span></div>
+
+    <section class="schritt" id="s1">
+      <p class="zaehl" data-t="zaehl1"></p>
+      <h1 data-t="titel1"></h1>
+      <p data-t="text1"></p>
+      <a class="knopf gross-knopf" id="testerKnopf" href="https://play.google.com/apps/testing/de.carpd.app" target="_blank" rel="noopener" data-t="knopf1"></a>
+      <p class="klein hinweis" data-t="hinweis1"></p>
+      <button class="knopf leer weiter" type="button" data-weiter="2" data-t="erledigt"></button>
+    </section>
+
+    <section class="schritt" id="s2" hidden>
+      <p class="zaehl" data-t="zaehl2"></p>
+      <h1 data-t="titel2"></h1>
+      <p data-t="text2"></p>
+      <a class="knopf gross-knopf" href="https://play.google.com/store/apps/details?id=de.carpd.app" target="_blank" rel="noopener" data-t="knopf2"></a>
+      <p class="klein hinweis" data-t="hinweis2"></p>
+      <button class="knopf leer weiter" type="button" data-weiter="3" data-t="erledigt"></button>
+      <p><button class="zurueck" type="button" data-weiter="1" data-t="zurueck"></button></p>
+    </section>
+
+    <section class="schritt" id="s3" hidden>
+      <p class="zaehl" data-t="zaehl3"></p>
+      <h1 data-t="titel3"></h1>
+      <p data-t="text3"></p>
+      <p data-t="text3b"></p>
+      <p id="testplan" hidden><a href="testplan.html">Was soll ich testen? Zum kurzen Testplan</a></p>
+      <p><button class="zurueck" type="button" data-weiter="2" data-t="zurueck"></button></p>
+    </section>
+
+    <details class="hilfe" id="hilfe">
+      <summary data-t="hilfeTitel"></summary>
+      <ol>
+        <li data-t="h1"></li>
+        <li data-t="h2"></li>
+        <li data-t="h3"></li>
+        <li data-t="h4"></li>
+      </ol>
+      <p class="klein" data-t="h5"></p>
+    </details>
+  </main>
+  <footer>
+    <div class="breite">
+      <span><strong style="color:var(--text)" data-t="gruss"></strong> · <a href="index.html" id="startLink">carpd.de</a></span>
+      <span><a href="impressum.html" id="impLink" data-t="impressum"></a> · <a href="datenschutz.html" id="dsLink" data-t="datenschutz"></a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var T = {
+        de: {
+          titel: 'CarpD auf Android einrichten',
+          zaehl1: 'Schritt 1 von 2', zaehl2: 'Schritt 2 von 2', zaehl3: 'Geschafft',
+          titel1: 'Tester werden',
+          text1: 'Tippe auf den Knopf. Google Play geht auf – tippe dort auf „Tester werden“.',
+          knopf1: 'Tester werden',
+          hinweis1: 'Danach komm hierher zurück (Zurück-Taste) und tippe auf „Erledigt, weiter“.',
+          erledigt: 'Erledigt, weiter',
+          titel2: 'CarpD installieren',
+          text2: 'Jetzt kannst du CarpD aus dem Play Store laden.',
+          knopf2: 'CarpD installieren',
+          hinweis2: 'Steht dort „App nicht verfügbar“? Dann schau unten in die Hilfe.',
+          zurueck: 'Zurück zum vorigen Schritt',
+          titel3: 'Fertig – Tight Lines!',
+          text3: 'Öffne CarpD und leg unter Mehr → Konto ein Konto mit Spitznamen an. Nimmst du dieselbe Mailadresse wie bei der Anmeldung, erkennt dich die App als Testangler – mit 1 Jahr CarpD Pro ab dem Start.',
+          text3b: 'Was gut ist und was fehlt, sagst du uns direkt in der App unter Mehr → „Feedback & Fehler melden“.',
+          hilfeTitel: 'Klappt etwas nicht?',
+          h1: 'Google zeigt „App nicht verfügbar“ oder einen Fehler: Du hast „Tester werden“ noch nicht angetippt. Geh zu Schritt 1 und mach ihn nochmal.',
+          h2: 'Mehrere Google-Konten auf dem Handy? Tipp im Play Store oben rechts auf dein Profilbild und wähl das Konto, mit dem du „Tester werden“ angetippt hast.',
+          h3: 'Der Knopf öffnet nichts? Öffne diese Seite im Browser Chrome (nicht in der Mail-App) und versuch es nochmal.',
+          h4: 'Nach „Tester werden“ kann es ein paar Minuten dauern, bis die App im Play Store auftaucht.',
+          h5: 'Hilft das alles nicht, schreib uns an test@carpd.de – wir helfen dir.',
+          iphone: 'Diese Anleitung ist für Android. Fürs iPhone: Lade TestFlight aus dem App Store und öffne den Link aus deiner Einladungs-Mail.',
+          gruss: 'Tight Lines!', impressum: 'Impressum', datenschutz: 'Datenschutz',
+          start: 'index.html', imp: 'impressum.html', ds: 'datenschutz.html'
+        },
+        en: {
+          titel: 'Set up CarpD on Android',
+          zaehl1: 'Step 1 of 2', zaehl2: 'Step 2 of 2', zaehl3: 'Done',
+          titel1: 'Become a tester',
+          text1: 'Tap the button. Google Play opens – tap “Become a tester” there.',
+          knopf1: 'Become a tester',
+          hinweis1: 'Then come back here (back button) and tap “Done, next”.',
+          erledigt: 'Done, next',
+          titel2: 'Install CarpD',
+          text2: 'Now you can get CarpD from the Play Store.',
+          knopf2: 'Install CarpD',
+          hinweis2: 'Does it say the app isn’t available? Then check the help below.',
+          zurueck: 'Back to the previous step',
+          titel3: 'Done – tight lines!',
+          text3: 'Open CarpD and create an account with a nickname under More → Account. If you use the same email address you signed up with, the app recognises you as a test angler – with 1 year of CarpD Pro from launch.',
+          text3b: 'Tell us what works and what’s missing right in the app under More → “Feedback & report a bug”.',
+          hilfeTitel: 'Something not working?',
+          h1: 'Google says the app isn’t available or shows an error: you haven’t tapped “Become a tester” yet. Go to step 1 and do it again.',
+          h2: 'Several Google accounts on your phone? In the Play Store tap your profile picture at the top right and pick the account you tapped “Become a tester” with.',
+          h3: 'The button doesn’t open anything? Open this page in the Chrome browser (not in your email app) and try again.',
+          h4: 'After “Become a tester” it can take a few minutes until the app shows up in the Play Store.',
+          h5: 'If none of that helps, email us at test@carpd.de – we’ll help you.',
+          iphone: 'These steps are for Android. On iPhone: get TestFlight from the App Store and open the link in your invitation email.',
+          gruss: 'Tight Lines!', impressum: 'Legal notice', datenschutz: 'Privacy',
+          start: 'uk/', imp: 'uk/legal.html', ds: 'uk/privacy.html'
+        },
+        hr: {
+          titel: 'Postavi CarpD na Androidu',
+          zaehl1: 'Korak 1 od 2', zaehl2: 'Korak 2 od 2', zaehl3: 'Gotovo',
+          titel1: 'Postani tester',
+          text1: 'Dodirni gumb. Otvorit će se Google Play – ondje dodirni „Postani tester”.',
+          knopf1: 'Postani tester',
+          hinweis1: 'Zatim se vrati ovamo (tipka natrag) i dodirni „Gotovo, dalje”.',
+          erledigt: 'Gotovo, dalje',
+          titel2: 'Instaliraj CarpD',
+          text2: 'Sada CarpD možeš preuzeti iz Play Storea.',
+          knopf2: 'Instaliraj CarpD',
+          hinweis2: 'Piše li da aplikacija nije dostupna? Pogledaj pomoć ispod.',
+          zurueck: 'Natrag na prethodni korak',
+          titel3: 'Gotovo – Bistro!',
+          text3: 'Otvori CarpD i pod Više → Račun otvori račun s nadimkom. Ako koristiš istu e-mail adresu kao pri prijavi, aplikacija te prepoznaje kao testera – s 1 godinom CarpD Pro od pokretanja.',
+          text3b: 'Što je dobro, a što nedostaje, reci nam izravno u aplikaciji pod Više → Povratne informacije i greške.',
+          hilfeTitel: 'Nešto ne radi?',
+          h1: 'Google javlja da aplikacija nije dostupna ili prikazuje grešku: još nisi dodirnuo/la „Postani tester”. Vrati se na korak 1 i ponovi ga.',
+          h2: 'Više Google računa na mobitelu? U Play Storeu dodirni sliku profila gore desno i odaberi račun s kojim si dodirnuo/la „Postani tester”.',
+          h3: 'Gumb ništa ne otvara? Otvori ovu stranicu u pregledniku Chrome (ne u aplikaciji za e-poštu) i pokušaj ponovno.',
+          h4: 'Nakon „Postani tester” može proći nekoliko minuta dok se aplikacija ne pojavi u Play Storeu.',
+          h5: 'Ako ništa od toga ne pomogne, piši nam na test@carpd.de – pomoći ćemo ti.',
+          iphone: 'Ove upute su za Android. Za iPhone: preuzmi TestFlight iz App Storea i otvori poveznicu iz e-maila s pozivnicom.',
+          gruss: 'Bistro!', impressum: 'Impresum', datenschutz: 'Privatnost',
+          start: 'hr/', imp: 'hr/impresum.html', ds: 'hr/privatnost.html'
+        },
+        it: {
+          titel: 'Configura CarpD su Android',
+          zaehl1: 'Passo 1 di 2', zaehl2: 'Passo 2 di 2', zaehl3: 'Fatto',
+          titel1: 'Diventa un tester',
+          text1: 'Tocca il pulsante. Si apre Google Play – lì tocca «Diventa un tester».',
+          knopf1: 'Diventa un tester',
+          hinweis1: 'Poi torna qui (tasto indietro) e tocca «Fatto, avanti».',
+          erledigt: 'Fatto, avanti',
+          titel2: 'Installa CarpD',
+          text2: 'Ora puoi scaricare CarpD dal Play Store.',
+          knopf2: 'Installa CarpD',
+          hinweis2: 'Dice che l’app non è disponibile? Guarda l’aiuto qui sotto.',
+          zurueck: 'Torna al passo precedente',
+          titel3: 'Fatto – Tight Lines!',
+          text3: 'Apri CarpD e crea un account con un nickname in Altro → Account. Se usi lo stesso indirizzo e-mail dell’iscrizione, l’app ti riconosce come tester – con 1 anno di CarpD Pro dal lancio.',
+          text3b: 'Cosa funziona e cosa manca? Diccelo direttamente nell’app in Altro → «Feedback e segnala un errore».',
+          hilfeTitel: 'Qualcosa non funziona?',
+          h1: 'Google dice che l’app non è disponibile o mostra un errore: non hai ancora toccato «Diventa un tester». Torna al passo 1 e ripetilo.',
+          h2: 'Più account Google sul telefono? Nel Play Store tocca l’immagine del profilo in alto a destra e scegli l’account con cui hai toccato «Diventa un tester».',
+          h3: 'Il pulsante non apre niente? Apri questa pagina nel browser Chrome (non nell’app di posta) e riprova.',
+          h4: 'Dopo «Diventa un tester» possono passare alcuni minuti prima che l’app compaia nel Play Store.',
+          h5: 'Se niente di tutto questo aiuta, scrivici a test@carpd.de – ti aiutiamo noi.',
+          iphone: 'Queste istruzioni sono per Android. Su iPhone: scarica TestFlight dall’App Store e apri il link dell’e-mail di invito.',
+          gruss: 'Tight Lines!', impressum: 'Note legali', datenschutz: 'Privacy',
+          start: 'it/', imp: 'it/note-legali.html', ds: 'it/privacy.html'
+        }
+      };
+
+      // Sprache: ?l=de|en|hr|it (Links aus Mail und Bestätigungsseite), sonst Sprache des Handys, sonst Deutsch
+      var p = new URLSearchParams(location.search);
+      var sp = (p.get('l') || p.get('sprache') || (navigator.language || '').slice(0, 2)).toLowerCase();
+      if (!T[sp]) sp = 'de';
+      var t = T[sp];
+      document.documentElement.lang = sp;
+      document.title = t.titel + ' – CarpD';
+      document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')]; });
+      document.querySelector('.leiste .marke').setAttribute('href', t.start);
+      document.getElementById('startLink').setAttribute('href', t.start);
+      document.getElementById('impLink').setAttribute('href', t.imp);
+      document.getElementById('dsLink').setAttribute('href', t.ds);
+      if (sp !== 'de') document.querySelector('.leiste nav a').setAttribute('href', 'hilfe/?lang=en');
+      if (sp === 'de') document.getElementById('testplan').hidden = false;
+      if (/iPhone|iPad/i.test(navigator.userAgent)) { var ip = document.getElementById('iphone'); ip.textContent = t.iphone; ip.hidden = false; }
+
+      // Zähler (wie zaehler.js, gleiche Angaben, ohne Cookies): jeder Schritt einzeln, damit man sieht, wo Leute hängen bleiben
+      function zaehlen(seite) {
+        if (!/(^|\.)carpd\.de$/.test(location.hostname) || navigator.webdriver) return;
+        try {
+          var von = ''; try { von = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+          if (von === location.hostname) von = '';
+          var daten = JSON.stringify({ seite: seite, sprache: sp, bs: (navigator.language || '').slice(0, 5), quelle: p.get('utm_source') || '',
+            medium: p.get('utm_medium') || '', kanal: p.get('kanal') || '', von: von, handy: /Mobi|Android|iPhone/i.test(navigator.userAgent) });
+          var ziel = 'https://pajfamucnxdhnhrekykr.supabase.co/functions/v1/clever-function';
+          if (navigator.sendBeacon) navigator.sendBeacon(ziel, new Blob([daten], { type: 'text/plain' }));
+        } catch (e) { /* Zähler darf die Seite nie stören */ }
+      }
+
+      // Schritt merken (im Tab), damit man nach dem Ausflug zu Google Play an derselben Stelle weitermacht
+      function merken(n) { try { sessionStorage.setItem('carpd_android_schritt', String(n)); } catch (e) {} }
+      function gemerkt() { try { return Number(sessionStorage.getItem('carpd_android_schritt')) || 1; } catch (e) { return 1; } }
+      var gezaehlt = {};
+      function zeigen(n, scrollen) {
+        [1, 2, 3].forEach(function (i) { document.getElementById('s' + i).hidden = i !== n; });
+        document.querySelectorAll('.fortschritt span').forEach(function (s, i) { s.classList.toggle('an', i < Math.min(n, 2)); });
+        document.getElementById('hilfe').hidden = n === 3;
+        merken(n);
+        if (!gezaehlt[n]) { gezaehlt[n] = true; zaehlen(n === 1 ? '/android.html' : n === 2 ? '/android.html#2-installieren' : '/android.html#3-fertig'); }
+        if (scrollen) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('[data-weiter]').forEach(function (b) {
+        b.addEventListener('click', function () { zeigen(Number(b.getAttribute('data-weiter')), true); });
+      });
+      // Wer auf „Tester werden“ getippt hat, sieht beim Zurückkommen schon Schritt 2 (Google Play öffnet in einem neuen Tab/der App)
+      document.getElementById('testerKnopf').addEventListener('click', function () { zaehlen('/android.html#1-tester'); setTimeout(function () { zeigen(2, false); }, 800); });
+      zeigen(gemerkt(), false);
+      window.addEventListener('pageshow', function (e) { if (e.persisted) zeigen(gemerkt(), false); });
+    })();
+  </script>
+  <script src="rotlicht.js"></script>
+</body>
+</html>

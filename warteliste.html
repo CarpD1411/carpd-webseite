@@ -157,38 +157,30 @@
             '<p class="klein">Bist du gerade am Computer? Der Link steht auch in der Mail, die du gerade bekommen hast (schau notfalls im Spam-Ordner). Öffne ihn auf dem iPhone.</p><p><a href="testplan.html">Was soll ich testen? Zum kurzen Testplan</a></p>';
           text.parentNode.insertBefore(kasten, text.nextSibling);
         }
-        // Android (seit 06.12.2026 offener Test bei Google Play: sofort, keine Freischaltung mehr). Derselbe Link wie in der
-        // Einladungs-Mail der Funktion testmail (Test-Teilnahme bei Google Play) – zum Merken/Kopieren.
+        // Android (seit 06.12.2026 offener Test bei Google Play: sofort, keine Freischaltung mehr): ein großer Knopf zur
+        // Schritt-Seite android.html (1. Tester werden, 2. installieren) – dieselbe Seite wie in der Einladungs-Mail (testmail).
         if (s === 'testok' && app === 'android') {
-          var PLAY = 'https://play.google.com/apps/testing/de.carpd.app';
+          var spA = hr ? 'hr' : it ? 'it' : en ? 'en' : 'de';
           text.textContent = hr
-            ? 'Unutra si. Možeš odmah krenuti – otvori ovu poveznicu na Android mobitelu:'
+            ? 'Unutra si i možeš odmah krenuti. Na Android mobitelu dodirni gumb – dva koraka i aplikacija je tvoja:'
             : it
-            ? 'Ci sei. Puoi iniziare subito – apri questo link sul tuo telefono Android:'
+            ? 'Ci sei e puoi iniziare subito. Sul telefono Android tocca il pulsante – due passi e l’app è tua:'
             : en
-            ? 'You’re in. You can start right away – open this link on your Android phone:'
-            : 'Du bist dabei. Du kannst sofort loslegen – öffne diesen Link auf deinem Android-Handy:';
+            ? 'You’re in and can start right away. On your Android phone tap the button – two steps and the app is yours:'
+            : 'Du bist dabei und kannst sofort loslegen. Tipp auf deinem Android-Handy auf den Knopf – zwei Schritte, dann hast du die App:';
           var kastenA = document.createElement('div');
-          kastenA.innerHTML =
-            '<div class="play-link"><code></code><button type="button" class="knopf klein leer"></button></div>' +
-            '<p class="klein"></p>' + (!hr && !it && !en ?'<p><a href="testplan.html">Was soll ich testen? Zum kurzen Testplan</a></p>' : '');
-          var link = document.createElement('a');
-          link.href = PLAY; link.rel = 'noopener'; link.textContent = PLAY;
-          kastenA.querySelector('code').appendChild(link);
-          var kopieren = kastenA.querySelector('button');
-          var kopierText = hr ? 'Kopiraj poveznicu' : it ? 'Copia link' : en ? 'Copy link' : 'Link kopieren';
-          kopieren.textContent = kopierText;
-          kopieren.addEventListener('click', function () {
-            var fertig = function () { kopieren.textContent = hr ? 'Kopirano ✓' : it ? 'Copiato ✓' : en ? 'Copied ✓' : 'Kopiert ✓'; setTimeout(function () { kopieren.textContent = kopierText; }, 2500); };
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PLAY).then(fertig, function () {});
-          });
+          kastenA.innerHTML = '<p><a class="knopf app-knopf" rel="noopener"></a></p><p class="klein"></p>' +
+            (!hr && !it && !en ? '<p><a href="testplan.html">Was soll ich testen? Zum kurzen Testplan</a></p>' : '');
+          var weiterA = kastenA.querySelector('a.app-knopf');
+          weiterA.href = 'android.html?l=' + spA;
+          weiterA.textContent = hr ? 'Postavi CarpD na Androidu' : it ? 'Configura CarpD su Android' : en ? 'Set up CarpD on Android' : 'CarpD auf Android einrichten';
           kastenA.querySelector('p.klein').textContent = hr
-            ? 'Dodirni „Postani tester”, a zatim instaliraj CarpD preko Google Playa. Poveznicu ti šaljemo i e-mailom (po potrebi pogledaj u neželjenu poštu).'
+            ? 'Gledaš ovo na računalu? Isti gumb stiže ti i e-mailom – otvori ga na mobitelu (po potrebi pogledaj u neželjenu poštu).'
             : it
-            ? 'Tocca «Diventa un tester» e poi installa CarpD da Google Play. Ti mandiamo il link anche via e-mail (se serve, guarda nello spam).'
+            ? 'Sei al computer? Lo stesso pulsante ti arriva anche via e-mail – aprilo sul telefono (se serve, guarda nello spam).'
             : en
-            ? 'Tap “Become a tester”, then install CarpD from Google Play. We’ll also email you the link (check your spam folder if needed).'
-            : 'Tippe auf „Tester werden“ und installiere CarpD danach über Google Play. Wir schicken dir den Link auch per Mail (schau notfalls im Spam-Ordner).';
+            ? 'On a computer right now? You also get the same link by email – open it on your phone (check your spam folder if needed).'
+            : 'Bist du gerade am Computer? Denselben Link bekommst du auch per Mail – öffne ihn auf dem Handy (schau notfalls im Spam-Ordner).';
           text.parentNode.insertBefore(kastenA, text.nextSibling);
         }
         knopf.hidden = true;
