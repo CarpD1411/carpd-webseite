@@ -1,67 +1,68 @@
 {
   "land": "Hessen",
   "geprueft_am": "2026-12-05",
+  "freigegeben": true,
   "quellen": [
     {
       "kurz": "HFischG",
       "titel": "Hessisches Fischereigesetz",
-      "url": "https://www.rv.hessenrecht.hessen.de/perma?j=FischG_HE",
-      "fassung": "vom 17. November 2022 (GVBl. S. 576); Textgrundlage der Prüfung: Wortlaut im Gesetz- und Verordnungsblatt Nr. 36 vom 28. November 2022 (https://rp-kassel.hessen.de/sites/rp-kassel.hessen.de/files/2023-05/hessisches_fischereigesetz_november_2022.pdf). Das Landesrechtsportal nennt als letzte Änderung Art. 36 des Gesetzes vom 16. Dezember 2025 (GVBl. 2025 Nr. 110); die geänderten Stellen wurden nicht einzeln geprüft."
+      "url": "https://rp-kassel.hessen.de/sites/rp-kassel.hessen.de/files/2023-05/hessisches_fischereigesetz_november_2022.pdf",
+      "fassung": "vom 17. November 2022 (GVBl. S. 576), geändert durch Art. 36 des Ersten Bürokratieabbaugesetzes vom 16. Dezember 2025 (GVBl. 2025 Nr. 110, nur § 7 Satz 3; ohne früheren Änderungsvermerk). Geprüft 05.12.2026 am Wortlaut GVBl. 2022 Nr. 36 (PDF beim RP Kassel) und GVBl. 2025 Nr. 110 (starweb.hessen.de)"
     },
     {
       "kurz": "HFischV",
-      "titel": "Verordnung über die gute fachliche Praxis in der Fischerei und den Schutz der Fische, die Fischerprüfung, die Fischereiabgabe und die Hegegemeinschaften (Hessische Fischereiverordnung)",
+      "titel": "Hessische Fischereiverordnung",
       "url": "https://starweb.hessen.de/cache/GVBL/2023/00015.pdf",
-      "fassung": "vom 14. April 2023 (GVBl. S. 318), Wortlaut im Gesetz- und Verordnungsblatt Nr. 15 vom 28. April 2023; spätere Änderungen nicht geprüft"
+      "fassung": "vom 14. April 2023 (GVBl. S. 318), geändert durch Art. 37 des Ersten Bürokratieabbaugesetzes vom 16. Dezember 2025 (GVBl. 2025 Nr. 110, nur § 18 Abs. 3 und § 34 Abs. 1; ohne früheren Änderungsvermerk). Geprüft am Wortlaut GVBl. 2023 Nr. 15"
     }
   ],
   "regeln": [
     {
       "thema": "Fischereischein",
-      "text": "Den Fischfang dürfen nur Inhaber eines gültigen Fischereischeins ausüben. Der Schein gilt nur mit amtlichem Lichtbildausweis. Der Nachweis über die Fischereiabgabe ist mitzuführen.",
-      "beleg": "§ 29 Abs. 1, § 30 Abs. 2, § 35 Abs. 1 HFischG",
+      "text": "Angeln darf nur, wer einen gültigen Fischereischein hat. Er gilt nur zusammen mit einem amtlichen Lichtbildausweis und muss mitgeführt werden, ebenso der Nachweis über die Fischereiabgabe (10 Euro im Jahr). Den Fischereischein gibt es ab 14 Jahren mit bestandener Fischerprüfung.",
+      "beleg": "§ 29 Abs. 1, § 30 Abs. 1 und 2, § 35 Abs. 1 HFischG; § 27 Abs. 1 HFischV",
       "quelle": "HFischG"
     },
     {
-      "thema": "Ausnahmen vom Fischereischein",
-      "text": "Jugendliche ab 10 bis unter 16 Jahren dürfen mit der Handangel ohne Schein angeln, wenn ein volljähriger Scheininhaber sie beaufsichtigt. Besucher ohne Wohnsitz im Inland können einen Besucherfischereischein für einen Monat im Kalenderjahr bekommen. Scheine anderer Bundesländer können anerkannt werden.",
-      "beleg": "§ 29 Abs. 4, § 33 Nr. 2, § 34 Abs. 1 Nr. 3, § 30 Abs. 3 HFischG",
+      "thema": "Jugendliche und Gäste",
+      "text": "Jugendliche von 10 bis 15 Jahren dürfen ohne Fischereischein mit der Handangel angeln, wenn ein volljähriger Scheininhaber sie beaufsichtigt; wer in Hessen wohnt, zahlt dafür 3,50 Euro Fischereiabgabe im Jahr. Für Besucher gibt es einen Besucherfischereischein für einen Monat im Kalenderjahr. Fischereischeine anderer Bundesländer werden anerkannt, wenn sie unter gleichwertigen Bedingungen erteilt wurden.",
+      "beleg": "§ 29 Abs. 4, § 30 Abs. 3, § 34 Abs. 1 Nr. 3, § 35 Abs. 1 HFischG; § 27 Abs. 1 Nr. 2 HFischV",
       "quelle": "HFischG"
-    },
-    {
-      "thema": "Nachtangeln",
-      "text": "Das Landesrecht verbietet Nachtangeln nicht. Beim Fischfang ist künstliches Licht verboten. Was am Gewässer gilt, steht im Erlaubnisschein.",
-      "beleg": "§ 9 HFischV; sonst keine Regelung zur Nacht in HFischG und HFischV",
-      "quelle": "HFischV"
     },
     {
       "thema": "Anzahl Ruten",
-      "text": "Eine Höchstzahl für Handangeln steht nicht in HFischG und HFischV. Fangsysteme mit mehr als einer Anbissstelle sind verboten.",
-      "beleg": "§ 9 Satz 2 HFischV; keine Rutenzahl geregelt",
+      "text": "Eine Höchstzahl an Ruten nennt das Landesrecht nicht. Verboten sind Fangsysteme mit mehr als einer Anbissstelle, die dem gleichzeitigen Fang mehrerer Fische dienen, sowie Hegene und Langleine.",
+      "beleg": "§ 9 HFischV",
+      "quelle": "HFischV"
+    },
+    {
+      "thema": "Nachtangeln",
+      "text": "Das Landesrecht verbietet Nachtangeln nicht. Künstliches Licht darf beim Fischfang nicht verwendet werden. Was am Gewässer gilt, steht im Erlaubnisschein.",
+      "beleg": "§ 9 HFischV",
       "quelle": "HFischV"
     },
     {
       "thema": "Setzkescher",
-      "text": "Setzkescher sind erlaubt, aber streng geregelt. Länge mindestens 3,50 m, Ringdurchmesser mindestens 0,50 m, knotenloses Material. Höchstens 1 kg Fisch je 100 Liter. Hältern höchstens bis zum Ende des Fangtages.",
-      "beleg": "§ 10 Abs. 1, 3 und 4 HFischV",
+      "text": "Setzkescher sind erlaubt, aber streng geregelt: mindestens 3,50 m lang, Ringe mindestens 0,50 m, knotenloses Material, möglichst waagerecht ausgelegt. Höchstens 1 kg Fisch je 100 Liter, nur unverletzte Fische und längstens bis zum Ende des Fangtages. Nicht erlaubt bei Wellenschlag, bei starkem Sunk und Schwall, in Bundeswasserstraßen und von nicht verankerten Booten aus.",
+      "beleg": "§ 10 HFischV",
       "quelle": "HFischV"
     },
     {
       "thema": "Echolot und Futterboot",
-      "text": "Echolot und Futterboot sind in HFischG und HFischV nicht geregelt. Setzkescher dürfen nicht von nicht verankerten Wasserfahrzeugen aus verwendet werden.",
-      "beleg": "§ 10 Abs. 5 HFischV; sonst keine Regelung (Volltext geprüft)",
+      "text": "Echolot und Futterboot regelt das Landesrecht nicht. Was am Gewässer erlaubt ist, steht im Erlaubnisschein.",
+      "beleg": "keine Regelung in HFischG und HFischV",
       "quelle": "HFischV"
     },
     {
-      "thema": "Köderfisch",
-      "text": "Krebse und lebende Wirbeltiere dürfen nicht als Köder verwendet werden. Lebende Köderfische sind damit verboten.",
+      "thema": "Köder",
+      "text": "Krebse und lebende Wirbeltiere dürfen nicht als Köder verwendet werden – lebende Köderfische sind also verboten.",
       "beleg": "§ 14 Abs. 5 HFischV",
       "quelle": "HFischV"
     },
     {
-      "thema": "Besonderheiten",
-      "text": "Gemeinschaftliches Fischen aus Wettbewerbsgründen (Preise, Pokale, Siegerermittlung) ist verboten. Hegepläne gehen Regeln im Erlaubnisschein vor. Der Besatz mit Karpfen (Teichformen) und Wels ist nur in ständig gegen Fischwechsel abgesperrten stehenden Gewässern erlaubt.",
-      "beleg": "§ 16 Abs. 2 HFischV; § 28 Abs. 3 HFischG; § 12 Abs. 2 HFischV",
+      "thema": "Wettfischen",
+      "text": "Gemeinschaftliches Fischen aus Wettbewerbsgründen (Preise, Pokale, Sieger und Platzierte) ist verboten.",
+      "beleg": "§ 16 Abs. 2 HFischV",
       "quelle": "HFischV"
     }
   ],
@@ -72,7 +73,7 @@
       "schonzeit": "15. März bis 31. Mai (nur Wildform)",
       "beleg": "§ 2 Abs. 1 HFischV",
       "quelle": "HFischV",
-      "hinweis": "Die Verordnung nennt nur den Karpfen in der Wildform mit Entnahmemaß 45 bis 60 cm. Für Teichformen steht in § 2 kein Maß und keine Schonzeit."
+      "hinweis": "Die Verordnung nennt nur den Karpfen in der Wildform, mit Höchstmaß 60 cm (Entnahmefenster 45 bis 60 cm). Für Teichformen wie Spiegler nennt sie kein Maß und keine Schonzeit."
     },
     {
       "art": "Schleie",
@@ -80,7 +81,7 @@
       "schonzeit": "1. Mai bis 30. Juni",
       "beleg": "§ 2 Abs. 1 HFischV",
       "quelle": "HFischV",
-      "hinweis": "Entnahmemaß 25 bis 45 cm."
+      "hinweis": "Höchstmaß 45 cm (Entnahmefenster 25 bis 45 cm)."
     },
     {
       "art": "Hecht",
@@ -88,7 +89,7 @@
       "schonzeit": "1. Februar bis 15. April",
       "beleg": "§ 2 Abs. 1 HFischV",
       "quelle": "HFischV",
-      "hinweis": "Entnahmemaß 50 bis 90 cm."
+      "hinweis": "Höchstmaß 90 cm (Entnahmefenster 50 bis 90 cm)."
     },
     {
       "art": "Zander",
@@ -96,7 +97,7 @@
       "schonzeit": "keine",
       "beleg": "§ 2 Abs. 1 HFischV",
       "quelle": "HFischV",
-      "hinweis": "Entnahmemaß ab 50 cm."
+      "hinweis": ""
     },
     {
       "art": "Aal",
@@ -104,30 +105,35 @@
       "schonzeit": "15. September bis 1. März",
       "beleg": "§ 2 Abs. 1 HFischV",
       "quelle": "HFischV",
-      "hinweis": "Entnahmemaß 50 bis 70 cm."
+      "hinweis": "Höchstmaß 70 cm (Entnahmefenster 50 bis 70 cm)."
     },
     {
       "art": "Wels",
       "mindestmass": "keins",
       "schonzeit": "keine",
-      "beleg": "§ 2 Abs. 1 HFischV (Wels nicht aufgeführt)",
+      "beleg": "keine Regelung in § 2 HFischV (Wels nicht aufgeführt)",
       "quelle": "HFischV",
       "hinweis": ""
     }
   ],
   "kurz": [
-    "Fischereischein mit Lichtbildausweis und Nachweis der Fischereiabgabe mitführen.",
+    "Fischereischein mit Lichtbildausweis und Nachweis der Fischereiabgabe mitführen",
     "Karpfen: Schonzeit und Entnahmemaß gelten nur für die Wildform, nicht für Teichformen wie Spiegler",
-    "Künstliches Licht beim Fischfang ist verboten; Nachtangeln selbst nicht.",
-    "Setzkescher: mindestens 3,50 m lang, nur bis zum Ende des Fangtages."
+    "Nachtangeln im Landesrecht nicht verboten; künstliches Licht beim Fischfang verboten",
+    "Setzkescher: mindestens 3,50 m lang, Fische nur bis zum Ende des Fangtages"
   ],
+  "tabelle": {
+    "ruten": "keine Höchstzahl im Gesetz",
+    "nacht": "nicht verboten",
+    "schein": "nötig (ab 14); Jugendliche 10–15 mit Aufsicht ohne Schein",
+    "karpfen": "Schonzeit 15.3.–31.5. und Maß 45–60 cm nur für die Wildform",
+    "extra": "Lebende Köderfische und Wettfischen verboten"
+  },
   "unsicher": [
-    "Beide Texte wurden aus dem Gesetz- und Verordnungsblatt (2022 bzw. 2023) gelesen, weil das Landesrechtsportal von hier nicht erreichbar war. Spätere Änderungen (HFischG zuletzt geändert 16.12.2025) wurden nicht verglichen.",
     "Ob § 9 HFischV (kein künstliches Licht beim Fischfang) Stirnlampen oder Leuchtposen meint, ist aus dem Wortlaut allein nicht klar.",
     "Karpfen: § 2 nennt nur die Wildform. Wie Behörden Wild- und Teichform am Wasser unterscheiden, steht nicht im Text.",
-    "Das Entnahmemaß hat bei vielen Arten eine Obergrenze (z. B. Karpfen 45 bis 60 cm). Wie die Seite das darstellt, sollte noch entschieden werden.",
-    "Rutenzahl: Es gibt keine gesetzliche Höchstzahl in HFischG/HFischV. Der Erlaubnisschein oder ein Hegeplan kann sie festlegen.",
-    "Besucherfischereischein: Ob 'Hauptwohnsitz im Ausland' oder 'kein Wohnsitz im Inland' gemeint ist, folgt dem Gesetzeswortlaut (§ 33 Nr. 2): 'keinen Wohnsitz im Inland'.",
-    "Die Höhe der Fischereiabgabe steht in § 27 HFischV (nicht ausgewertet)."
+    "Entnahmefenster mit Obergrenze (Karpfen-Wildform, Schleie, Hecht, Aal) sind Rechtsfakten und stehen in der Tabelle; § 2 Abs. 3, § 10 Abs. 1 Satz 2 und § 14 Abs. 2, 3 und 6 HFischV (Pflichten nach dem Fang) bewusst nicht auf der Seite.",
+    "Besucherfischereischein: Voraussetzungen in § 33 HFischG nicht selbst gelesen (laut Helfer: kein Wohnsitz im Inland); auf der Seite nur Geltungsdauer nach § 34.",
+    "Änderungen nach dem 22.12.2025 nicht prüfbar (Landesrechtsportal ausgefallen); Suche nach 2026er Änderungen ohne Treffer."
   ]
 }
