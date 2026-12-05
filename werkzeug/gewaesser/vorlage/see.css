@@ -114,5 +114,28 @@ section.lage, section.mehr, section.fakten, section.statistik, section.nachbarn,
 .steckbrief.regeln { grid-template-columns: 1fr; }
 .steckbrief.regeln dd { font-size: 17px; line-height: 1.45; }
 
+/* Karpfen-Seite: Landesrecht aller Bundesländer – am Computer eine Tabelle, am Handy eine Karte je Land */
+section.vergleich-abschnitt { padding-top: 8px; }
+.vergleich { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+.vergleich caption { caption-side: top; text-align: left; padding: 0 0 10px; font-size: 15px; color: var(--neben); }
+.vergleich thead th { text-align: left; padding: 6px 14px 10px 0; border-bottom: 1px solid var(--linie);
+  font-family: var(--marke); font-weight: 600; font-size: 16px; color: var(--neben); }
+.vergleich tbody th, .vergleich td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-top: 1px solid var(--linie); color: var(--text); }
+.vergleich tbody th { font-family: var(--marke); font-weight: 600; font-size: 19px; line-height: 1.25; }
+.vergleich tbody th a { color: var(--text); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .vergleich tbody th a:hover { color: var(--oliv-hell); } }
+.vergleich td.leer, .vergleich .offen th, .vergleich .offen td { color: var(--neben); }
+@media (max-width: 760px) {
+  .vergleich thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .vergleich, .vergleich caption, .vergleich tbody, .vergleich tr, .vergleich th, .vergleich td { display: block; width: auto; }
+  .vergleich tr { padding: 16px 0 12px; border-top: 1px solid var(--linie); }
+  .vergleich tbody th { border: 0; padding: 0 0 8px; font-size: 23px; }
+  .vergleich td { display: grid; grid-template-columns: 7.6em minmax(0, 1fr); gap: 10px; border: 0; padding: 4px 0; }
+  .vergleich td::before { content: attr(data-titel); color: var(--neben); font-size: 15px; line-height: 1.5; }
+  .vergleich td.leer { display: none; }
+  .vergleich .offen td { display: block; }
+  .vergleich .offen td::before { content: none; }
+}
+
 /* Suchfeld oben auf der Gewässer-Übersicht (Aussehen in suche.css) */
 section.suche-abschnitt { padding: 4px 0 14px; }

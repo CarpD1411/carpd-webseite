@@ -1,0 +1,27 @@
+{
+  "land": "Thüringen",
+  "geprueft_am": "2026-12-05",
+  "quellen": [
+    {
+      "kurz": "ThürFischG",
+      "titel": "Thüringer Fischereigesetz",
+      "url": "https://landesrecht.thueringen.de/perma?j=FischG_TH",
+      "fassung": "vom 18. September 2008 (GVBl. S. 315); aktuelle Fassung nicht abrufbar (Portal am 5. Dezember 2026 nicht erreichbar)"
+    },
+    {
+      "kurz": "ThürFischAVO",
+      "titel": "Ausführungsverordnung zum Thüringer Fischereigesetz",
+      "url": "https://landesrecht.thueringen.de/",
+      "fassung": "vom 11. August 2020; Text nicht aus dem amtlichen Portal gelesen"
+    }
+  ],
+  "regeln": [],
+  "fische": [],
+  "kurz": [],
+  "unsicher": [
+    "NICHT GEPRÜFT: Das Portal landesrecht.thueringen.de war am 5. Dezember 2026 nicht erreichbar (alle Abrufe liefen in Zeitüberschreitung). Aus dem amtlichen Gesetzestext wurde nichts gelesen. Alle Hauptfelder bleiben deshalb leer.",
+    "Nur aus Sekundärquellen (nicht belegt): Laut einer Demo-Seite von umwelt-online.de (ThürFischAVO vom 11. August 2020, § 1) gilt: Karpfen keine Schonzeit, 35 cm; Hecht 15. Februar bis 30. April, 50 cm; Zander 1. April bis 31. Mai, 45 cm; Aal 1. November bis 28. Februar, 50 cm; Wels keine Schonzeit, 50 cm. Schleie wurde nicht gesehen. Vor Veröffentlichung am amtlichen Text prüfen.",
+    "Nur aus Behörden- und Gemeindeseiten (nicht am Gesetz belegt): Fischereischein wird von den Gemeinden ausgestellt; es gibt einen Vierteljahres- bzw. Urlaubsfischereischein ohne Prüfung (genannt werden §§ 26 bis 29 ThürFischG und §§ 34, 35, 37 ThürFischAVO). Wie weit Friedfischangeln ohne Schein erlaubt ist, wurde nicht gefunden.",
+    "Nicht geprüft: Nachtangeln, Anzahl Ruten, Setzkescher, Echolot und Futterboot, Köderfisch, Besonderheiten. Das Thüringer Gesetz wurde 2014 und 2018 geändert; ob die ThürFischVO von 1994 noch gilt oder durch die ThürFischAVO ersetzt ist, ist ungeklärt."
+  ]
+}

@@ -127,5 +127,11 @@
     "Regeln für Naturschutzgebiete und einzelne Gewässer (z. B. Verordnungen nach § 32 Abs. 3 BbgFischG) wurden nicht geprüft.",
     "Die Höhe der Fischereiabgabe und Gebühren wurde nicht geprüft."
   ],
-  "freigegeben": true
+  "freigegeben": true,
+  "tabelle": {
+    "ruten": "höchstens 2",
+    "nacht": "nicht verboten (außer bei Koppelfischerei)",
+    "schein": "nötig – mit der Friedfischangel (ein Einzelhaken) auch ohne",
+    "extra": ""
+  }
 }

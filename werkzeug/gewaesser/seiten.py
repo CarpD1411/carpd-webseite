@@ -439,6 +439,11 @@ def regeln_fehler(d):
     fehler += [f'Quelle „{r["quelle"]}“ nicht in quellen' for r in d.get('regeln', []) + d.get('fische', [])
                if r.get('quelle') and r['quelle'] not in quellen_kurz]
     fehler += [f'Kurzpunkt zu lang: „{k[:40]}…“' for k in d.get('kurz', []) if len(k) > 100]
+    # Kurzwerte für die Karpfen-Seite (Vergleich aller Länder)
+    t = d.get('tabelle') or {}
+    fehler += [f'tabelle.{k} fehlt' for k in ('ruten', 'nacht', 'schein') if not t.get(k)]
+    fehler += [f'tabelle.{k} zu lang' for k, v in t.items() if len(v) > 70]
+    fehler += [f'verbotene Formulierung in tabelle.{k}' for k, v in t.items() if NICHT_SCHREIBEN.search(v)]
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d.get('geprueft_am', '')):
         fehler.append('geprueft_am fehlt')
     return fehler
@@ -480,6 +485,7 @@ def recht_kurz(land, see_seite=True):
         </ul>
         <p class="klein">Landesrecht, geprüft am {datum_de(d['geprueft_am'])}, ohne Gewähr. Was {wo} gilt, steht in deinem Erlaubnisschein – Verein oder Pächter können strengere Regeln haben.</p>
         <p class="recht-link"><a href="{e(url_land(land))}#fischereirecht">Alle Regeln, Schonzeiten und Mindestmaße {e(in_land(land))}</a></p>
+        <p class="recht-link"><a href="{KARPFEN_SEITE}">Ruten, Nachtangeln und Schein: alle Bundesländer im Vergleich</a></p>
       </div>
     </section>
 '''
@@ -522,9 +528,113 @@ def recht_voll(land):
 {regeln_html}
         </dl>
         <p class="klein">Quellen: {quellen_html}. Geprüft am {datum_de(d['geprueft_am'])}. Angaben ohne Gewähr – maßgeblich sind der aktuelle Gesetzestext und dein Erlaubnisschein.</p>
+        <p class="recht-link"><a href="{KARPFEN_SEITE}">Ruten, Nachtangeln und Schein: alle Bundesländer im Vergleich</a></p>
       </div>
     </section>
 '''
+
+
+# ---------- Karpfen-Seite: Landesrecht aller Bundesländer im Vergleich ----------
+# Davide 05.12.: keine Schonzeiten-Seite für alle Fische, sondern eine Seite mit dem, was beim Karpfenangeln zählt.
+# Werte aus "tabelle" der geprüften Regeldateien; Länder ohne Freigabe stehen als „prüfen wir gerade“ in der Liste.
+
+KARPFEN_SEITE = '/gewaesser/karpfenangeln-regeln/'
+
+
+def karpfen_kurz(d):
+    """Karpfen-Zeile der Fischtabelle als kurzer Satz, z. B. „Mindestmaß 35 cm, keine Schonzeit“."""
+    if d.get('tabelle', {}).get('karpfen'):
+        return d['tabelle']['karpfen']
+    f = next((f for f in d.get('fische', []) if f['art'] == 'Karpfen'), None)
+    if not f:
+        return 'keine Regel im Landesrecht'
+    mm, sz = f.get('mindestmass', ''), f.get('schonzeit', '')
+    teil_mm = 'kein Mindestmaß' if mm in ('keins', 'keine', '', '–') else f'Mindestmaß {mm}'
+    teil_sz = 'keine Schonzeit' if sz in ('keine', 'keins', '', '–') else f'Schonzeit {sz}'
+    return f'{teil_mm}, {teil_sz}'
+
+
+def karpfen_seite():
+    pfad_teile = [('Gewässer', '/gewaesser/'), ('Regeln fürs Karpfenangeln', KARPFEN_SEITE)]
+    pfad_html, pfad_ld = brotkrumen(pfad_teile)
+    zeilen, daten, offen, futterboot_geregelt = [], [], [], []
+    for land in sorted(LAND_KUERZEL):
+        d = regeln_von(land)
+        if not d:
+            offen.append(land)
+            zeilen.append(f'''            <tr class="offen">
+              <th scope="row">{e(land)}</th>
+              <td colspan="5">Prüfen wir gerade am Gesetzestext – kommt in Kürze.</td>
+            </tr>''')
+            continue
+        t = d['tabelle']
+        daten.append(d['geprueft_am'])
+        if t.get('futterboot') and not t['futterboot'].startswith('nicht geregelt'):
+            futterboot_geregelt.append(f'{land}: {t["futterboot"]}')
+        extra = e(t.get('extra', ''))
+        zeilen.append(f'''            <tr>
+              <th scope="row"><a href="{e(url_land(land))}#fischereirecht">{e(land)}</a></th>
+              <td data-titel="Ruten">{e(t["ruten"])}</td>
+              <td data-titel="Nachtangeln">{e(t["nacht"])}</td>
+              <td data-titel="Fischereischein">{e(t["schein"])}</td>
+              <td data-titel="Karpfen">{e(karpfen_kurz(d))}</td>
+              <td data-titel="Gut zu wissen"{'' if extra else ' class="leer"'}>{extra or '–'}</td>
+            </tr>''')
+    stand = datum_de(max(daten)) if daten else ''
+    futterboot = ('Echolot und Futterboot regelt keines der geprüften Landesgesetze – ob du sie nutzen darfst, steht im Erlaubnisschein.'
+                  if not futterboot_geregelt else
+                  'Echolot und Futterboot: ' + '; '.join(futterboot_geregelt) + '. In den anderen Ländern regelt das der Erlaubnisschein.')
+    noch_offen = (f' Noch in Prüfung: {", ".join(offen)}.' if offen else '')
+    titel = 'Karpfenangeln: Regeln in allen 16 Bundesländern | CarpD'
+    beschreibung = ('Wie viele Ruten, Nachtangeln, Fischereischein und Mindestmaß für Karpfen: das Landesrecht aller 16 '
+                    'Bundesländer im Vergleich – geprüft am Gesetzestext.')
+    h1 = 'Karpfenangeln: Was gilt in welchem Bundesland?'
+    url = DOMAIN + KARPFEN_SEITE
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebPage', 'url': url, 'name': titel, 'description': beschreibung, 'inLanguage': 'de',
+         'isPartOf': {'@type': 'WebSite', 'name': 'CarpD', 'url': DOMAIN + '/'}},
+        pfad_ld]}
+    hauptteil = f'''  <main>
+    <div class="kopf see-kopf">
+      <div class="breite">
+        <nav class="pfad" aria-label="Brotkrumen">{pfad_html}</nav>
+        <span class="plakette"><i></i> Landesrecht im Vergleich</span>
+        <h1>{e(h1)}</h1>
+        <p>Wie viele Ruten darfst du auslegen? Ist Nachtangeln erlaubt? Brauchst du einen Fischereischein? Hier steht, was das Landesrecht dazu sagt – für jedes Bundesland, geprüft am Gesetzestext.</p>
+      </div>
+    </div>
+
+    <section class="recht vergleich-abschnitt">
+      <div class="breite">
+        <table class="vergleich">
+          <caption>Landesrecht zum Karpfenangeln, Stand {stand}</caption>
+          <thead><tr><th scope="col">Bundesland</th><th scope="col">Ruten</th><th scope="col">Nachtangeln</th><th scope="col">Fischereischein</th><th scope="col">Karpfen</th><th scope="col">Gut zu wissen</th></tr></thead>
+          <tbody>
+{chr(10).join(zeilen)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="recht">
+      <div class="breite schmal">
+        <h2>So liest du die Tabelle</h2>
+        <ul class="paragraf">
+          <li>„Nicht verboten“ heißt: Das Landesgesetz verbietet es nicht. Verein, Pächter oder Behörde können es trotzdem verbieten – was an deinem See gilt, steht in deinem Erlaubnisschein.</li>
+          <li>{e(futterboot)}</li>
+          <li>Alle Regeln mit Paragraf, die Mindestmaße und Schonzeiten der anderen Fische und die Quellen findest du beim jeweiligen Bundesland.</li>
+        </ul>
+        <p class="klein">Geprüft am {stand} am amtlichen Gesetzestext, ohne Gewähr. Maßgeblich sind der aktuelle Gesetzestext und dein Erlaubnisschein.{e(noch_offen)}</p>
+      </div>
+    </section>
+{SUCHE_ABSCHNITT}
+{MEHR_KASTEN}
+
+{quellen(mit_wetter=False)}
+  </main>'''
+    schreiben(os.path.join(ZIEL, KARPFEN_SEITE.strip('/').split('/', 1)[1], 'index.html'),
+              rahmen(titel, beschreibung, url, ld, hauptteil, h1, False, True))
+    return KARPFEN_SEITE
 
 
 # ---------- Seite eines Sees ----------
@@ -782,7 +892,16 @@ def uebersichten_bauen(auswahl, alle):
         f'Für {zahl(n)} Seen zeigen wir, wie Luftdruck, Wind und Mond gerade stehen, dazu den Beißindex für Karpfen und einen '
         f'Steckbrief mit Größe, Ufer und Seen in der Nähe. Kostenlos und ohne Anmeldung. Wähle dein Bundesland oder einen der großen Seen.'
         + (spaeter if n < sum(gesamt_land.values()) else ''),
-        [('Bundesländer', laender), ('Die größten Seen', [see_eintrag(s, True) for s in gross(auswahl, 15)])], suche=True))
+        [('Bundesländer', laender), ('Die größten Seen', [see_eintrag(s, True) for s in gross(auswahl, 15)])],
+        zusatz=f'''
+    <section class="recht">
+      <div class="breite schmal">
+        <h2>Regeln fürs Karpfenangeln</h2>
+        <p class="neben">Wie viele Ruten, Nachtangeln, Fischereischein und Mindestmaß für Karpfen: das Landesrecht aller 16 Bundesländer auf einen Blick.</p>
+        <p class="recht-link"><a href="{KARPFEN_SEITE}">Alle Bundesländer im Vergleich</a></p>
+      </div>
+    </section>
+''', suche=True))
     adressen.append('/gewaesser/')
 
     # Bundesländer
@@ -867,6 +986,7 @@ if __name__ == '__main__':
         for s in auswahl:
             schreiben(os.path.join(ZIEL, s['slug'], 'index.html'), seite(s, wd, nach_slug, online, teil_von, mehrdeutig))
         hubs = uebersichten_bauen(auswahl, [s for s in seen if s['slug'] not in teil_von])
+        hubs.append(karpfen_seite())
         sitemap_schreiben(hubs + [url_see(s) for s in sorted(auswahl, key=lambda s: s['slug'])])
         suche_schreiben(auswahl)
         print(f'Welle bis {bis}: {len(auswahl)} Seen, {len(hubs)} Übersichtsseiten, Sitemap mit {len(hubs) + len(auswahl)} Adressen')

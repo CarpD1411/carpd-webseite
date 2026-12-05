@@ -126,5 +126,11 @@
     "Eine eigene Fischereiabgabe für Angler wurde im SächsFischG nicht gefunden (§ 34 nennt nur Mittel der Fischereiabgabe zum Stand 30. Juni 2012). Gebühren und Abgaben nicht weiter geprüft.",
     "Schutzgebiete, Schonbezirke und gewässerspezifische Regeln (Hegepläne, Allgemeinverfügungen nach § 2 SächsFischVO) wurden nicht geprüft."
   ],
-  "freigegeben": true
+  "freigegeben": true,
+  "tabelle": {
+    "ruten": "höchstens 2 (je Rute eine Anbissstelle)",
+    "nacht": "nicht verboten",
+    "schein": "nötig; Jugendfischereischein ab 9",
+    "extra": "Bissanzeiger ersetzen nicht die Aufsicht"
+  }
 }

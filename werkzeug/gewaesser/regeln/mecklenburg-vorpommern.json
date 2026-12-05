@@ -134,5 +134,11 @@
     "Begriff 'Touristenfischereischein': Das Gesetz spricht vom 'zeitlich befristeten Fischereischein' (§ 10 Nr. 2 LFischG M-V, § 1 Abs. 3 FSchVO M-V). Die Beschreibung 'Touristenfischereischein' stammt von der LALLF-Webseite.",
     "Naturschutzgebiete und Nationalparke (Nationalpark-Fischereiverordnung) und Schonbezirke wurden nicht geprüft."
   ],
-  "freigegeben": true
+  "freigegeben": true,
+  "tabelle": {
+    "ruten": "keine Höchstzahl im Gesetz",
+    "nacht": "nicht verboten",
+    "schein": "nötig ab 14; Touristenschein bis 28 Tage",
+    "extra": "Wettfischen verboten"
+  }
 }

@@ -127,5 +127,11 @@
     "Verwaltungsvorschriften, Hegepläne und Bundesrecht (zum Beispiel Tierschutzgesetz) wurden nicht geprüft.",
     "Gewässer- und Vereinsregeln im Erlaubnisschein (Ruten, Nacht, Setzkescher, Boote) sind nicht Teil dieser Prüfung."
   ],
-  "freigegeben": true
+  "freigegeben": true,
+  "tabelle": {
+    "ruten": "keine Höchstzahl im Gesetz",
+    "nacht": "nicht verboten",
+    "schein": "nötig, dazu Fischereiabgabe",
+    "extra": "Wettfischen verboten"
+  }
 }

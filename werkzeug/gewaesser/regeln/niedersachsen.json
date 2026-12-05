@@ -127,5 +127,11 @@
     "Die Aal-Verordnung (NAalVO) und Küstenregeln wurden nicht geprüft.",
     "Ob eine Stirnlampe unter Leuchten nach § 44 Abs. 1 Nr. 3 fällt, sagt der Gesetzestext nicht; er nennt nur Leuchten und Fackeln, die Tiere anlocken oder zusammentreiben."
   ],
-  "freigegeben": true
+  "freigegeben": true,
+  "tabelle": {
+    "ruten": "keine Höchstzahl im Gesetz",
+    "nacht": "nicht verboten",
+    "schein": "nicht vorgeschrieben – Ausweis und Erlaubnisschein",
+    "extra": ""
+  }
 }

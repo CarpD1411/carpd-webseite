@@ -128,5 +128,11 @@
     "Ob eine Stirnlampe unter Leuchten nach § 21 Abs. 1 Nr. 3 BremFiG fällt, sagt der Gesetzestext nicht.",
     "Die Stockangelei (Weser, Kleine Weser) wurde nicht aufgenommen; sie betrifft keine Seen."
   ],
-  "freigegeben": true
+  "freigegeben": true,
+  "tabelle": {
+    "ruten": "höchstens 2",
+    "nacht": "nicht verboten",
+    "schein": "nötig, gilt unbefristet",
+    "extra": "Setzkescher und Wettfischen verboten"
+  }
 }

@@ -136,5 +136,11 @@
     "Fischereiabgabe laut § 9 AVBayFiG: 40 EUR für fünf Jahre, 15 EUR für den Jahresfischereischein (Beträge können sich ändern, nicht in die Seite aufgenommen).",
     "Schonmaß wird laut § 11 Abs. 3 AVBayFiG von der Kopfspitze bis zum Ende der zusammengelegten Schwanzflosse gemessen."
   ],
-  "freigegeben": true
+  "freigegeben": true,
+  "tabelle": {
+    "ruten": "höchstens 2 (zusammen höchstens 6 Haken)",
+    "nacht": "nicht verboten",
+    "schein": "nötig, dazu Fischereiabgabe",
+    "extra": "Fischen mit Drohnen verboten"
+  }
 }

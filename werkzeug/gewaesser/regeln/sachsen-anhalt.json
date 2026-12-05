@@ -1,0 +1,27 @@
+{
+  "land": "Sachsen-Anhalt",
+  "geprueft_am": "2026-12-05",
+  "quellen": [
+    {
+      "kurz": "FischG LSA",
+      "titel": "Fischereigesetz des Landes Sachsen-Anhalt",
+      "url": "https://www.landesrecht.sachsen-anhalt.de/",
+      "fassung": "Fassung vom 31. August 1993 mit späteren Änderungen; aktuelle Fassung nicht abrufbar (Portal am 5. Dezember 2026 nicht erreichbar)"
+    },
+    {
+      "kurz": "FischO LSA",
+      "titel": "Fischereiordnung des Landes Sachsen-Anhalt",
+      "url": "https://www.landesrecht.sachsen-anhalt.de/",
+      "fassung": "Text nicht gelesen"
+    }
+  ],
+  "regeln": [],
+  "fische": [],
+  "kurz": [],
+  "unsicher": [
+    "NICHT GEPRÜFT: Das Portal landesrecht.sachsen-anhalt.de war am 5. Dezember 2026 nicht erreichbar (alle Abrufe liefen in Zeitüberschreitung). Aus dem amtlichen Gesetzestext wurde nichts gelesen. Alle Hauptfelder bleiben deshalb leer.",
+    "Nur aus Behördenseiten (Landesverwaltungsamt, Bürgerservice; nicht am Gesetz belegt): Fischereischein nach § 28 FischG LSA mit Fischerprüfung (30-Stunden-Lehrgang); daneben Friedfischfischereischein und Sonderfischereischein nach § 29; der Jugendfischereischein wurde zum 31. März 2026 abgeschafft. Das spricht für eine Gesetzesänderung 2026, die am Text geprüft werden muss.",
+    "Nur aus Sekundärquellen (nicht belegt): Mindestmaße und Schonzeiten stehen laut Angelkarten-Merkblatt in §§ 3 und 4 FischO LSA. Genannt wurden Hecht 15. Februar bis 30. April und 50 cm sowie Zander 15. Februar bis 31. Mai und 50 cm. Karpfen, Schleie, Aal, Wels: nichts Belastbares gefunden.",
+    "Nicht geprüft: Fischereiabgabe, Nachtangeln, Anzahl Ruten, Setzkescher, Echolot und Futterboot, Köderfisch, Besonderheiten. Der Name der Verordnung (FischO LSA oder Fischereiverordnung/DVO-FischG) und ihre aktuelle Fassung sind ungeklärt."
+  ]
+}
