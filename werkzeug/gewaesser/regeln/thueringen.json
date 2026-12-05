@@ -1,27 +1,158 @@
 {
   "land": "Thüringen",
   "geprueft_am": "2026-12-05",
+  "freigegeben": true,
   "quellen": [
     {
       "kurz": "ThürFischG",
       "titel": "Thüringer Fischereigesetz",
-      "url": "https://landesrecht.thueringen.de/perma?j=FischG_TH",
-      "fassung": "vom 18. September 2008 (GVBl. S. 315); aktuelle Fassung nicht abrufbar (Portal am 5. Dezember 2026 nicht erreichbar)"
+      "url": "https://landesrecht.thueringen.de/bsth/document/jlr-FischGTH2008rahmen",
+      "fassung": "in der Neubekanntmachung vom 18. September 2008 (GVBl. S. 315), soweit bekannt zuletzt geändert durch Artikel 52 des Gesetzes vom 18. Dezember 2018 (GVBl. S. 731). Geprüft am 05.12.2026 an der Fassung von 2008 und an den Behördenseiten im Bundesportal; das Landesrecht-Portal war ausgefallen"
     },
     {
       "kurz": "ThürFischAVO",
       "titel": "Ausführungsverordnung zum Thüringer Fischereigesetz",
-      "url": "https://landesrecht.thueringen.de/",
-      "fassung": "vom 11. August 2020; Text nicht aus dem amtlichen Portal gelesen"
+      "url": "https://landesrecht.thueringen.de/bsth/document/jlr-FischGAVTHrahmen",
+      "fassung": "vom 11. August 2020 (GVBl. S. 457), geändert durch Artikel 55 des Gesetzes vom 2. Juli 2024 (GVBl. S. 277; nur ein Verweis in § 28). Geprüft am 05.12.2026 im amtlichen Gesetzblatt; Schonzeiten und Mindestmaße zusätzlich an der laufend gepflegten Fassung (umwelt-online, Stand 06.08.2026); das Landesrecht-Portal war ausgefallen"
+    },
+    {
+      "kurz": "Bundesportal",
+      "titel": "Bundesportal: Fischereischein in Thüringen beantragen (Gebühren)",
+      "url": "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99042001012000/herausgeber/TH-354734/region/160000000000",
+      "fassung": "abgerufen am 05.12.2026"
+    },
+    {
+      "kurz": "Broschüre des Ministeriums",
+      "titel": "Das Angeln mit dem Vierteljahresfischereischein in Thüringen",
+      "url": "https://www.db-thueringen.de/servlets/MCRFileNodeServlet/dbt_derivate_00040268/pubdownload1700.pdf",
+      "fassung": "Stand August 2015; nur für allgemeine Hinweise genutzt (Erlaubnisschein, Nachtangeln, Anfüttern)"
+    },
+    {
+      "kurz": "LAVT-Jahreskarte",
+      "titel": "Landesanglerverband Thüringen: Jahreskarte Gewässerverbund 2026 (Gewässerverzeichnis und verbindliche Festlegungen)",
+      "url": "https://www.angelkarten-thueringen.de/custom/lavt/Jahreskarte-Gewaesserverbund-2026.pdf",
+      "fassung": "2026; gilt nur für die Verbundgewässer des Landesanglerverbands"
     }
   ],
-  "regeln": [],
-  "fische": [],
-  "kurz": [],
+  "regeln": [
+    {
+      "thema": "Fischereischein",
+      "text": "Wer angelt, braucht einen Fischereischein mit Lichtbild und den Erlaubnisschein (Angelkarte) für das Gewässer und muss beide dabeihaben. Den Fischereischein gibt es nach bestandener Fischerprüfung; vorher ist ein Vorbereitungslehrgang von mindestens 30 Stunden Pflicht (auch online möglich). Die Prüfung kostet 35 Euro. Der Schein gilt 1, 5 oder 10 Jahre oder lebenslang und kostet mit Fischereiabgabe 18, 45, 70 oder 245 Euro. Ausgestellt wird er von der Gemeinde des Wohnorts; wer nicht in Thüringen wohnt, geht zur Gemeinde, in der er angeln will.",
+      "beleg": "§ 14 Abs. 1, § 26 Abs. 1, § 28 bis § 30 ThürFischG; § 27, § 29 und § 37 ThürFischAVO; Gesamtbeträge laut Bundesportal",
+      "quelle": "ThürFischG"
+    },
+    {
+      "thema": "Jugendliche, Kinder und Gäste",
+      "text": "Kinder von 8 bis 13 Jahren bekommen ohne Prüfung einen Jugendfischereischein (12 Euro mit Abgabe). Damit dürfen sie nur in Begleitung eines Erwachsenen angeln, der einen Fischereischein mit Prüfung hat. Ab 14 gibt es ohne Prüfung den Vierteljahresfischereischein bei der Gemeinde, auch für Gäste aus anderen Ländern: Er gilt 3 Monate, nur in Thüringen, nur für die Handangel und nur zusammen mit einem amtlichen Ausweis; man bekommt ihn einmal pro Kalenderjahr, er kostet 25 Euro. Vorher fragen, ob es für das Gewässer Erlaubnisscheine für diesen Schein gibt. Fischereischeine anderer Bundesländer und europäischer Staaten gelten, wenn sie nach einer vergleichbaren Prüfung erteilt wurden.",
+      "beleg": "§ 26 Abs. 4, § 27, § 28, § 29 Abs. 2 ThürFischG; § 34 Abs. 2, § 35, § 37 und Anlage 2 ThürFischAVO; Bundesportal",
+      "quelle": "ThürFischAVO"
+    },
+    {
+      "thema": "Anzahl Ruten",
+      "text": "Höchstens 2 Handangeln pro Angler, beim Spinn- oder Fliegenfischen nur 1. Ausgelegte Angeln müssen ständig persönlich beaufsichtigt werden. Eine Köderfischsenke (höchstens 1,2 mal 1,2 Meter) zählt als eine der Angeln. Mehr oder andere Angelgeräte, als der Erlaubnisschein erlaubt, sind verboten.",
+      "beleg": "§ 15 Abs. 3 bis 5, § 16 Abs. 1 Nr. 3 ThürFischAVO",
+      "quelle": "ThürFischAVO"
+    },
+    {
+      "thema": "Nachtangeln",
+      "text": "Im Landesrecht nicht verboten. Der Bewirtschafter kann es im Erlaubnisschein verbieten, darum immer dort nachlesen. In den Verbundgewässern des Landesanglerverbands gibt es kein allgemeines Nachtangelverbot vom Ufer; einzelne Gewässer haben eigene Zeiten, und vom Boot ist Nachtangeln verboten. Zelten und Campen sind dort verboten; als Wetterschutz erlaubt sind Schirmzelte bis 3,10 Meter Spannweite oder kleine Zelte für höchstens 2 Personen bis 6 Quadratmeter ohne Boden.",
+      "beleg": "Verbindliche Festlegungen und Regeln zum Bootsangeln in der Jahreskarte Gewässerverbund 2026; Broschüre des Ministeriums, Kapitel 2; im Landesrecht kein Verbot",
+      "quelle": "LAVT-Jahreskarte"
+    },
+    {
+      "thema": "Köder und Futter",
+      "text": "Lebende Wirbeltiere als Köder sind verboten, also auch lebende Köderfische. Tote Köderfische und Fischfetzen nur aus dem Gewässer, in dem man angelt, nur von Arten, die gerade keine Schonzeit haben und das Mindestmaß erreichen, und nur für den eigenen Bedarf; Köderfische dürfen nicht gehältert werden. Anfüttern regelt das Landesrecht nicht, es kann aber an einzelnen Gewässern verboten sein. In den Verbundgewässern des Landesanglerverbands: höchstens 1 kg Futter pro Angeltag (auch Boilies), kein Katzen- oder Hundefutter und kein Fleisch oder Innereien als Köder.",
+      "beleg": "§ 35 Abs. 6 ThürFischG; § 14 ThürFischAVO; Broschüre des Ministeriums, Kapitel 4; Verbindliche Festlegungen in der Jahreskarte Gewässerverbund 2026",
+      "quelle": "ThürFischAVO"
+    },
+    {
+      "thema": "Setzkescher",
+      "text": "Erlaubt, aber nur so kurz wie möglich und ohne die Fische zu schädigen: nur an geeigneten Stellen mit passender Wasserqualität, ausreichend geräumig, aus knotenfreiem Textil, die Fische müssen frei schwimmen können. Für Salmoniden (zum Beispiel Forellen) verboten. Behaltene Fische werden sofort nach dem Fang oder nach dem Hältern betäubt und getötet. In den Verbundgewässern des Landesanglerverbands sind Karpfensack und Drahtsetzkescher verboten, und gehältert wird höchstens bis zum Ende des Angeltags.",
+      "beleg": "§ 22 Abs. 2, § 24 Abs. 1 bis 3 ThürFischAVO; Verbindliche Festlegungen in der Jahreskarte Gewässerverbund 2026",
+      "quelle": "ThürFischAVO"
+    },
+    {
+      "thema": "Echolot und Futterboot",
+      "text": "Im Landesrecht nicht ausdrücklich geregelt. Verboten sind aber mehr oder andere Angelgeräte, als der Erlaubnisschein erlaubt, darum dort nachsehen. In den Verbundgewässern des Landesanglerverbands ist es verboten, Futter, Köder oder Montagen mit Futterboot, Drohne, Boot, Bellyboot oder Luftmatratze auszubringen; die Montage wird nur mit der Rute ausgeworfen. Auch das Markieren der Angelstelle mit Bojen oder Stangen ist dort verboten. Bootsangeln ist dort nur auf ausgewiesenen Gewässern mit Jahreskarte erlaubt, ohne Verbrennungsmotor.",
+      "beleg": "§ 16 Abs. 1 Nr. 3 ThürFischAVO; Verbindliche Festlegungen und Regeln zum Bootsangeln in der Jahreskarte Gewässerverbund 2026",
+      "quelle": "LAVT-Jahreskarte"
+    },
+    {
+      "thema": "Besonderheiten",
+      "text": "Ganzjährig geschützt sind unter anderem Aland, Rapfen, Nase, Zährte, Bitterling, Moderlieschen, Schlammpeitzger, Lachs und Meerforelle sowie Edel- und Steinkrebs. Gefangene Fische nicht heimischer Arten ohne Schonzeit und Mindestmaß, zum Beispiel Graskarpfen, müssen angelandet werden. Aale: höchstens 2 pro Fangtag. Jeder Angeltag kommt mit Angelzeit und allen Fängen (Art, Anzahl, Länge) in die Fangkarte, auch ohne Fang; sie wird spätestens nach Ablauf des Erlaubnisscheins abgegeben. Wettfischen ist verboten; Hegefischen braucht die Zustimmung der Fischereibehörde. In den Verbundgewässern des Landesanglerverbands gelten zum Teil strengere Mindestmaße und Fanggrenzen.",
+      "beleg": "§ 1 Abs. 1, § 3 Abs. 6, § 6 Abs. 2, § 9 Abs. 1 ThürFischAVO; § 35 Abs. 4 und 5 ThürFischG; Jahreskarte Gewässerverbund 2026",
+      "quelle": "ThürFischAVO"
+    }
+  ],
+  "fische": [
+    {
+      "art": "Karpfen",
+      "mindestmass": "35 cm",
+      "schonzeit": "keine",
+      "beleg": "§ 1 Abs. 1 ThürFischAVO",
+      "quelle": "ThürFischAVO",
+      "hinweis": "In den Verbundgewässern des Landesanglerverbands: Mindestmaß 45 cm, höchstens 2 pro Angeltag und 30 im Jahr."
+    },
+    {
+      "art": "Schleie",
+      "mindestmass": "25 cm",
+      "schonzeit": "keine",
+      "beleg": "§ 1 Abs. 1 ThürFischAVO",
+      "quelle": "ThürFischAVO"
+    },
+    {
+      "art": "Hecht",
+      "mindestmass": "50 cm",
+      "schonzeit": "15. Februar bis 30. April",
+      "beleg": "§ 1 Abs. 1 ThürFischAVO",
+      "quelle": "ThürFischAVO"
+    },
+    {
+      "art": "Zander",
+      "mindestmass": "45 cm",
+      "schonzeit": "1. April bis 31. Mai",
+      "beleg": "§ 1 Abs. 1 ThürFischAVO",
+      "quelle": "ThürFischAVO"
+    },
+    {
+      "art": "Aal",
+      "mindestmass": "50 cm",
+      "schonzeit": "1. November bis 28. Februar",
+      "beleg": "§ 1 Abs. 1 ThürFischAVO",
+      "quelle": "ThürFischAVO",
+      "hinweis": "Höchstens 2 Aale pro Fangtag."
+    },
+    {
+      "art": "Wels",
+      "mindestmass": "50 cm",
+      "schonzeit": "keine",
+      "beleg": "§ 1 Abs. 1 ThürFischAVO",
+      "quelle": "ThürFischAVO"
+    }
+  ],
+  "kurz": [
+    "Höchstens 2 Handangeln pro Angler; ausgelegte Angeln ständig persönlich beaufsichtigen",
+    "Nachtangeln im Landesrecht nicht verboten; der Erlaubnisschein kann es verbieten",
+    "Karpfen: Mindestmaß 35 cm, keine Schonzeit (Verbundgewässer des Verbands: 45 cm)",
+    "Ohne Prüfung: Vierteljahresschein ab 14 für 3 Monate (25 Euro), einmal pro Jahr"
+  ],
+  "tabelle": {
+    "ruten": "höchstens 2 Handangeln (Spinn- oder Fliegenrute: nur 1)",
+    "nacht": "nicht verboten (Erlaubnisschein kann es verbieten)",
+    "schein": "nötig (Prüfung); ohne Prüfung Vierteljahresschein ab 14",
+    "karpfen": "Mindestmaß 35 cm, keine Schonzeit",
+    "extra": "Angeln ständig beaufsichtigen; Verbundgewässer: max. 1 kg Futter/Tag"
+  },
   "unsicher": [
-    "NICHT GEPRÜFT: Das Portal landesrecht.thueringen.de war am 5. Dezember 2026 nicht erreichbar (alle Abrufe liefen in Zeitüberschreitung). Aus dem amtlichen Gesetzestext wurde nichts gelesen. Alle Hauptfelder bleiben deshalb leer.",
-    "Nur aus Sekundärquellen (nicht belegt): Laut einer Demo-Seite von umwelt-online.de (ThürFischAVO vom 11. August 2020, § 1) gilt: Karpfen keine Schonzeit, 35 cm; Hecht 15. Februar bis 30. April, 50 cm; Zander 1. April bis 31. Mai, 45 cm; Aal 1. November bis 28. Februar, 50 cm; Wels keine Schonzeit, 50 cm. Schleie wurde nicht gesehen. Vor Veröffentlichung am amtlichen Text prüfen.",
-    "Nur aus Behörden- und Gemeindeseiten (nicht am Gesetz belegt): Fischereischein wird von den Gemeinden ausgestellt; es gibt einen Vierteljahres- bzw. Urlaubsfischereischein ohne Prüfung (genannt werden §§ 26 bis 29 ThürFischG und §§ 34, 35, 37 ThürFischAVO). Wie weit Friedfischangeln ohne Schein erlaubt ist, wurde nicht gefunden.",
-    "Nicht geprüft: Nachtangeln, Anzahl Ruten, Setzkescher, Echolot und Futterboot, Köderfisch, Besonderheiten. Das Thüringer Gesetz wurde 2014 und 2018 geändert; ob die ThürFischVO von 1994 noch gilt oder durch die ThürFischAVO ersetzt ist, ist ungeklärt."
+    "Das Landesrecht-Portal landesrecht.thueringen.de war am 05.12.2026 ausgefallen. Die ThürFischAVO wurde deshalb im amtlichen Gesetz- und Verordnungsblatt gelesen (GVBl. 2020 Nr. 23, S. 457, über die Parlamentsdokumentation des Landtags), dazu ihre einzige spätere Änderung (Artikel 55 des Gesetzes vom 2. Juli 2024, GVBl. Nr. 9 S. 277: nur ein Verweis in § 28 zum Prüfungsausschuss, in Kraft 01.01.2025). Schonzeiten und Mindestmaße (§ 1) stimmen mit der laufend gepflegten Fassung bei umwelt-online (Stand 06.08.2026) überein. Bei Rückkehr des Portals §§ 14, 15, 24, 35, 37 kurz gegenlesen.",
+    "Das ThürFischG wurde nur in der Neubekanntmachung von 2008 gelesen (Gesetzblatt bei FAOLEX). Es wurde danach geändert (2014, 2018): § 26 hat inzwischen einen Absatz 4 (Gleichstellung fremder Scheine), § 28 eine neue Überschrift. Gebühren, Zuständigkeit, Vierteljahres- und Jugendschein sind deshalb mit den Behördenseiten im Bundesportal (Stand 2026) und mit der ThürFischAVO abgeglichen. Den aktuellen Wortlaut von §§ 26, 27 und 35 ThürFischG nachlesen, sobald das Portal wieder geht.",
+    "Helfer ohne Fischereischein: In der Fassung von 2008 galt die Ausnahme für Helfer nicht beim Angeln mit der Handangel (§ 26 Abs. 2). Ob das noch so gilt, ist nicht geprüft; deshalb steht dazu nichts auf der Seite.",
+    "§ 35 Abs. 1 ThürFischG (Fassung 2008) verbietet die Verwendung künstlichen Lichts beim Fischfang. Das Ministerium empfiehlt beim Nachtangeln trotzdem Leuchtposen; gemeint ist offenbar Licht als Fanghilfe. Bewusst nicht auf die Seite übernommen.",
+    "Die Broschüre des Ministeriums stammt von 2015 (altes Recht) und wurde nur für allgemeine Hinweise genutzt. Ihre Setzkescher-Angaben (höchstens bis Ende des Fangtages, nicht vom fahrenden Boot, Forellen, Äschen und Maränen) stammen aus der alten ThürFischVO und wurden nicht übernommen; in der ThürFischAVO 2020 steht nur das Verbot für Salmoniden. Die Tagesgrenze steht auf der Seite nur für die Verbundgewässer (Jahreskarte 2026).",
+    "Graskarpfen als „nicht heimische Art“ ist unsere Lesart von § 6 Abs. 2 ThürFischAVO mit Artikel 3 Nr. 6 der Verordnung (EG) Nr. 708/2007.",
+    "Fangkarte (§ 9 ThürFischAVO): Die Verordnung spricht vom „Fischereiausübungsberechtigten“; dass jeder Angler einträgt, bestätigt die Jahreskarte des Landesanglerverbands. Die Abgabe ist vereinfacht beschrieben.",
+    "Regeln des Landesanglerverbands (Jahreskarte Gewässerverbund 2026) gelten nur für dessen Verbundgewässer; für die Saalekaskade gibt es eigene Karten (nicht gelesen). Welche Seen dazugehören, können wir nicht erkennen. Der Verband hat außerdem Fanggrenzen für Schleie, Hecht, Zander und Aal und andere Mindestmaße (Hecht und Zander 55 cm); nur der Karpfen steht als Hinweis auf der Seite.",
+    "Bewusst weggelassen: § 6 Abs. 1 und § 24 Abs. 4 ThürFischAVO und die dazugehörigen Verbandsregeln (Thema Zurücksetzen). Ebenfalls nicht auf der Seite: die geschützte Uferzone mit Wasserpflanzen (§ 11 ThürFischAVO; wie weit die Ausnahme für Angler reicht, ist unklar) und der Abstand von 50 Metern zu Reusen und Stellnetzen (§ 12).",
+    "Schutzgebiete (Naturschutzgebiete, Natura 2000) und Erlaubnisscheine können strengere Regeln haben."
   ]
 }
