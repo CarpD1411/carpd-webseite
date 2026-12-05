@@ -218,13 +218,14 @@ async function wetterZeigen() {
   for (let k = h.time.length - 1; k >= 0; k--) if (h.time[k] <= jetzt / 1000) { i = k; break; }
   if (i < 0) throw new Error('Keine Stunde passt');
 
-  // Luftdruck: Trend über 3 Tage (wie in der App), angezeigt mit der Änderung in 24 und 3 Stunden
+  // Luftdruck: Trend über 3 Tage (wie in der App), angezeigt mit der Änderung in 24 und 3 Stunden.
+  // „über 3 Tage“ steht dabei, weil der Trend sonst wie ein Fehler wirkt (z. B. „steigend“ über „24 Std.: −3,4“).
   const verlauf = h.pressure_msl.slice(Math.max(0, i - 72), i + 1);
   const aenderung = verlauf[verlauf.length - 1] - verlauf[0];
   const trend = aenderung >= 3 ? 'steigend' : aenderung <= -3 ? 'fallend' : 'stabil';
   const in_ = (std) => verlauf[verlauf.length - 1] - verlauf[Math.max(0, verlauf.length - 1 - std)];
   kachel('k-druck', `${Math.round(h.pressure_msl[i])} <small>hPa</small>`,
-    `<span class="pfeil" style="transform:rotate(${TREND_PFEIL[trend]}deg)">${PFEIL}</span><b>${trend}</b><br>24 Std.: ${vorzeichen(in_(24))}<br>3 Std.: ${vorzeichen(in_(3))}`);
+    `<span class="pfeil" style="transform:rotate(${TREND_PFEIL[trend]}deg)">${PFEIL}</span><b>${trend}</b><br>über 3 Tage<br>24 Std.: ${vorzeichen(in_(24))}<br>3 Std.: ${vorzeichen(in_(3))}`);
 
   // Wind: Pfeil zeigt, wohin der Wind weht
   const richtung = h.wind_direction_10m[i];
