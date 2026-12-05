@@ -403,6 +403,16 @@ MEHR_KASTEN = f'''    <section class="mehr" id="mehr">
       </div>
     </section>'''
 
+# Kleiner Hinweis unter dem App-Kasten: das Fangfoto (carpd.de/fangfoto/, Wasserzeichen der App im Browser)
+FANGFOTO_KASTEN = '''    <section class="fangfoto-tipp">
+      <div class="breite schmal">
+        <a class="fangfoto-karte" href="/fangfoto/">
+          <span><b>Fang gemacht?</b> Setz deinen Namen, das Gewicht und die Fischart aufs Fangfoto. Kostenlos und ohne Anmeldung.</span>
+          <span class="fangfoto-los">Fangfoto erstellen</span>
+        </a>
+      </div>
+    </section>'''
+
 
 def quellen(mit_wikidata=False, mit_wetter=True):
     wetter = ' Wetter: <a href="https://open-meteo.com/">Open-Meteo.com</a>.' if mit_wetter else ''
@@ -702,6 +712,7 @@ def karpfen_seite():
     </section>
 {SUCHE_ABSCHNITT}
 {MEHR_KASTEN}
+{FANGFOTO_KASTEN}
 
 {quellen(mit_wetter=False)}
   </main>'''
@@ -885,6 +896,7 @@ def seite(s, wd, nach_slug, online, teil_von=None, mehrdeutig=frozenset()):
     </section>
 
 {MEHR_KASTEN}
+{FANGFOTO_KASTEN}
 {nachbarn_abschnitt}
 {quellen(mit_wikidata)}
   </main>'''
@@ -940,6 +952,7 @@ def uebersicht(titel, beschreibung, pfad_teile, h1, einleitung, abschnitte, zusa
 {SUCHE_ABSCHNITT if suche else ''}
 {''.join(abschnitt(u, ein) for u, ein in abschnitte if ein)}{zusatz}
 {MEHR_KASTEN}
+{FANGFOTO_KASTEN}
 
 {quellen(mit_wetter=False)}
   </main>'''

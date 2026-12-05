@@ -1,0 +1,76 @@
+/* Fangfoto (carpd.de/fangfoto/): Vorschau links, Angaben rechts – auf dem Handy untereinander.
+   Farben, Schrift und Knöpfe kommen aus /seite.css; hier steht nur, was es nur auf dieser Seite gibt. */
+
+.kopf.knapp { padding: 56px 0 6px; }
+.kopf.knapp h1 { font-size: clamp(44px, 7vw, 80px); margin: 0 0 18px; }
+
+.werkstatt { padding: 30px 0 36px; }
+.werkstatt-raster { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+
+/* ---------- Vorschau ---------- */
+.vorschau { margin: 0; }
+.vorschau .leer { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  aspect-ratio: 4 / 5; max-height: 72vh; margin: 0 auto; padding: 28px; text-align: center;
+  border: 1.5px dashed var(--linie); border-radius: var(--app-rund);
+  background: radial-gradient(ellipse 70% 60% at 50% 40%, var(--schein), transparent 75%), var(--flaeche);
+  transition: border-color 150ms ease, background-color var(--farbe) ease; }
+.vorschau .leer.drueber { border-color: var(--oliv); }
+.leer-text { margin: 0; color: var(--neben); font-size: 17px; }
+/* So sitzt das Zeichen später auf dem Foto: unten rechts, weiß, zu 30 % sichtbar (wie in der App) */
+.beispiel-zeichen { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 6px; opacity: .3; color: #fff; }
+.beispiel-zeichen img { width: 34px; height: 34px; }
+.beispiel-zeichen span { font-family: var(--marke); font-weight: 700; font-size: 17px; letter-spacing: 1px; text-shadow: 0 1px 5px #000; }
+body.rot .beispiel-zeichen { color: var(--text); }
+body.rot .beispiel-zeichen img { filter: var(--bild-filter); }
+
+.vorschau canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: 72vh; margin: 0 auto; border-radius: var(--app-rund);
+  background: var(--flaeche); filter: var(--bild-filter); transition: filter var(--farbe) ease; }
+.vorschau figcaption { margin-top: 12px; text-align: center; }
+
+/* ---------- Angaben ---------- */
+.angaben { display: grid; gap: 20px; }
+.unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.feld label { display: block; margin-bottom: 6px; font-family: var(--marke); font-weight: 600; font-size: 20px; color: var(--text); }
+.feld input, .feld select { width: 100%; min-height: 56px; padding: 0 16px; border: 1.5px solid var(--linie); border-radius: 14px;
+  background: var(--flaeche); color: var(--text); font-family: var(--schrift); font-size: 18px;
+  transition: border-color 150ms ease, background-color var(--farbe) ease, color var(--farbe) ease; }
+.feld input::placeholder { color: var(--neben); opacity: .75; }
+.feld input:focus, .feld select:focus { outline: none; border-color: var(--oliv); }
+.feld input:focus-visible, .feld select:focus-visible { outline: 2px solid var(--oliv-hell); outline-offset: 2px; }
+.feld .zusatz { margin-top: 10px; }
+.auswahl { position: relative; }
+.auswahl select { -webkit-appearance: none; appearance: none; padding-right: 48px; cursor: pointer; }
+.auswahl::after { content: ""; position: absolute; right: 20px; top: 50%; width: 10px; height: 10px; margin-top: -8px; pointer-events: none;
+  border-right: 2px solid var(--neben); border-bottom: 2px solid var(--neben); transform: rotate(45deg); }
+
+.aktionen { display: flex; flex-wrap: wrap; gap: 12px; }
+.aktionen .knopf { flex: 1 1 11em; }
+.text-knopf { justify-self: start; min-height: 44px; margin-top: -8px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--oliv-hell); font-family: var(--marke); font-weight: 600; font-size: 19px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (hover: hover) and (pointer: fine) { .text-knopf:hover { text-decoration-color: transparent; } }
+.status { margin: -12px 0 0; font-size: 15px; color: var(--neben); }
+.status.fehler { color: var(--text); }
+
+.zusagen { list-style: none; margin: 0; padding: 0; font-size: 15px; color: var(--neben); }
+.zusagen li { position: relative; padding: 9px 0 9px 26px; border-top: 1px solid var(--linie); }
+.zusagen li::before { content: ""; position: absolute; left: 2px; top: 16px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--oliv); }
+
+/* ---------- Fragen und App-Kasten ---------- */
+.fragen { padding: 20px 0 10px; }
+.fragen h3 { margin-top: 26px; }
+.fragen p { color: var(--neben); }
+section.mehr { padding: 30px 0 10px; }
+
+@media (max-width: 860px) {
+  .werkstatt-raster { grid-template-columns: 1fr; gap: 26px; }
+  .vorschau .leer { max-height: 62vh; }
+}
+@media (max-width: 520px) {
+  .kopf.knapp { padding-top: 40px; }
+  .kopf.knapp p { font-size: 18px; }
+  .werkstatt { padding-top: 22px; }
+  .aufruf { padding: 30px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vorschau .leer, .vorschau canvas, .feld input, .feld select { transition: none; }
+}

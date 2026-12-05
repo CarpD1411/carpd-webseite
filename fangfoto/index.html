@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fangfoto mit Wasserzeichen: Name und Gewicht aufs Bild – CarpD</title>
+  <meta name="description" content="Setz deinen Namen, das Gewicht und die Fischart auf dein Fangfoto. Kostenlos und ohne Anmeldung – das Foto bleibt auf deinem Handy, der Ort wird entfernt.">
+  <link rel="canonical" href="https://carpd.de/fangfoto/">
+  <meta property="og:title" content="Fangfoto mit deinem Namen – kostenlos bei CarpD">
+  <meta property="og:description" content="Name, Gewicht und Fischart aufs Fangfoto setzen. Kostenlos, ohne Anmeldung, das Foto bleibt auf deinem Handy.">
+  <meta property="og:image" content="https://carpd.de/vorschau.png?v=2">
+  <meta property="og:url" content="https://carpd.de/fangfoto/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="CarpD">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/seite.css">
+  <link rel="stylesheet" href="/fangfoto/fangfoto.css">
+  <!-- Fangfoto: das Wasserzeichen der App (fang-ansicht.tsx, „Wasserzeichen“) für jeden im Browser, mit „carpd.de“
+       statt „CarpD“. Das Foto wird nur im Browser bearbeitet (fangfoto.js) – nichts wird hochgeladen. Nur auf Deutsch. -->
+</head>
+<body class="unterseite-schein">
+  <header class="leiste">
+    <div class="breite">
+      <a class="marke" href="/"><img src="/logo.svg" alt="" width="34" height="34"><span>Carp<span class="d">D</span></span></a>
+      <nav>
+        <a href="/funktionen.html">Funktionen</a>
+        <a href="/preise.html">Kostenlos &amp; Pro</a>
+        <a href="/gewaesser/">Gewässer</a>
+        <a href="/hilfe/">Hilfe &amp; FAQ</a>
+        <button class="mond" type="button" data-rotlicht aria-pressed="false" title="Rotlicht-Modus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Rotlicht</span></button>
+        <a class="knopf klein" href="/?utm_source=fangfoto#warteliste" data-nach-start="App laden" data-nach-start-link="/?utm_source=fangfoto">Auf die Warteliste</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="kopf knapp">
+      <div class="breite">
+        <h1>Fangfoto mit deinem Namen</h1>
+        <p>Setz deinen Namen, das Gewicht und die Fischart auf dein Fangfoto. So sieht jeder, wessen Fisch das ist, auch wenn das Bild weitergeschickt wird. Kostenlos und ohne Anmeldung.</p>
+      </div>
+    </section>
+
+    <section class="werkstatt" aria-label="Fangfoto erstellen">
+      <div class="breite">
+        <div class="werkstatt-raster">
+          <figure class="vorschau" id="vorschau">
+            <div class="leer" id="leer">
+              <p class="leer-text">Wähle ein Foto von deinem Fang.<br>Es bleibt auf deinem Gerät.</p>
+              <button class="knopf" type="button" data-foto-waehlen>Foto wählen</button>
+              <div class="beispiel-zeichen" aria-hidden="true"><img src="/fangfoto/logo-wasserzeichen.png" alt="" width="34" height="34"><span>carpd.de</span></div>
+            </div>
+            <canvas id="bild" role="img" aria-label="Vorschau: dein Fangfoto mit Wasserzeichen" hidden></canvas>
+            <figcaption class="klein" id="bild-text" hidden>So sieht dein Bild aus. Das Zeichen unten rechts ist leicht durchsichtig, wie in der CarpD-App.</figcaption>
+          </figure>
+
+          <form class="angaben" id="angaben" autocomplete="off" novalidate>
+            <input class="unsichtbar" id="foto" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
+
+            <div class="feld">
+              <label for="gewicht">Gewicht in kg</label>
+              <input id="gewicht" name="gewicht" type="text" inputmode="decimal" placeholder="z. B. 18,4" maxlength="5" enterkeyhint="next">
+            </div>
+            <div class="feld">
+              <label for="art">Fischart</label>
+              <div class="auswahl">
+                <select id="art" name="art">
+                  <option value="">Keine Angabe</option>
+                  <option>Spiegler</option>
+                  <option>Schuppi</option>
+                  <option>Zeiler</option>
+                  <option>Leder</option>
+                  <option>Graskarpfen</option>
+                  <option value="andere">Andere Fischart …</option>
+                </select>
+              </div>
+              <input class="zusatz" id="art-eigen" name="art-eigen" type="text" placeholder="z. B. Wels" maxlength="30" aria-label="Andere Fischart" hidden>
+            </div>
+            <div class="feld">
+              <label for="name">Dein Name</label>
+              <input id="name" name="name" type="text" placeholder="z. B. Max oder @max.carp" maxlength="30" autocapitalize="words" enterkeyhint="done">
+            </div>
+
+            <div class="aktionen">
+              <button class="knopf" type="button" id="teilen" disabled hidden>Teilen</button>
+              <button class="knopf" type="button" id="speichern" disabled>Bild speichern</button>
+            </div>
+            <button class="text-knopf" type="button" id="anderes" data-foto-waehlen hidden>Anderes Foto wählen</button>
+            <p class="status" id="status" aria-live="polite"></p>
+
+            <ul class="zusagen">
+              <li>Der Ort aus deinem Foto (GPS) wird entfernt. Dein Spot bleibt geheim.</li>
+              <li>Das Foto wird nur hier in deinem Browser bearbeitet und nicht hochgeladen.</li>
+              <li>Nimm nur Fotos, die du teilen darfst.</li>
+              <li>Teilst du auf Instagram? Markier gern <a href="https://www.instagram.com/carpd.app/" rel="noopener">@carpd.app</a>.</li>
+            </ul>
+          </form>
+        </div>
+        <noscript><p class="hinweis">Für das Fangfoto muss JavaScript in deinem Browser eingeschaltet sein.</p></noscript>
+      </div>
+    </section>
+
+    <section class="fragen">
+      <div class="breite schmal">
+        <h2>Fragen</h2>
+        <h3>Wird mein Foto hochgeladen?</h3>
+        <p>Nein. Das Bild entsteht direkt in deinem Browser. Es geht weder an uns noch an jemand anderen.</p>
+        <h3>Warum wird der Ort entfernt?</h3>
+        <p>Handyfotos speichern oft unsichtbar, wo sie gemacht wurden. Wer dein Bild bekommt, könnte so deinen Spot finden. Beim Fangfoto entsteht ein neues Bild ohne diese Angaben.</p>
+        <h3>Kann ich das CarpD-Zeichen weglassen?</h3>
+        <p>Hier nicht. Das kleine Zeichen gehört dazu, so erfahren andere Angler von CarpD. In der App kannst du es mit Pro ausschalten.</p>
+      </div>
+    </section>
+
+    <section class="mehr">
+      <div class="breite schmal">
+        <div class="aufruf">
+          <h2>Noch schneller in der App</h2>
+          <p class="neben">In der CarpD-App bekommt jedes Fangfoto das Zeichen mit einem Tipp. Gewicht und Fischart kommen direkt aus deinem Fang. Dazu trägst du am Wasser Bisse und Fänge in Sekunden ein, Wetter und Luftdruck speichert die App automatisch.</p>
+          <p class="neben" data-nach-start="CarpD gibt es für iPhone und Android. Die Grundfunktionen sind kostenlos.">CarpD kommt am 01.03.2027 für iPhone und Android. Trag dich in die Warteliste ein, dann sagen wir dir Bescheid, sobald es losgeht.</p>
+          <a class="knopf" href="/?utm_source=fangfoto#warteliste" data-nach-start="App laden" data-nach-start-link="/?utm_source=fangfoto">Auf die Warteliste</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="breite">
+      <span><strong style="color:var(--text)">Tight Lines!</strong> · <a href="/">Startseite</a> · <a href="/gewaesser/">Gewässer</a> · <a href="/funktionen.html">Funktionen</a> · <a href="/preise.html">Kostenlos &amp; Pro</a></span>
+      <span><a href="/hilfe/">Hilfe &amp; FAQ</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a></span>
+    </div>
+  </footer>
+  <script src="/rotlicht.js"></script>
+  <script src="/gewaesser/aufruf.js" defer></script>
+  <script src="/fangfoto/fangfoto.js" defer></script>
+  <script src="/zaehler.js" defer></script>
+</body>
+</html>
