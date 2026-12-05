@@ -44,7 +44,7 @@
 
     <h2>2. Questo sito web</h2>
     <p>Questo sito web non usa cookie né servizi di analisi o pubblicità di terzi e non carica contenuti
-      da server di terzi (ad es. nessun carattere tipografico di Google). Si collega solo al nostro server (Supabase, Francoforte sul Meno, vedi 6.6) – per le iscrizioni, il numero di posti liberi per i tester e il contatore delle visite qui sotto. Per la pagina di aiuto con l’assistente IA vedi 4c e 4d.</p>
+      da server di terzi (ad es. nessun carattere tipografico di Google). Si collega solo al nostro server (Supabase, Francoforte sul Meno, vedi 6.6) – per le iscrizioni, il numero di posti liberi per i tester, il meteo sulle pagine dei laghi (vedi 4f) e il contatore delle visite qui sotto. Per la pagina di aiuto con l’assistente IA vedi 4c e 4d.</p>
     <p id="zaehler"><strong>Contatore delle visite proprio.</strong> Per sapere quante persone visitano carpd.de e da dove arrivano
       (ad es. da un annuncio o dalla fiera), all’apertura la pagina comunica al nostro server (Supabase, data center di Francoforte
       sul Meno, vedi 6.6): quale pagina, la lingua della pagina, la lingua del tuo browser, se si tratta di uno smartphone, la provenienza
@@ -177,6 +177,19 @@
       iscrizioni non confermate vengono cancellate automaticamente dopo 30 giorni. La lista si trova sul nostro server presso Supabase,
       Inc. nell’UE (data center di Francoforte sul Meno, vedi 6.6); le e-mail vengono inviate tramite Mailjet (vedi
       <a href="#mailversand">sopra</a>). Con entrambi esiste un contratto di trattamento dei dati.</p>
+
+    <h2 id="gewaesser-seiten">4f. Pagine dei laghi</h2>
+    <p>Su carpd.de/gewaesser molti laghi hanno una pagina propria con contorno, scheda e i valori di adesso (pressione con tendenza,
+      vento, temperatura, pioggia, luna, sole e indice di abboccata). Per il meteo il tuo browser, all’apertura della pagina, interroga
+      il nostro server (Supabase, data center di Francoforte sul Meno, vedi 6.6) e invia solo le coordinate del lago – la pagina non
+      chiede la tua posizione. Il nostro server prende il meteo da Open-Meteo (Open-Meteo.com, Svizzera); Open-Meteo riceve solo le
+      coordinate del lago, non il tuo indirizzo IP. Sole, luna e indice di abboccata li calcola il tuo browser da solo.</p>
+    <p>Per motivi tecnici il nostro server riceve in questo caso l’indirizzo IP del tuo dispositivo. Per evitare troppe richieste in poco
+      tempo lo tiene al massimo per alcuni minuti nella memoria di lavoro; inoltre Supabase può salvarlo nei log del server per un breve
+      periodo (fino a 7 giorni) per garantirne il funzionamento. Nel nostro database non salviamo nulla al riguardo. Non ci sono cookie e
+      sul tuo dispositivo non viene salvato nulla. La visita viene contata dal contatore delle visite, come ovunque su carpd.de (vedi
+      <a href="#zaehler">2</a>). La base giuridica è il nostro legittimo interesse a mostrare nelle pagine dei laghi informazioni
+      aggiornate per la pesca (art. 6, par. 1, lett. f) GDPR).</p>
 
     <h2>5. Invito tramite TestFlight e Google Play</h2>
     <p>Per l’invito alla versione di prova usiamo TestFlight (Apple Distribution International Ltd.,

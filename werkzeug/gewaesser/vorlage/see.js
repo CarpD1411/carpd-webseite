@@ -237,7 +237,8 @@ async function wetterZeigen() {
   const wolken = h.cloud_cover[i];
   const regen = h.precipitation[i];
   const himmel = wolken < 20 ? 'klar' : wolken < 50 ? 'leicht bewölkt' : wolken < 85 ? 'bewölkt' : 'bedeckt';
-  kachel('k-wetter', `${zahl(Math.round(h.temperature_2m[i]))} <small>°C</small>`,
+  // „|| 0“: aus −0,3 °C wird 0 statt „-0“
+  kachel('k-wetter', `${zahl(Math.round(h.temperature_2m[i]) || 0)} <small>°C</small>`,
     `${himmel}, ${regen >= 0.1 ? `Regen ${zahl(regen, 1)} mm` : 'kein Regen'}`);
 
   // Beißindex jetzt (Stunde 0 wie in der App: Beginn der aktuellen Stunde)

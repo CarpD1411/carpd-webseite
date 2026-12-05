@@ -49,7 +49,7 @@
 
     <h2>2. This website</h2>
     <p>This website uses no cookies, no third-party analytics or advertising services and loads no content from third-party servers
-    (for example, no Google Fonts). It only contacts our own server (Supabase, Frankfurt am Main, see 6.6) – for sign-ups, the number of free test angler places and the visitor counter below. For the help page with the AI assistant, see 4c and 4d.</p>
+    (for example, no Google Fonts). It only contacts our own server (Supabase, Frankfurt am Main, see 6.6) – for sign-ups, the number of free test angler places, the weather on the lake pages (see 4f) and the visitor counter below. For the help page with the AI assistant, see 4c and 4d.</p>
     <p id="zaehler"><strong>Our own visitor counter.</strong> So that we know how many people visit carpd.de and where they come from
     (for example via an advert or a trade show), the page reports to our server when it opens (Supabase, data centre in Frankfurt am
     Main, Germany, see 6.6): which page, the language of the page, your browser language, whether it is a phone, the source from the link
@@ -166,6 +166,18 @@
       immediately; a sign-up as a test angler or on the waiting list is not affected. Unconfirmed sign-ups are deleted automatically
       after 30 days. The list is stored on our server at Supabase in Frankfurt am Main (see 6.6); emails are sent via Mailjet (see
       <a href="#mailversand">above</a>). Both act under data processing agreements.</p>
+
+    <h2 id="gewaesser-seiten">4f. Lake pages</h2>
+    <p>At carpd.de/gewaesser many lakes have their own page with an outline, a profile and the current values (air pressure with trend,
+      wind, temperature, rain, moon, sun and bite index). For the weather, your browser contacts our server (Supabase, data centre in
+      Frankfurt am Main, see 6.6) when the page opens and transmits only the coordinates of the lake – the page does not ask for your
+      location. Our server fetches the weather from Open-Meteo (Open-Meteo.com, Switzerland); Open-Meteo receives only the coordinates
+      of the lake, not your IP address. Sun, moon and bite index are calculated by your browser itself.</p>
+    <p>For technical reasons our server receives your device’s IP address in the process. To prevent too many requests in a short time,
+      it keeps it in memory for at most a few minutes; Supabase may also store it briefly (up to 7 days) in the server logs to keep the
+      service running. We store nothing about this in our database. There are no cookies, and nothing is stored on your device. The
+      visit is counted by the visitor counter, as everywhere on carpd.de (see <a href="#zaehler">2</a>). Our lawful basis is our
+      legitimate interest in showing current angling information on the lake pages (Article 6(1)(f) UK GDPR).</p>
 
     <h2>5. Invitation via TestFlight and Google Play</h2>
     <p>For the invitation to the test version we use TestFlight (Apple Distribution International Ltd., Ireland) or Google Play

@@ -2,7 +2,9 @@
    Baut auf seite.css auf: gleiche Farben, Schrift und Rotlicht. Die Kacheln sehen aus wie in der App. */
 
 .see-kopf { padding: 34px 0 26px; }
-.see-kopf h1 { font-size: clamp(40px, 7vw, 84px); margin: 12px 0 16px; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+.see-kopf h1 { font-size: clamp(40px, 7vw, 84px); margin: 12px 0 16px; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto;
+  /* nur lange Wörter trennen, mind. 4 Buchstaben je Seite: „Baden-Württemberg“ bricht am Bindestrich, nicht als „Ba-den“ */
+  hyphenate-limit-chars: 10 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; }
 .see-kopf p { font-size: 19px; max-width: 38em; }
 .pfad { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 18px; font-family: var(--marke); font-weight: 600; font-size: 17px; color: var(--neben); }
 .pfad a { color: var(--neben); text-decoration: none; }
@@ -60,6 +62,8 @@ section.lage, section.mehr, section.fakten, section.statistik, section.nachbarn,
 .liste a { font-family: var(--marke); font-weight: 600; font-size: 21px; text-decoration: none; color: var(--text); }
 @media (hover: hover) and (pointer: fine) { .liste a:hover { color: var(--oliv-hell); } }
 .liste span { color: var(--neben); font-size: 15px; }
+/* Nachbarsee ohne eigene Seite (kommt in einer späteren Welle): gleicher Name, aber ohne Link */
+.liste b { font-family: var(--marke); font-weight: 600; font-size: 21px; color: var(--neben); }
 
 .quellen .hinweis { margin-bottom: 14px; }
 

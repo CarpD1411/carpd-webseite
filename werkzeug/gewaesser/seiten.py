@@ -1,20 +1,106 @@
 # CarpD-Gewässerseiten, Schritt C: aus seen.json (+ wikidata.json) die HTML-Seiten bauen (05.12.2026).
-# Eine Seite pro See: ~/CarpD-Webseite/gewaesser/<adresse>/index.html
+# Eine Seite pro See: ~/CarpD-Webseite/gewaesser/<adresse>/index.html – dazu Übersichtsseiten für Deutschland
+# (/gewaesser/), jedes Bundesland (/gewaesser/bundesland/<land>/) und jeden Landkreis (/gewaesser/kreis/<kreis>/)
+# sowie /gewaesser/sitemap.xml (steht in robots.txt).
 # Gemeinsame Dateien (einmal für alle Seiten, im Browser zwischengespeichert): /seite.css, /gewaesser/see.css,
-# /gewaesser/see.js, /gewaesser/suncalc.js. Live-Werte (Wetter, Luftdruck, Beißindex, Mond) lädt see.js beim Öffnen.
-# Bearbeitet werden see.css/see.js in werkzeug/gewaesser/vorlage/ – seiten.py kopiert sie nach /gewaesser/.
-# Der Ordner /gewaesser/ ist nur gebaut (steht in .gitignore), damit hochladen.sh ihn nicht aus Versehen hochlädt.
-# Aufruf: python3 -I seiten.py                 → die 3 Beispielseiten
-#         python3 -I seiten.py r2334933 …      → bestimmte Seen (OSM-Kennung) oder Adressen
+# /gewaesser/see.js, /gewaesser/suncalc.js, /gewaesser/aufruf.js. Live-Werte (Wetter, Luftdruck, Beißindex, Mond)
+# lädt see.js beim Öffnen über unsere Funktion „wetter“ (braucht das Open-Meteo-Abo, Geheimnis OPEN_METEO_KEY).
+# Bearbeitet werden die Dateien in werkzeug/gewaesser/vorlage/ – seiten.py kopiert sie nach /gewaesser/.
+# Der Ordner /gewaesser/ ist nur gebaut (steht in .gitignore); hoch lädt ihn werkzeug/gewaesser/hochladen.sh.
+# Aufruf: python3 -I seiten.py welle 1      → alle Seen bis Welle 1 + Übersichten + Sitemap (baut /gewaesser/ ganz neu)
+#         python3 -I seiten.py               → nur die 3 Beispielseiten (zum Ausprobieren)
+#         python3 -I seiten.py r2334933 …    → bestimmte Seen (OSM-Kennung) oder Adressen
 
-import html, json, math, os, re, sys
+import datetime, html, json, os, re, shutil, sys, unicodedata
 
 DATEN = os.path.expanduser('~/CarpD-Gewaesserdaten/seiten')
 WEB = os.path.expanduser('~/CarpD-Webseite')
+ZIEL = os.path.join(WEB, 'gewaesser')
+VORLAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vorlage')
+DATEIEN = ('see.css', 'see.js', 'suncalc.js', 'aufruf.js')
 DOMAIN = 'https://carpd.de'
 BEISPIELE = ['r2334933', 'r1348735', 'r387679']   # Max-Eyth-See, Großer Brombachsee, Pleidelsheimer Baggersee
 
+# Aufruf-Knopf: bis zum Start die Warteliste. Ab 01.03.2027 schaltet aufruf.js im Browser auf „App laden“ um,
+# auch ohne neues Hochladen. utm_source=gewaesser: So zählen Besucherzähler und Warteliste, wer über die Seen kam.
+AUFRUF_TEXT, AUFRUF_LINK = 'Auf die Warteliste', '/?utm_source=gewaesser#warteliste'
+NACH_START_TEXT, NACH_START_LINK = 'App laden', '/?utm_source=gewaesser'
+APP_TEXT = 'CarpD kommt am 01.03.2027 für iPhone und Android. Trag dich in die Warteliste ein, dann sagen wir dir Bescheid, sobald es losgeht.'
+APP_TEXT_NACH_START = 'CarpD gibt es für iPhone und Android. Die Grundfunktionen sind kostenlos.'
+
 e = lambda t: html.escape(str(t), quote=True)
+
+
+# ---------- Welche Seen, wann ----------
+
+def welle(s):
+    """Wann ein See online geht: 1 = Baden-Württemberg und alle ab 50 ha, 2 = alle ab 10 ha, 3 = der Rest."""
+    if s['bundesland'] == 'Baden-Württemberg' or s['ha'] >= 50:
+        return 1
+    return 2 if s['ha'] >= 10 else 3
+
+
+# Gewässer, an denen man nicht angelt (Klär- und Löschteiche, Bäder, Trinkwasser, Pumpspeicher-Oberbecken, Polder …)
+NICHT_ZUM_ANGELN = re.compile(
+    r'kl[äa]r(teich|becken|anlage|schlamm)|absetz|schlamm|abwasser|regenr[üu]ckhalte|regenbecken|\brrb\b|'
+    r'l[öo]sch(teich|weiher|wasser|becken)|feuerl[öo]sch|oberbecken|trinkwasser|polder|freibad|schwimmbad|naturbad|'
+    r'strandbad|\bhafen|hafen\b|vern[äa]ssung|flutung|deponie|sp[üu]lfeld|sicker|industrie', re.I)
+
+
+def zum_angeln(s):
+    return not NICHT_ZUM_ANGELN.search(s['name'])
+
+
+# Allgemeine Namen bekommen den Ort dazu: „Baggersee bei Philippsburg“
+ALLGEMEIN = {'see', 'teich', 'weiher', 'baggersee', 'waldsee', 'mühlteich', 'kiesgrube', 'kiessee', 'fischteich',
+             'dorfteich', 'altwasser', 'speicherbecken', 'badesee', 'stauweiher', 'speichersee', 'sandgrube',
+             'kiesweiher', 'tongrube', 'stausee', 'teiche', 'baggerteich', 'baggerloch', 'altarm', 'lehmgrube', 'grube',
+             'kolk', 'tümpel', 'mühlweiher', 'feuerteich', 'eisweiher', 'eisteich', 'staubecken', 'rückhaltebecken',
+             'hochwasserrückhaltebecken', 'unterbecken', 'vorbecken', 'vorsperre', 'restsee', 'tagebausee',
+             'fischweiher', 'karpfenteich', 'schlossteich', 'schlossweiher', 'parksee', 'parkteich', 'stadtsee',
+             'stadtteich', 'kiesteich', 'angelteich', 'angelsee', 'restloch', 'stauteich', 'speicher'}
+
+
+def ort_von(s):
+    """Gemeinde – in Berlin und Hamburg (keine Gemeinden in OSM) die Stadt selbst."""
+    return s['gemeinde'] or (s['bundesland'] if s['bundesland'] in ('Berlin', 'Hamburg') else '')
+
+
+def anzeige(s):
+    """Name für Überschrift, Titel und Listen."""
+    if s['name'].strip().lower() in ALLGEMEIN and ort_von(s):
+        return f"{s['name']} bei {ort_von(s)}"
+    return s['name']
+
+
+def gleichnamige_ordnen(seen):
+    """Gleicher Name im selben Ort: Liegen die Teile nah beieinander, ist es ein See in mehreren Stücken (OSM) –
+    dann bekommt nur das größte Stück eine Seite. Sonst sind es verschiedene Seen – die bekommen die Größe in den Titel.
+    Gibt (teil_von: Adresse → Adresse des größten Stücks, mehrdeutig: Adressen, die die Größe im Titel brauchen) zurück."""
+    gruppen = {}
+    for s in seen:
+        if zum_angeln(s):
+            gruppen.setdefault((anzeige(s), ort_von(s)), []).append(s)
+    teil_von, mehrdeutig = {}, set()
+    for gruppe in gruppen.values():
+        if len(gruppe) < 2:
+            continue
+        behalten = []
+        for s in sorted(gruppe, key=lambda s: -s['ha']):
+            nah = next((b for b in behalten
+                        if abstand_km(b, s) < max(2.0, b['laenge_m'] / 1000 + 0.5)), None)
+            if nah:
+                teil_von[s['slug']] = nah['slug']
+            else:
+                behalten.append(s)
+        if len(behalten) > 1:
+            mehrdeutig.update(b['slug'] for b in behalten)
+    return teil_von, mehrdeutig
+
+
+def abstand_km(a, b):
+    import math
+    return math.hypot((a['lat'] - b['lat']) * 111.2, (a['lon'] - b['lon']) * 111.2 * math.cos(math.radians(a['lat'])))
 
 
 # ---------- Zahlen auf Deutsch ----------
@@ -32,6 +118,10 @@ def strecke(m):
     if m >= 1000:
         return f'{zahl(m / 1000, 1)} km'
     return f'{zahl(round(m / 10) * 10)} m' if m >= 100 else f'{zahl(round(m / 5) * 5)} m'
+
+
+def anzahl_seen(n):
+    return f'{zahl(n)} See' if n == 1 else f'{zahl(n)} Seen'
 
 
 # ---------- Sprache: Gewässerart, Artikel, Fälle ----------
@@ -55,7 +145,14 @@ ENDUNGEN = [('sperre', 'f'), ('grube', 'f'), ('kuhle', 'f'), ('lache', 'f'), ('s
             ('lagune', 'f'), ('gumpe', 'f'), ('blänke', 'f'), ('tränke', 'f'), ('schwemme', 'f'),
             ('becken', 'n'), ('meer', 'n'), ('wasser', 'n'), ('loch', 'n'), ('moor', 'n'), ('auge', 'n'),
             ('see', 'm'), ('teich', 'm'), ('weiher', 'm'), ('speicher', 'm'), ('kolk', 'm'), ('altarm', 'm'),
-            ('rhein', 'm'), ('pfuhl', 'm'), ('tümpel', 'm'), ('weiherl', 'm')]
+            ('rhein', 'm'), ('pfuhl', 'm'), ('tümpel', 'm'), ('weiherl', 'm'), ('kanal', 'm'), ('arm', 'm'),
+            ('stich', 'm'), ('bruch', 'm')]
+# Bekannte Gewässer ohne typische Endung („an der Müritz“, „am Dümmer“)
+NAMEN = {'müritz': 'f', 'schlei': 'f', 'havel': 'f', 'dümmer': 'm', 'lieps': 'f', 'breitling': 'm', 'spree': 'f',
+         'elbe': 'f', 'peene': 'f', 'warnow': 'f', 'unterwarnow': 'f', 'außenalster': 'f', 'binnenalster': 'f',
+         'alster': 'f', 'luzin': 'm', 'hieve': 'f', 'lauch': 'm', 'seegat': 'n', 'süderaue': 'f', 'nebel': 'f',
+         'zansen': 'm', 'dahme': 'f', 'oder': 'f', 'saale': 'f', 'trebel': 'f', 'recknitz': 'f', 'uecker': 'f',
+         'randow': 'f', 'ryck': 'm'}
 EIGENSCHAFT = ['groß', 'gross', 'klein', 'ober', 'unter', 'mittler', 'hinter', 'vorder', 'äußer', 'inner', 'alt', 'neu',
                'lang', 'krumm', 'tief', 'schwarz', 'weiß', 'weiss', 'rot', 'grün', 'blau', 'hoh', 'breit', 'schmal',
                'tot', 'heilig', 'still', 'faul', 'flach', 'kalt', 'warm', 'rund', 'gelb', 'braun', 'hell', 'dunkl',
@@ -63,8 +160,22 @@ EIGENSCHAFT = ['groß', 'gross', 'klein', 'ober', 'unter', 'mittler', 'hinter', 
 NOM_ENDUNG = {'m': 'er', 'f': 'e', 'n': 'es'}
 
 
+def geschlecht_von(wort):
+    w = wort.lower()
+    return NAMEN.get(w) or next((g for endung, g in ENDUNGEN if w.endswith(endung)), None)
+
+
 def faelle(name):
-    """{'nom': 'der Große Brombachsee', 'dat': 'am Großen Brombachsee', 'akk': 'den …'} oder None, wenn unklar."""
+    """{'nom': 'der Große Brombachsee', 'dat': 'am Großen Brombachsee', 'akk': 'den …'} oder None, wenn unklar.
+    Zweisprachige Namen („Scheibesee - Šibojski jězor“) werden mit dem deutschen Teil gebeugt."""
+    for teil in [name] + [name.split(t)[0].strip() for t in (' - ', ' / ') if t in name]:
+        f = _faelle(teil)
+        if f:
+            return f
+    return None
+
+
+def _faelle(name):
     teile = name.split()
     rest = list(teile)
     while rest and re.fullmatch(r'[IVX]+|\d+[a-z]?|\(.*\)|[A-Z]', rest[-1]):
@@ -72,17 +183,20 @@ def faelle(name):
     if not rest or any('(' in t or ')' in t for t in rest):
         return None
     if len(rest) > 1 and rest[0].lower() in VORNE:
-        kopf, adj = rest[0].lower(), []
+        kopf_i = 0
     else:
-        kopf, adj = rest[-1].lower(), rest[:-1]
-    geschlecht = next((g for endung, g in ENDUNGEN if kopf.endswith(endung)), None)
+        # Das Hauptwort ist das letzte Wort mit bekannter Endung („Langer See Zippelsförde“ → See)
+        kopf_i = next((i for i in range(len(rest) - 1, -1, -1) if geschlecht_von(rest[i])), None)
+        if kopf_i is None:
+            return None
+    geschlecht = geschlecht_von(rest[kopf_i])
     if not geschlecht:
         return None
 
     def gebeugt(endung_neu):
         neu = []
         for i, t in enumerate(teile):
-            if i < len(adj):
+            if i < kopf_i:   # Eigenschaftswörter vor dem Hauptwort: „Großer“ → „Großen“
                 tief = t.lower()
                 alt = NOM_ENDUNG[geschlecht]
                 if tief.endswith(alt) and tief[:-len(alt)] in EIGENSCHAFT:
@@ -96,6 +210,46 @@ def faelle(name):
         'dat': (f'am {dativ}' if geschlecht != 'f' else f'an der {dativ}'),
         'akk': f'{art[2]} {gebeugt("en" if geschlecht == "m" else "e")}',
     }
+
+
+def faelle_see(s):
+    """Wie faelle(), aber mit dem Ort bei allgemeinen Namen: „am Baggersee bei Philippsburg“."""
+    f = faelle(s['name'])
+    zusatz = anzeige(s)[len(s['name']):]
+    return {k: v + zusatz for k, v in f.items()} if f else None
+
+
+def in_land(land):
+    return f'im {land}' if land == 'Saarland' else f'in {land}'
+
+
+def im_kreis(kreis):
+    if kreis.startswith(('Landkreis ', 'Kreis ', 'Regionalverband ')) or kreis.split()[0].lower().endswith('kreis') \
+            or kreis.lower().endswith('kreis'):
+        return f'im {kreis}'
+    if kreis.startswith(('Region ', 'Städteregion ')):
+        return f'in der {kreis}'
+    return f'in {kreis}'
+
+
+def slug_einfach(text):
+    t = (text or '').lower()
+    for a, b in (('ä', 'ae'), ('ö', 'oe'), ('ü', 'ue'), ('ß', 'ss')):
+        t = t.replace(a, b)
+    t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+
+
+def url_land(land):
+    return f'/gewaesser/bundesland/{slug_einfach(land)}/'
+
+
+def url_kreis(kreis):
+    return f'/gewaesser/kreis/{slug_einfach(kreis)}/'
+
+
+def url_see(s):
+    return f"/gewaesser/{s['slug']}/"
 
 
 # ---------- Bild: Umriss mit Maßstab und weitester Stelle ----------
@@ -118,7 +272,7 @@ def umriss_svg(s):
     schrift = max(w, h) * 0.045
     r = s['weiteste_m']
     return f'''<svg class="umriss" viewBox="{zahl_svg(vb[0])} {zahl_svg(vb[1])} {zahl_svg(vb[2])} {zahl_svg(vb[3])}" role="img" aria-labelledby="umriss-titel">
-        <title id="umriss-titel">Umriss: {e(s['name'])}, {e(hektar(s['ha']))}, mit Maßstab {e(text_m)}</title>
+        <title id="umriss-titel">Umriss: {e(anzeige(s))}, {e(hektar(s['ha']))}, mit Maßstab {e(text_m)}</title>
         <path class="wasser" d="{pfad}"/>
         <circle class="weit" cx="0" cy="0" r="{r}"/>
         <circle class="punkt" cx="0" cy="0" r="{max(w, h) * 0.012:.1f}"/>
@@ -131,24 +285,156 @@ def zahl_svg(v):
     return f'{v:.0f}'
 
 
-# ---------- Seite ----------
+# ---------- Rahmen: Kopf, Fuß, Aufruf (gleich für Seen- und Übersichtsseiten) ----------
 
-def seite(s, wd):
-    name, ort, kreis, land = s['name'], s['gemeinde'], s['kreis'], s['bundesland']
-    f = faelle(name)
+def knopf(klasse):
+    return (f'<a class="{klasse}" href="{AUFRUF_LINK}" data-nach-start="{e(NACH_START_TEXT)}" '
+            f'data-nach-start-link="{NACH_START_LINK}">{e(AUFRUF_TEXT)}</a>')
+
+
+MEHR_KASTEN = f'''    <section class="mehr" id="mehr">
+      <div class="breite schmal">
+        <div class="aufruf">
+          <h2>Mehr in der App</h2>
+          <p class="neben">Mit CarpD trägst du am Wasser Bisse und Fänge in Sekunden ein, Wetter und Luftdruck speichert die App automatisch dazu. Das und die Live-Werte sind kostenlos. Mit Pro siehst du für jeden See außerdem:</p>
+          <ul class="schloss">
+            <li>Luftdruck-Kurve über 3 Tage und die Vorhersage</li>
+            <li>Die beste Beißzeit der nächsten Tage</li>
+            <li>Wassertemperatur (geschätzt) und ob der Wind auf dein Ufer drückt</li>
+            <li>Wasser vom Satelliten: Trübung und Algen</li>
+            <li>Wetter für 14 Tage</li>
+          </ul>
+          <p class="neben" data-nach-start="{e(APP_TEXT_NACH_START)}">{e(APP_TEXT)}</p>
+          {knopf('knopf')}
+        </div>
+      </div>
+    </section>'''
+
+
+def quellen(mit_wikidata=False, mit_wetter=True):
+    wetter = ' Wetter: <a href="https://open-meteo.com/">Open-Meteo.com</a>.' if mit_wetter else ''
+    wiki = ' Weitere Angaben: <a href="https://www.wikidata.org/">Wikidata</a>.' if mit_wikidata else ''
+    return f'''    <section class="quellen">
+      <div class="breite schmal">
+        <p class="hinweis">Angaben ohne Gewähr – es gilt der Erlaubnisschein. Ob und wo du angeln darfst, regeln Verein, Pächter oder Behörde vor Ort.</p>
+        <p class="klein">Gewässerdaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>.{wetter}{wiki}{' Sonne und Mond: berechnet.' if mit_wetter else ''}</p>
+      </div>
+    </section>'''
+
+
+def brotkrumen(pfad_teile):
+    """pfad_teile: [(Name, URL ohne Domain), …] – das letzte ist die Seite selbst (ohne Link)."""
+    html_teile = ' <span aria-hidden="true">›</span> '.join(f'<a href="{e(u)}">{e(n)}</a>' for n, u in pfad_teile[:-1])
+    ld = {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': DOMAIN + u} for i, (n, u) in enumerate(pfad_teile)]}
+    return html_teile, ld
+
+
+def rahmen(titel, beschreibung, url, ld, hauptteil, og_titel, see_seite):
+    skript_see = '\n  <script type="module" src="/gewaesser/see.js"></script>' if see_seite else ''
+    return f'''<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(titel)}</title>
+  <meta name="description" content="{e(beschreibung)}">
+  <link rel="canonical" href="{url}">
+  <meta property="og:title" content="{e(og_titel)}">
+  <meta property="og:description" content="{e(beschreibung)}">
+  <meta property="og:image" content="https://carpd.de/vorschau.png?v=2">
+  <meta property="og:url" content="{url}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="CarpD">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/seite.css">
+  <link rel="stylesheet" href="/gewaesser/see.css">
+  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+  <header class="leiste">
+    <div class="breite">
+      <a class="marke" href="/"><img src="/logo.svg" alt="" width="34" height="34"><span>Carp<span class="d">D</span></span></a>
+      <nav>
+        <a href="/funktionen.html">Funktionen</a>
+        <a href="/preise.html">Kostenlos &amp; Pro</a>
+        <a class="aktiv" href="/gewaesser/">Gewässer</a>
+        <a href="/hilfe/">Hilfe &amp; FAQ</a>
+        <button class="mond" type="button" data-rotlicht aria-pressed="false" title="Rotlicht-Modus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Rotlicht</span></button>
+        {knopf('knopf klein')}
+      </nav>
+    </div>
+  </header>
+
+{hauptteil}
+
+  <footer>
+    <div class="breite">
+      <span><strong style="color:var(--text)">Tight Lines!</strong> · <a href="/">Startseite</a> · <a href="/gewaesser/">Gewässer</a> · <a href="/funktionen.html">Funktionen</a> · <a href="/preise.html">Kostenlos &amp; Pro</a></span>
+      <span><a href="/hilfe/">Hilfe &amp; FAQ</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a></span>
+    </div>
+  </footer>
+  <script src="/rotlicht.js"></script>
+  <script src="/gewaesser/aufruf.js" defer></script>{skript_see}
+  <script src="/zaehler.js" defer></script>
+</body>
+</html>
+'''
+
+
+# ---------- Seite eines Sees ----------
+
+def nachbar_html(n, nach_slug, online):
+    t = nach_slug.get(n['slug'])
+    name = anzeige(t) if t else n['name']
+    info = f"{zahl(n['km'], 1)} km {n['richtung']}, {hektar(n['ha'])}"
+    if n['slug'] in online:
+        return f'          <li><a href="/gewaesser/{e(n["slug"])}/">{e(name)}</a><span>{e(info)}</span></li>'
+    return f'          <li><b>{e(name)}</b><span>{e(info)}</span></li>'   # Seite kommt in einer späteren Welle
+
+
+def nachbarn_von(s, nach_slug, teil_von):
+    """Bis zu 8 Nachbarseen: ohne Klärteiche & Co., Teile desselben Sees nur einmal, nie der See selbst."""
+    eigen = teil_von.get(s['slug'], s['slug'])
+    gesehen, ergebnis = {eigen}, []
+    for n in s['nachbarn']:
+        t = nach_slug.get(n['slug'])
+        if t is not None and not zum_angeln(t):
+            continue
+        ziel = teil_von.get(n['slug'], n['slug'])
+        if ziel in gesehen:
+            continue
+        gesehen.add(ziel)
+        ergebnis.append(dict(n, slug=ziel))
+    return ergebnis[:8]
+
+
+def seite(s, wd, nach_slug, online, teil_von=None, mehrdeutig=frozenset()):
+    teil_von = teil_von or {}
+    name, ort, kreis, land = s['name'], ort_von(s), s['kreis'], s['bundesland']
+    name_h1 = anzeige(s)
+    f = faelle_see(s)
     art = gewaesserart(s)
-    url = f"{DOMAIN}/gewaesser/{s['slug']}/"
-    ort_klammer = f' ({ort})' if ort and ort.lower()[:5] not in name.lower() else ''
+    url = DOMAIN + url_see(s)
+    ort_kurz = re.sub(r'\s*\(([^)]*)\)', r'/\1', ort)   # „Werder (Havel)“ → „Werder/Havel“ (keine Klammer in der Klammer)
+    ort_klammer = '' if name_h1 != name else (f' ({ort_kurz})' if ort and ort.lower()[:5] not in name.lower() else '')
+    if s['slug'] in mehrdeutig:   # gleichnamiger See im selben Ort: Größe dazu, damit die Titel verschieden sind
+        ort_klammer = f' ({ort_kurz}, {hektar(s["ha"])})' if ort and name_h1 == name else f' ({hektar(s["ha"])})'
     # Titel: so viel wie in ~60 Zeichen passt
-    for t in (f'{name}{ort_klammer}: Karpfenangeln, Luftdruck & Beißindex | CarpD',
-              f'{name}{ort_klammer}: Karpfenangeln, Luftdruck & Beißindex',
-              f'{name}{ort_klammer}: Karpfenangeln & Luftdruck', f'{name}{ort_klammer} – Karpfenangeln', f'{name}{ort_klammer}'):
+    for t in (f'{name_h1}{ort_klammer}: Karpfenangeln, Luftdruck & Beißindex | CarpD',
+              f'{name_h1}{ort_klammer}: Karpfenangeln, Luftdruck & Beißindex',
+              f'{name_h1}{ort_klammer}: Karpfenangeln & Luftdruck', f'{name_h1}{ort_klammer} – Karpfenangeln',
+              f'{name_h1}{ort_klammer}'):
         if len(t) <= 62:
             break
     titel = t
     lage = ', '.join(x for x in (ort, kreis if kreis and kreis != ort else '', land) if x)
-    wo = f'in {ort}' if ort else f'in {land}'
-    beschreibung = (f"Karpfenangeln {f['dat']} {wo}" if f else f'{name} {wo}') + \
+    wo = f'in {ort}' if ort else in_land(land)
+    wo_text = '' if name_h1 != name else f' {wo}'   # „bei <Ort>“ steht schon im Namen
+    beschreibung = (f"Karpfenangeln {f['dat']}{wo_text}" if f else f'{name_h1}{wo_text}') + \
         f": Luftdruck mit Trend, Wind, Mond und Beißindex – live und kostenlos. {hektar(s['ha'])}, {strecke(s['ufer_m'])} Ufer, Seen in der Nähe."
     w = wd.get(s['tags'].get('wikidata', ''), {})
     hoehe = w.get('hoehe_m') or (float(s['tags']['ele']) if re.fullmatch(r'\d+(\.\d+)?', s['tags'].get('ele', '')) else None)
@@ -181,19 +467,28 @@ def seite(s, wd):
         fakten.append(('Wikipedia', f'<a href="https://de.wikipedia.org/wiki/{e(artikel.replace(" ", "_"))}">{e(artikel)}</a>'))
     fakten_html = '\n'.join(f'          <div><dt>{e(k)}</dt><dd>{v if k in ("Koordinaten", "Wikipedia") else e(v)}</dd></div>' for k, v in fakten)
 
-    nachbarn_html = '\n'.join(
-        f'          <li><a href="/gewaesser/{e(n["slug"])}/">{e(n["name"])}</a><span>{e(zahl(n["km"], 1))} km {e(n["richtung"])}, {e(hektar(n["ha"]))}</span></li>'
-        for n in s['nachbarn'][:8])
-    bl_slug, kr_slug = slug_einfach(land), slug_einfach(kreis)
+    nachbarn = nachbarn_von(s, nach_slug, teil_von)
+    nachbarn_html = '\n'.join(nachbar_html(n, nach_slug, online) for n in nachbarn)
+    nachbarn_abschnitt = f'''
+    <section class="nachbarn">
+      <div class="breite schmal">
+        <h2>Seen in der Nähe</h2>
+        <ul class="liste">
+{nachbarn_html}
+        </ul>
+      </div>
+    </section>
+''' if nachbarn else ''
 
     typ_schema = {'Stausee': 'Reservoir', 'Talsperre': 'Reservoir', 'Teich': 'Pond', 'Weiher': 'Pond'}.get(art, 'LakeBodyOfWater')
     gleich = [f"https://www.wikidata.org/wiki/{s['tags']['wikidata']}"] if s['tags'].get('wikidata') else []
     if wiki.startswith('de:'):
         gleich.append('https://de.wikipedia.org/wiki/' + wiki[3:].replace(' ', '_'))
-    pfad_teile = [('Gewässer', f'{DOMAIN}/gewaesser/'), (land, f'{DOMAIN}/gewaesser/bundesland/{bl_slug}/')]
+    pfad_teile = [('Gewässer', '/gewaesser/'), (land, url_land(land))]
     if kreis:
-        pfad_teile.append((kreis, f'{DOMAIN}/gewaesser/kreis/{kr_slug}/'))
-    pfad_teile.append((name, url))
+        pfad_teile.append((kreis, url_kreis(kreis)))
+    pfad_teile.append((name_h1, url_see(s)))
+    pfad_html, pfad_ld = brotkrumen(pfad_teile)
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': typ_schema, '@id': url + '#see', 'name': name, 'url': url,
          'geo': {'@type': 'GeoCoordinates', 'latitude': s['lat'], 'longitude': s['lon']},
@@ -201,56 +496,16 @@ def seite(s, wd):
          **({'sameAs': gleich} if gleich else {})},
         {'@type': 'WebPage', 'url': url, 'name': titel, 'inLanguage': 'de', 'about': {'@id': url + '#see'},
          'isPartOf': {'@type': 'WebSite', 'name': 'CarpD', 'url': DOMAIN + '/'}},
-        {'@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(pfad_teile)]},
+        pfad_ld,
     ]}
-    pfad_html = ' <span aria-hidden="true">›</span> '.join(
-        f'<a href="{e(u.replace(DOMAIN, ""))}">{e(n)}</a>' for n, u in pfad_teile[:-1])
 
     jetzt_titel = f"Jetzt {f['dat']}" if f else 'Jetzt am Wasser'
-    return f'''<!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{e(titel)}</title>
-  <meta name="description" content="{e(beschreibung)}">
-  <link rel="canonical" href="{url}">
-  <meta property="og:title" content="{e(name)}{e(ort_klammer)}: Luftdruck, Wind, Mond und Beißindex">
-  <meta property="og:description" content="{e(beschreibung)}">
-  <meta property="og:image" content="https://carpd.de/vorschau.png?v=2">
-  <meta property="og:url" content="{url}">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="de_DE">
-  <meta property="og:site_name" content="CarpD">
-  <meta name="theme-color" content="#0B0B0B">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/seite.css">
-  <link rel="stylesheet" href="/gewaesser/see.css">
-  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-</head>
-<body>
-  <header class="leiste">
-    <div class="breite">
-      <a class="marke" href="/"><img src="/logo.svg" alt="" width="34" height="34"><span>Carp<span class="d">D</span></span></a>
-      <nav>
-        <a href="/funktionen.html">Funktionen</a>
-        <a href="/preise.html">Kostenlos &amp; Pro</a>
-        <a class="aktiv" href="/gewaesser/">Gewässer</a>
-        <a href="/hilfe/">Hilfe &amp; FAQ</a>
-        <button class="mond" type="button" data-rotlicht aria-pressed="false" title="Rotlicht-Modus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Rotlicht</span></button>
-        <a class="knopf klein" href="/?kanal=gewaesser#test">Testangler werden</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="see" data-lat="{s['lat']}" data-lon="{s['lon']}" data-ha="{s['ha']}" data-name="{e(name)}">
+    hauptteil = f'''  <main id="see" data-lat="{s['lat']}" data-lon="{s['lon']}" data-ha="{s['ha']}" data-name="{e(name)}">
     <div class="kopf see-kopf">
       <div class="breite">
         <nav class="pfad" aria-label="Brotkrumen">{pfad_html}</nav>
         <span class="plakette"><i></i> Karpfenangeln {e(wo)}</span>
-        <h1>{e(name)}</h1>
+        <h1>{e(name_h1)}</h1>
         <p>{e(art)} {e('in ' + lage)}. {e(hektar(s['ha']))} Wasser, {e(strecke(s['ufer_m']))} Ufer. Hier siehst du, wie Luftdruck, Wind und Mond gerade stehen – kostenlos und ohne Anmeldung.</p>
       </div>
     </div>
@@ -296,81 +551,188 @@ def seite(s, wd):
       </div>
     </section>
 
-    <section class="mehr" id="mehr">
-      <div class="breite schmal">
-        <div class="aufruf">
-          <h2>Mehr in der App</h2>
-          <p class="neben">Mit CarpD trägst du am Wasser Bisse und Fänge in Sekunden ein, Wetter und Luftdruck speichert die App automatisch dazu. Das und die Werte oben sind kostenlos. Mit Pro siehst du für jeden See außerdem:</p>
-          <ul class="schloss">
-            <li>Luftdruck-Kurve über 3 Tage und die Vorhersage</li>
-            <li>Die beste Beißzeit der nächsten Tage</li>
-            <li>Wassertemperatur (geschätzt) und ob der Wind auf dein Ufer drückt</li>
-            <li>Wasser vom Satelliten: Trübung und Algen</li>
-            <li>Wetter für 14 Tage</li>
-          </ul>
-          <p class="neben">CarpD kommt am 01.03.2027 für iPhone und Android. Als Testangler nutzt du schon jetzt alles kostenlos.</p>
-          <a class="knopf" href="/?kanal=gewaesser#test">Testangler werden</a>
-        </div>
-      </div>
-    </section>
+{MEHR_KASTEN}
+{nachbarn_abschnitt}
+{quellen(mit_wikidata)}
+  </main>'''
+    return rahmen(titel, beschreibung, url, ld, hauptteil, f'{name_h1}{ort_klammer}: Luftdruck, Wind, Mond und Beißindex', True)
 
-    <section class="nachbarn">
+
+# ---------- Übersichtsseiten: Deutschland, Bundesland, Landkreis ----------
+
+def titel_passend(*kandidaten):
+    return next((t for t in kandidaten if len(t) <= 62), kandidaten[-1])
+
+
+def liste(eintraege):
+    return '\n'.join(f'          <li><a href="{e(u)}">{e(n)}</a><span>{e(i)}</span></li>' for n, u, i in eintraege)
+
+
+def abschnitt(ueberschrift, eintraege):
+    return f'''    <section class="nachbarn">
       <div class="breite schmal">
-        <h2>Seen in der Nähe</h2>
+        <h2>{e(ueberschrift)}</h2>
         <ul class="liste">
-{nachbarn_html}
+{liste(eintraege)}
         </ul>
       </div>
     </section>
-
-    <section class="quellen">
-      <div class="breite schmal">
-        <p class="hinweis">Angaben ohne Gewähr – es gilt der Erlaubnisschein. Ob und wo du hier angeln darfst, regeln Verein, Pächter oder Behörde vor Ort.</p>
-        <p class="klein">Gewässerdaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>. Wetter: <a href="https://open-meteo.com/">Open-Meteo.com</a>.{' Weitere Angaben: <a href="https://www.wikidata.org/">Wikidata</a>.' if mit_wikidata else ''} Sonne und Mond: berechnet.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="breite">
-      <span><strong style="color:var(--text)">Tight Lines!</strong> · <a href="/">Startseite</a> · <a href="/funktionen.html">Funktionen</a> · <a href="/preise.html">Kostenlos &amp; Pro</a></span>
-      <span><a href="/hilfe/">Hilfe &amp; FAQ</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a></span>
-    </div>
-  </footer>
-  <script src="/rotlicht.js"></script>
-  <script type="module" src="/gewaesser/see.js"></script>
-  <script src="/zaehler.js" defer></script>
-</body>
-</html>
 '''
 
 
-def slug_einfach(text):
-    import unicodedata
-    t = (text or '').lower()
-    for a, b in (('ä', 'ae'), ('ö', 'oe'), ('ü', 'ue'), ('ß', 'ss')):
-        t = t.replace(a, b)
-    t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode()
-    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+def see_eintrag(s, mit_land=False):
+    wo = s['gemeinde'] or s['kreis'] or s['bundesland']
+    if mit_land and s['bundesland'] not in (wo,):
+        wo = f"{wo}, {s['bundesland']}"
+    return anzeige(s), url_see(s), f"{wo}, {hektar(s['ha'])}"
+
+
+def uebersicht(titel, beschreibung, pfad_teile, h1, einleitung, abschnitte):
+    url = DOMAIN + pfad_teile[-1][1]
+    pfad_html, pfad_ld = brotkrumen(pfad_teile)
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'CollectionPage', 'url': url, 'name': titel, 'inLanguage': 'de',
+         'isPartOf': {'@type': 'WebSite', 'name': 'CarpD', 'url': DOMAIN + '/'}},
+        pfad_ld]}
+    pfad_nav = f'<nav class="pfad" aria-label="Brotkrumen">{pfad_html}</nav>' if pfad_html else ''
+    hauptteil = f'''  <main>
+    <div class="kopf see-kopf">
+      <div class="breite">
+        {pfad_nav}
+        <span class="plakette"><i></i> Seen mit Live-Wetter</span>
+        <h1>{e(h1)}</h1>
+        <p>{e(einleitung)}</p>
+      </div>
+    </div>
+
+{''.join(abschnitt(u, ein) for u, ein in abschnitte if ein)}
+{MEHR_KASTEN}
+
+{quellen(mit_wetter=False)}
+  </main>'''
+    return rahmen(titel, beschreibung, url, ld, hauptteil, h1, False)
+
+
+def kreis_sortierung(kreis):
+    return re.sub(r'^(Landkreis|Kreis|Region|Städteregion|Regionalverband) ', '', kreis).lower()
+
+
+def uebersichten_bauen(auswahl, alle):
+    """Schreibt /gewaesser/index.html, …/bundesland/<land>/ und …/kreis/<kreis>/. Gibt die Adressen zurück."""
+    adressen = []
+    gesamt_land = {}
+    for s in alle:
+        if zum_angeln(s):
+            gesamt_land[s['bundesland']] = gesamt_land.get(s['bundesland'], 0) + 1
+    nach_land = {}
+    for s in auswahl:
+        nach_land.setdefault(s['bundesland'], []).append(s)
+    gross = lambda seen, n: sorted(seen, key=lambda s: -s['ha'])[:n]
+    spaeter = ' Weitere Seen kommen nach und nach dazu.'
+
+    # Deutschland
+    n = len(auswahl)
+    laender = [(land, url_land(land), anzahl_seen(len(seen))) for land, seen in sorted(nach_land.items())]
+    schreiben(os.path.join(ZIEL, 'index.html'), uebersicht(
+        'Karpfenangeln in Deutschland: Seen mit Live-Wetter | CarpD',
+        f'{zahl(n)} Seen in Deutschland zum Karpfenangeln: Luftdruck mit Trend, Wind, Mond und Beißindex für jeden See – live und kostenlos. Nach Bundesland und Landkreis sortiert.',
+        [('Gewässer', '/gewaesser/')], 'Karpfenangeln in Deutschland',
+        f'Für {zahl(n)} Seen zeigen wir, wie Luftdruck, Wind und Mond gerade stehen, dazu den Beißindex für Karpfen und einen '
+        f'Steckbrief mit Größe, Ufer und Seen in der Nähe. Kostenlos und ohne Anmeldung. Wähle dein Bundesland oder einen der großen Seen.'
+        + (spaeter if n < sum(gesamt_land.values()) else ''),
+        [('Bundesländer', laender), ('Die größten Seen', [see_eintrag(s, True) for s in gross(auswahl, 15)])]))
+    adressen.append('/gewaesser/')
+
+    # Bundesländer
+    for land, seen in sorted(nach_land.items()):
+        nach_kreis = {}
+        ohne_kreis = []
+        for s in seen:
+            (nach_kreis.setdefault(s['kreis'], []) if s['kreis'] else ohne_kreis).append(s)
+        kreise = [(k, url_kreis(k), anzahl_seen(len(v))) for k, v in sorted(nach_kreis.items(), key=lambda kv: kreis_sortierung(kv[0]))]
+        abschnitte = [('Landkreise und Städte', kreise),
+                      (f'Die größten Seen {in_land(land)}', [see_eintrag(s) for s in gross(seen, 15)] if kreise else [])]
+        if ohne_kreis:
+            abschnitte.append(('Seen' if not kreise else 'Weitere Seen', [see_eintrag(s) for s in gross(ohne_kreis, 500)]))
+        mehr_kommt = spaeter if len(seen) < gesamt_land.get(land, 0) else ''
+        schreiben(os.path.join(ZIEL, url_land(land).strip('/').split('/', 1)[1], 'index.html'), uebersicht(
+            titel_passend(f'Karpfenangeln {in_land(land)}: {anzahl_seen(len(seen))} mit Live-Wetter | CarpD',
+                          f'Karpfenangeln {in_land(land)}: {anzahl_seen(len(seen))} mit Live-Wetter',
+                          f'Karpfenangeln {in_land(land)}: {anzahl_seen(len(seen))}'),
+            f'{anzahl_seen(len(seen))} {in_land(land)} zum Karpfenangeln: Luftdruck mit Trend, Wind, Mond und Beißindex für jeden See – live und kostenlos.'
+            + (' Nach Landkreis sortiert.' if kreise else ''),
+            [('Gewässer', '/gewaesser/'), (land, url_land(land))], f'Karpfenangeln {in_land(land)}',
+            f'{anzahl_seen(len(seen))} {in_land(land)} mit Live-Wetter, Luftdruck-Trend und Beißindex für Karpfen. '
+            + ('Wähle deinen Landkreis oder einen der größten Seen.' if kreise else 'Sortiert nach Größe.') + mehr_kommt,
+            abschnitte))
+        adressen.append(url_land(land))
+
+        # Landkreise
+        for kreis, kseen in nach_kreis.items():
+            schreiben(os.path.join(ZIEL, url_kreis(kreis).strip('/').split('/', 1)[1], 'index.html'), uebersicht(
+                titel_passend(f'Karpfenangeln {im_kreis(kreis)}: {anzahl_seen(len(kseen))} | CarpD',
+                              f'Karpfenangeln {im_kreis(kreis)}: {anzahl_seen(len(kseen))}', f'Karpfenangeln {im_kreis(kreis)}'),
+                f'{anzahl_seen(len(kseen))} {im_kreis(kreis)} ({land}) zum Karpfenangeln: Luftdruck mit Trend, Wind, Mond und Beißindex – live und kostenlos.',
+                [('Gewässer', '/gewaesser/'), (land, url_land(land)), (kreis, url_kreis(kreis))], f'Karpfenangeln {im_kreis(kreis)}',
+                f'{anzahl_seen(len(kseen))} {im_kreis(kreis)} ({land}), sortiert nach Größe. Für jeden See siehst du Live-Wetter, '
+                f'Luftdruck-Trend und Beißindex für Karpfen.' + mehr_kommt,
+                [(f'Seen {im_kreis(kreis)}', [see_eintrag(s) for s in gross(kseen, 1000)])]))
+            adressen.append(url_kreis(kreis))
+    return adressen
+
+
+def sitemap_schreiben(adressen):
+    heute = datetime.date.today().isoformat()
+    zeilen = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    zeilen += [f'  <url><loc>{e(DOMAIN + u)}</loc><lastmod>{heute}</lastmod></url>' for u in adressen]
+    zeilen.append('</urlset>')
+    schreiben(os.path.join(ZIEL, 'sitemap.xml'), '\n'.join(zeilen) + '\n')
+
+
+# ---------- Bauen ----------
+
+def schreiben(pfad, text):
+    os.makedirs(os.path.dirname(pfad), exist_ok=True)
+    with open(pfad, 'w') as f:
+        f.write(text)
+
+
+def dateien_kopieren():
+    os.makedirs(ZIEL, exist_ok=True)
+    for datei in DATEIEN:
+        shutil.copy(os.path.join(VORLAGE, datei), os.path.join(ZIEL, datei))
 
 
 if __name__ == '__main__':
     seen = json.load(open(os.path.join(DATEN, 'seen.json')))
     wd_datei = os.path.join(DATEN, 'wikidata.json')
     wd = json.load(open(wd_datei)) if os.path.exists(wd_datei) else {}
-    wahl = set(sys.argv[1:] or BEISPIELE)
-    # Gemeinsame Dateien aus werkzeug/gewaesser/vorlage/ dazulegen (dort wird an ihnen gearbeitet)
-    import shutil
-    os.makedirs(os.path.join(WEB, 'gewaesser'), exist_ok=True)
-    for datei in ('see.css', 'see.js', 'suncalc.js'):
-        shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vorlage', datei), os.path.join(WEB, 'gewaesser', datei))
-    fertig = 0
-    for s in seen:
-        if s['osm'] in wahl or s['slug'] in wahl:
-            ordner = os.path.join(WEB, 'gewaesser', s['slug'])
-            os.makedirs(ordner, exist_ok=True)
-            with open(os.path.join(ordner, 'index.html'), 'w') as f:
-                f.write(seite(s, wd))
-            fertig += 1
-            print('→', f"/gewaesser/{s['slug']}/", '|', faelle(s['name']))
-    print(fertig, 'Seite(n) gebaut')
+    nach_slug = {s['slug']: s for s in seen}
+
+    teil_von, mehrdeutig = gleichnamige_ordnen(seen)
+
+    if sys.argv[1:2] == ['welle']:
+        bis = int(sys.argv[2])
+        auswahl = [s for s in seen if zum_angeln(s) and welle(s) <= bis and s['slug'] not in teil_von]
+        online = {s['slug'] for s in auswahl}
+        # /gewaesser/ enthält nur Gebautes (siehe .gitignore) – ganz neu bauen, damit nichts Altes mit hochgeht
+        assert ZIEL.endswith('/CarpD-Webseite/gewaesser')
+        if os.path.isdir(ZIEL):
+            shutil.rmtree(ZIEL)
+        dateien_kopieren()
+        for s in auswahl:
+            schreiben(os.path.join(ZIEL, s['slug'], 'index.html'), seite(s, wd, nach_slug, online, teil_von, mehrdeutig))
+        hubs = uebersichten_bauen(auswahl, [s for s in seen if s['slug'] not in teil_von])
+        sitemap_schreiben(hubs + [url_see(s) for s in sorted(auswahl, key=lambda s: s['slug'])])
+        print(f'Welle bis {bis}: {len(auswahl)} Seen, {len(hubs)} Übersichtsseiten, Sitemap mit {len(hubs) + len(auswahl)} Adressen')
+    else:
+        wahl = set(sys.argv[1:] or BEISPIELE)
+        dateien_kopieren()
+        online = {s['slug'] for s in seen if zum_angeln(s) and s['slug'] not in teil_von}
+        fertig = 0
+        for s in seen:
+            if s['osm'] in wahl or s['slug'] in wahl:
+                schreiben(os.path.join(ZIEL, s['slug'], 'index.html'), seite(s, wd, nach_slug, online, teil_von, mehrdeutig))
+                fertig += 1
+                print('→', url_see(s), '|', faelle_see(s))
+        print(fertig, 'Seite(n) gebaut')

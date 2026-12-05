@@ -42,7 +42,7 @@
 
     <h2>2. Ova web stranica</h2>
     <p>Ova web stranica ne koristi kolačiće ni tuđe usluge za analizu ili oglašavanje i ne učitava sadržaje
-      s tuđih servera (npr. ni fontove s Googlea). Ona se obraća samo našem vlastitom serveru (Supabase, Frankfurt na Majni, vidi 6.6) – za prijave, broj slobodnih mjesta za testere i brojač posjetitelja u nastavku. O stranici pomoći s AI asistentom vidi 4c i 4d.</p>
+      s tuđih servera (npr. ni fontove s Googlea). Ona se obraća samo našem vlastitom serveru (Supabase, Frankfurt na Majni, vidi 6.6) – za prijave, broj slobodnih mjesta za testere, vrijeme na stranicama jezera (vidi 4f) i brojač posjetitelja u nastavku. O stranici pomoći s AI asistentom vidi 4c i 4d.</p>
     <p id="zaehler"><strong>Vlastiti brojač posjetitelja.</strong> Kako bismo znali koliko ljudi posjećuje carpd.de i odakle dolaze
       (npr. preko oglasa ili sajma), stranica pri otvaranju javlja našem serveru (Supabase, podatkovni centar u Frankfurtu
       na Majni, vidi 6.6): koja je stranica otvorena, jezik stranice, jezik tvog preglednika, je li riječ o mobitelu, podrijetlo
@@ -175,6 +175,18 @@
       za newsletter; prijava za testera ili na listu čekanja ostaje netaknuta. Nepotvrđene prijave automatski brišemo nakon 30 dana.
       Lista se nalazi na našem serveru kod tvrtke Supabase, Inc. u EU (podatkovni centar Frankfurt na Majni, vidi 6.6), a e-mailovi se
       šalju preko Mailjeta (vidi <a href="#mailversand">gore</a>). S oba pružatelja postoji ugovor o obradi podataka.</p>
+
+    <h2 id="gewaesser-seiten">4f. Stranice jezera</h2>
+    <p>Na carpd.de/gewaesser mnoga jezera imaju vlastitu stranicu s obrisom, kratkim opisom i trenutačnim vrijednostima (tlak zraka s
+      trendom, vjetar, temperatura, kiša, mjesec, sunce i indeks griza). Za podatke o vremenu tvoj preglednik pri otvaranju stranice pita naš
+      server (Supabase, podatkovni centar Frankfurt na Majni, vidi 6.6) i pritom šalje samo koordinate jezera – stranica te ne pita za
+      tvoju lokaciju. Naš server dohvaća vrijeme od usluge Open-Meteo (Open-Meteo.com, Švicarska); Open-Meteo dobiva samo koordinate jezera,
+      ne tvoju IP adresu. Sunce, mjesec i indeks griza izračunava tvoj preglednik sam.</p>
+    <p>Iz tehničkih razloga naš server pritom dobiva IP adresu tvog uređaja. Radi zaštite od previše upita u kratkom vremenu drži je
+      najviše nekoliko minuta u radnoj memoriji; osim toga Supabase je može kratko (do 7 dana) spremiti u zapisima servera radi
+      osiguranja rada. U našu bazu podataka pritom ništa ne spremamo. Nema kolačića i na tvom uređaju ništa se ne sprema. Posjet broji
+      brojač posjetitelja, kao posvuda na carpd.de (vidi <a href="#zaehler">2</a>). Pravna osnova je naš legitimni interes da na
+      stranicama jezera prikazujemo aktualne podatke za ribolov (čl. 6. st. 1. t. f) GDPR-a).</p>
 
     <h2>5. Pozivnica preko TestFlighta i Google Playa</h2>
     <p>Za pozivnicu za testnu verziju koristimo TestFlight (Apple Distribution International Ltd.,
