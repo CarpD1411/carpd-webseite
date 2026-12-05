@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "de.carpd.app",
+      "sha256_cert_fingerprints": [
+        "7D:A3:89:3C:40:EE:4E:62:98:1F:58:A4:4F:3B:BB:13:D9:B7:60:BC:13:19:21:2F:0D:83:0F:89:02:69:95:AA",
+        "56:9B:FE:29:4C:E5:57:36:89:60:52:4B:EC:4A:86:DB:4C:6B:F3:91:1B:C7:F9:C3:58:7A:B7:57:04:F2:54:18",
+        "15:DB:59:4B:5D:58:D4:93:F7:FE:23:A8:1E:38:7B:B3:96:49:E1:B1:08:3C:F8:2B:99:34:F3:BB:AB:98:F0:F3"
+      ]
+    }
+  }
+]
