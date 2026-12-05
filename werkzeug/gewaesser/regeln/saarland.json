@@ -1,15 +1,113 @@
 {
   "land": "Saarland",
   "geprueft_am": "2026-12-05",
-  "quellen": [],
-  "regeln": [],
-  "fische": [],
-  "kurz": [],
+  "freigegeben": true,
+  "quellen": [
+    {
+      "kurz": "LFO",
+      "titel": "Landesfischereiordnung (Verordnung zur Durchführung des Saarländischen Fischereigesetzes), abgedruckt in der Broschüre „Saarländisches Fischereirecht“ des Umweltministeriums",
+      "url": "https://www.fischereiverband-saar.de/wp-content/uploads/2023/05/06-Landesfischereiordnung-fuer-das-Saarland-1.pdf",
+      "fassung": "vom 5. Februar 2020 (Amtsbl. I S. 132), geändert durch Artikel 167 des Gesetzes vom 8. Dezember 2021 (Amtsbl. I S. 2629; nur Formvorschriften). Geprüft 05.12.2026 (Landesrecht-Portal ausgefallen): Wortlaut in der Ministeriums-Broschüre (2020) und in der konsolidierten Fassung Stand 16.12.2021; ein Formular des Fischereiverbands Saar vom August 2025 nennt dieselbe Fassung"
+    },
+    {
+      "kurz": "SFischG",
+      "titel": "Saarländisches Fischereigesetz, abgedruckt in derselben Broschüre",
+      "url": "https://www.fischereiverband-saar.de/wp-content/uploads/2023/05/06-Landesfischereiordnung-fuer-das-Saarland-1.pdf",
+      "fassung": "in der Fassung der Bekanntmachung vom 16. Juli 1999 (Amtsbl. S. 1282), zuletzt geändert durch Artikel 166 des Gesetzes vom 8. Dezember 2021 (Amtsbl. I S. 2629; nur Formvorschriften). Geprüft am Wortlaut der Broschüre (2020) und der konsolidierten Fassung Stand 16.12.2021"
+    },
+    {
+      "kurz": "Fischereiverband Saar",
+      "titel": "Fischereiverband Saar (Körperschaft des öffentlichen Rechts): Häufige Fragen zu Fischereischein, Jugend- und Touristenfischereischein",
+      "url": "https://www.fischereiverband-saar.de/faq/",
+      "fassung": "Seite am 05.12.2026 gelesen (Kosten)"
+    },
+    {
+      "kurz": "FVS Formulare",
+      "titel": "Fischereiverband Saar: Formulare, darunter der Antrag auf Aufhebung des Nachtfischverbotes",
+      "url": "https://www.fischereiverband-saar.de/genehmigungen/",
+      "fassung": "Formular vom August 2025, am 05.12.2026 gelesen"
+    }
+  ],
+  "regeln": [
+    {
+      "thema": "Fischereischein",
+      "text": "Wer angelt, braucht einen Fischereischein auf seinen Namen und muss ihn dabeihaben, dazu den Erlaubnisschein für das Gewässer. Den ersten Fischereischein gibt es nur nach bestandener Fischerprüfung; vorher sind ein Vorbereitungslehrgang und ein Vereinspraktikum Pflicht. Zur Prüfung kann man ab 13, den Fischereischein gibt es ab 14 Jahren. Er gilt ein oder fünf Kalenderjahre und kostet laut Fischereiverband Saar 13 Euro für ein Jahr und 56 Euro für fünf Jahre, Fischereiabgabe inklusive. Beantragen bei der Gemeinde oder beim Fischereiverband Saar. Fischereischeine aus anderen Bundesländern gelten auch im Saarland.",
+      "beleg": "§ 27 Abs. 1 und 3, § 28 Abs. 1, § 29 Abs. 1, § 30 Abs. 1, § 32 Abs. 1, § 34 Abs. 1 SFischG; § 30 Abs. 1 und 3, § 46 LFO; Fischereiverband Saar (Kosten)",
+      "quelle": "SFischG"
+    },
+    {
+      "thema": "Jugendliche, Kinder und Gäste",
+      "text": "Kinder und Jugendliche unter 16 bekommen ohne Prüfung einen Jugendfischereischein für ein Kalenderjahr (laut Fischereiverband 5,10 Euro). Damit dürfen sie nur unter Aufsicht eines volljährigen Fischereischeininhabers angeln. Erwachsene ohne Wohnsitz in Deutschland bekommen ohne Prüfung einen Touristenfischereischein: gültig ein Jahr, aber nur für höchstens drei selbst gewählte Monate (13 Euro). Fischerprüfungen und Fischereischeine aus dem Ausland werden nicht anerkannt.",
+      "beleg": "§ 28, § 29 Abs. 1 Nr. 1, § 32 Abs. 1 SFischG; § 35 Nr. 2, § 36 Abs. 4 und 5 LFO; Fischereiverband Saar (Kosten)",
+      "quelle": "SFischG"
+    },
+    {
+      "thema": "Anzahl Ruten",
+      "text": "Gleichzeitig höchstens 2 Ruten. Das gilt in allen Gewässern, auch in geschlossenen.",
+      "beleg": "§ 10 Abs. 1 Nr. 5 und Abs. 3 LFO",
+      "quelle": "LFO"
+    },
+    {
+      "thema": "Nachtangeln",
+      "text": "Angeln bei Nacht ist verboten. Als Nacht gilt vom 1. April bis 31. Oktober die Zeit von 23 bis 5 Uhr, vom 1. November bis 31. März die Zeit von 19 bis 7 Uhr. In geschlossenen Gewässern (ohne Verbindung, über die Fische wechseln können; Einzelheiten in § 2 SFischG) gilt das Verbot erst ab 5 ha. Ausnahmen kann nur der Fischereiverband Saar zulassen; den Antrag stellt laut dessen Formular der Verein, für bestimmte Nächte.",
+      "beleg": "§ 10 Abs. 1 Nr. 1, Abs. 2 bis 4 LFO; § 2 SFischG; Antragsformular des Fischereiverbands Saar (2025)",
+      "quelle": "LFO"
+    },
+    {
+      "thema": "Köder und Futter",
+      "text": "Verboten sind gefärbte Maden, gefärbtes Anfütterungsmaterial und Zuckmückenlarven. Lebende Köderfische und andere lebende Wirbeltiere sind als Köder verboten. Köderfische nur tot und nur aus dem Gewässer, in dem man angelt; Fischarten mit Mindestmaß, Schonzeit oder ganzjährigem Schutz nie als Köderfisch. Eine Höchstmenge für Lockfutter legt die Landesfischereiordnung für einzelne Angler nicht fest.",
+      "beleg": "§ 10 Abs. 1 Nr. 3 und 4, § 11 LFO; Futtermengen nur für gemeinsames Fischen (§ 16 Abs. 3 LFO)",
+      "quelle": "LFO"
+    },
+    {
+      "thema": "Setzkescher",
+      "text": "Im Setzkescher dürfen nur Fische vorübergehend gehältert werden, die zum Essen oder für den Umbesatz bestimmt sind – höchstens 5 kg zum Essen und 7 kg für den Umbesatz. Erlaubt sind nur knotenfreie Setzkescher aus textilem Material, mindestens 3,50 m lang, mit mindestens 0,50 m Ringdurchmesser, auf ganzer Länge gegen Zusammenfallen gesichert und möglichst parallel zur Wasseroberfläche ausgelegt. Bei Wellenschlag ist der Setzkescher verboten.",
+      "beleg": "§ 8 LFO",
+      "quelle": "LFO"
+    },
+    {
+      "thema": "Echolot und Futterboot",
+      "text": "Echolot und Futterboot regeln Fischereigesetz und Landesfischereiordnung nicht. Was am Gewässer erlaubt ist, steht im Erlaubnisschein – er muss die zugelassenen Fanggeräte und Wasserfahrzeuge nennen.",
+      "beleg": "keine Regelung in SFischG und LFO; § 35 Abs. 1 Nr. 5 SFischG",
+      "quelle": "SFischG"
+    },
+    {
+      "thema": "Besonderheiten",
+      "text": "Nach einem Besatz mit fangfähigen Fischen ist das Angeln auf diese Fischart 2 Wochen lang verboten. Ganzjährig geschützt sind unter anderem Quappe, Bitterling, Moderlieschen, Lachs und Meerforelle. Gemeinsames Fischen (z. B. Vereinsangeln) muss mindestens 4 Wochen vorher beim Fischereiverband Saar beantragt werden; vereinsinterne Veranstaltungen erst ab 25 Teilnehmern.",
+      "beleg": "§ 5, § 6 Abs. 1, § 14, § 15 Abs. 1, § 16 Abs. 4 LFO",
+      "quelle": "LFO"
+    }
+  ],
+  "fische": [
+    {"art": "Karpfen", "mindestmass": "35 cm", "schonzeit": "keine", "beleg": "§ 2 und § 4 LFO", "quelle": "LFO", "hinweis": ""},
+    {"art": "Schleie", "mindestmass": "25 cm", "schonzeit": "keine", "beleg": "§ 2 und § 4 LFO", "quelle": "LFO", "hinweis": ""},
+    {"art": "Hecht", "mindestmass": "50 cm", "schonzeit": "15. Februar bis 31. Mai", "beleg": "§ 2 und § 4 LFO", "quelle": "LFO", "hinweis": ""},
+    {"art": "Zander", "mindestmass": "45 cm", "schonzeit": "15. Februar bis 31. Mai", "beleg": "§ 2 und § 4 LFO", "quelle": "LFO", "hinweis": ""},
+    {"art": "Aal", "mindestmass": "50 cm", "schonzeit": "keine", "beleg": "§ 2 und § 4 LFO", "quelle": "LFO", "hinweis": ""},
+    {"art": "Wels", "mindestmass": "keins", "schonzeit": "keine", "beleg": "keine Regelung in § 2 und § 4 LFO", "quelle": "LFO", "hinweis": ""}
+  ],
+  "kurz": [
+    "Nachtangeln verboten (Apr.–Okt. 23–5, Nov.–März 19–7 Uhr); in geschlossenen Gewässern erst ab 5 ha",
+    "Höchstens 2 Ruten; gefärbte Maden, gefärbtes Futter und Zuckmückenlarven verboten",
+    "Karpfen: Mindestmaß 35 cm, keine Schonzeit",
+    "Fischereischein mit Prüfung (ab 14); unter 16 Jugendfischereischein nur mit Aufsicht"
+  ],
+  "tabelle": {
+    "ruten": "höchstens 2",
+    "nacht": "verboten (April–Oktober 23–5 Uhr, November–März 19–7 Uhr)",
+    "schein": "nötig (Prüfung, ab 14); unter 16 Jugendschein nur mit Aufsicht",
+    "karpfen": "Mindestmaß 35 cm, keine Schonzeit",
+    "extra": "Nachtverbot gilt in geschlossenen Gewässern erst ab 5 ha"
+  },
   "unsicher": [
-    "NICHT GEPRÜFT: Das Landesrechtsportal (recht.saarland.de) war bei der Prüfung vom 05.12.2026 von hier nicht erreichbar. Es gibt deshalb keine bestätigten Angaben für die Hauptfelder.",
-    "Hinweis aus einer veralteten Kopie (FAOLEX, Landesfischereiordnung LFO vom 2. August 1999, Entwurfsstand 'Keine endgültige Gewähr'), nicht bestätigt: § 2 Mindestmaße Karpfen 35 cm, Schleie 25 cm, Hecht 50 cm, Zander 45 cm, Aal 50 cm, Wels 30 cm.",
-    "Aus derselben Kopie, nicht bestätigt: § 4 Schonzeiten Hecht 15. Februar bis 30. April, Zander 1. April bis 31. Mai. Für Karpfen, Schleie, Aal, Wels dort keine.",
-    "Aus derselben Kopie, nicht bestätigt und besonders wichtig: § 9 Abs. 1 verbietet Fischen bei Nacht (1. Nov.-31. März 19-7 Uhr; 1. April-31. Okt. 23-5 Uhr), gleichzeitiges Angeln mit mehr als 2 Ruten, lebende Köderfische und gefärbtes Anfütterungsmaterial. § 10: Köderfische nur aus dem befischten Gewässer. Ausnahme vom Nachtfischverbot durch die oberste Fischereibehörde möglich.",
-    "Diese Angaben stammen aus dem Jahr 1999 und müssen vor einer Veröffentlichung gegen die aktuelle Fassung auf recht.saarland.de geprüft werden."
+    "recht.saarland.de (juris) seit dem 05.12. ausgefallen. Geprüft: LFO 2020 und SFischG im Wortlaut der Ministeriums-Broschüre „Saarländisches Fischereirecht“ (2020, als PDF beim Fischereiverband Saar) und der konsolidierten Fassung Stand 16.12.2021 (lexaris, nichtamtlich). umwelt-online nennt als letzte Änderung der LFO den 08.12.2021. Keine spätere Änderung gefunden (Websuche, Rundschreiben des Fischereiverbands 2025–2026; das Nachtfisch-Formular von 08/2025 nennt die LFO 2020).",
+    "Die Änderung vom 08.12.2021 (Art. 166/167) betrifft laut Vergleich Broschüre 2020 ↔ Fassung 2021 nur Formvorschriften („schriftlich oder elektronisch“), keine Angelregeln.",
+    "Die alte LFO vom 2. August 1999 (FAOLEX-Kopie) ist durch § 48 Abs. 2 LFO 2020 aufgehoben. Neu seit 2020 u. a.: Schonzeit Hecht und Zander 15.2.–31.5., kein Mindestmaß mehr für Wels, Nachtverbot in geschlossenen Gewässern erst ab 5 ha.",
+    "Ob ein Gewässer geschlossen ist (§ 2 SFischG), können wir für die einzelnen Seen nicht erkennen; auf den Seen-Seiten steht deshalb die allgemeine Regel.",
+    "Kosten nur von der FAQ-Seite des Fischereiverbands (ohne Datum; passt zu Gebühr plus Fischereiabgabe nach § 46 LFO: 2,50 / 8 / 40 Euro).",
+    "Mindestalter für den Jugendfischereischein nennen weder Gesetz noch Fischereiverband.",
+    "Bewusst nicht auf der Seite: § 7 LFO (Pflichten nach dem Fang) und § 10 Abs. 1 Nr. 6 LFO – Thema Zurücksetzen.",
+    "Grenzgewässer Mosel, Sauer und Our haben eine eigene Grenzfischereiverordnung (Flüsse, keine Seen-Seite betroffen).",
+    "Die Erlaubnisscheine der Vereine können strengere Regeln enthalten (Geräte, Boote, Angelzeiten)."
   ]
 }
