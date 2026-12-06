@@ -1,11 +1,28 @@
-// CarpD-Gewässerseiten: Ab dem Start am 01.03.2027 zeigen die Knöpfe „App laden“ statt „Auf die Warteliste“ –
-// ohne dass die Seiten neu hochgeladen werden müssen. Texte und Links stehen in data-nach-start(-link), gesetzt in seiten.py.
+// CarpD-Gewässerseiten: Der Aufruf-Knopf (Kopf und Kasten „Mehr in der App“) folgt denselben Stufen wie die Startseite
+// (gruender.js, Funktion phase) – ohne dass die Seiten neu hochgeladen werden müssen:
+//   jetzt:                                  „Testangler werden“    (steht so im HTML, gesetzt in seiten.py)
+//   Testangler voll ODER ab 01.01.2027:     „Gründerpreis sichern“ (data-vorn, data-vorn-link)
+//   ab 01.03.2027:                          „App laden“            (data-nach-start, data-nach-start-link)
+// Die Tage und die Server-Adresse müssen zu GRUENDER in /gruender.js passen (wechselAb, launch, server).
+// Zum Ausprobieren: ?voll oder ?datum=2027-01-02 an die Adresse hängen.
 (function () {
-  var START = Date.UTC(2027, 1, 28, 23, 0, 0); // 01.03.2027, 00:00 Uhr deutsche Zeit
-  if (Date.now() < START) return;
-  document.querySelectorAll('[data-nach-start]').forEach(function (el) {
-    el.textContent = el.getAttribute('data-nach-start');
-    var link = el.getAttribute('data-nach-start-link');
-    if (link) el.setAttribute('href', link);
-  });
+  var WECHSEL_AB = '2027-01-01', START = '2027-03-01';
+  var STAND = 'https://pajfamucnxdhnhrekykr.supabase.co/functions/v1/warteliste?stand=1&land=DE';
+  var suche = new URLSearchParams(location.search);
+  var heute = suche.get('datum') || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+
+  function setzen(stufe) {
+    document.querySelectorAll('[data-' + stufe + ']').forEach(function (el) {
+      el.textContent = el.getAttribute('data-' + stufe);
+      var link = el.getAttribute('data-' + stufe + '-link');
+      if (link) el.setAttribute('href', link);
+    });
+  }
+
+  if (heute >= START) return setzen('nach-start');
+  if (heute >= WECHSEL_AB || suche.has('voll')) return setzen('vorn');
+  if (!window.fetch) return;
+  fetch(STAND).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { if (d && d.voll === true) setzen('vorn'); })
+    .catch(function () { /* ohne Antwort bleibt „Testangler werden“ */ });
 })();

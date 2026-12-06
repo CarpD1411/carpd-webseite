@@ -21,12 +21,22 @@ DATEIEN = ('see.css', 'see.js', 'karte.js', 'suncalc.js', 'aufruf.js', 'suche.js
 DOMAIN = 'https://carpd.de'
 BEISPIELE = ['r2334933', 'r1348735', 'r387679']   # Max-Eyth-See, Großer Brombachsee, Pleidelsheimer Baggersee
 
-# Aufruf-Knopf: bis zum Start die Warteliste. Ab 01.03.2027 schaltet aufruf.js im Browser auf „App laden“ um,
-# auch ohne neues Hochladen. utm_source=gewaesser: So zählen Besucherzähler und Warteliste, wer über die Seen kam.
-AUFRUF_TEXT, AUFRUF_LINK = 'Auf die Warteliste', '/?utm_source=gewaesser#warteliste'
+# Aufruf-Knopf in drei Stufen, wie auf der Startseite (gruender.js). aufruf.js schaltet im Browser um, ohne neues Hochladen:
+#   jetzt: „Testangler werden“ → Startseite #test
+#   Testangler voll ODER ab 01.01.2027: „Gründerpreis sichern“ → Startseite #gruender   (data-vorn…)
+#   ab 01.03.2027: „App laden“ → Startseite                                            (data-nach-start…)
+# utm_source=gewaesser: So zählen Besucherzähler und Anmeldungen, wer über die Seen kam.
+AUFRUF_TEXT, AUFRUF_LINK = 'Testangler werden', '/?utm_source=gewaesser#test'
+VORN_TEXT, VORN_LINK = 'Gründerpreis sichern', '/?utm_source=gewaesser#gruender'
+VORN_TEXT_KOPF = 'Gründerpreis'   # im Kopf kürzer, sonst stößt der Knopf auf 360 breiten Handys an den Mond-Knopf
 NACH_START_TEXT, NACH_START_LINK = 'App laden', '/?utm_source=gewaesser'
-APP_TEXT = 'CarpD kommt am 01.03.2027 für iPhone und Android. Trag dich in die Warteliste ein, dann sagen wir dir Bescheid, sobald es losgeht.'
+APP_TEXT = 'CarpD kommt am 01.03.2027 für iPhone und Android. Werde jetzt Testangler und teste vorab – als Dankeschön bekommst du 1 Jahr CarpD Pro kostenlos.'
+APP_TEXT_VORN = 'CarpD kommt am 01.03.2027 für iPhone und Android. Trag dich jetzt ein und sichere dir den Gründerpreis zum Start.'
 APP_TEXT_NACH_START = 'CarpD gibt es für iPhone und Android. Die Grundfunktionen sind kostenlos.'
+# Nur auf Seen-Seiten, unter „Angaben ohne Gewähr“: Vereine und Pächter dürfen sich melden.
+VEREIN_TEXT = ('Ihr seid der Angelverein oder Pächter an diesem Gewässer? Schreibt uns an '
+               '<a href="mailto:info@carpd.de">info@carpd.de</a> – gern nennen wir hier, wo es Erlaubnisscheine gibt, '
+               'und berichtigen falsche Angaben.')
 
 e = lambda t: html.escape(str(t), quote=True)
 
@@ -350,8 +360,9 @@ def zahl_svg(v):
 # ---------- Rahmen: Kopf, Fuß, Aufruf (gleich für Seen- und Übersichtsseiten) ----------
 
 def knopf(klasse):
-    return (f'<a class="{klasse}" href="{AUFRUF_LINK}" data-nach-start="{e(NACH_START_TEXT)}" '
-            f'data-nach-start-link="{NACH_START_LINK}">{e(AUFRUF_TEXT)}</a>')
+    vorn = VORN_TEXT_KOPF if 'klein' in klasse else VORN_TEXT
+    return (f'<a class="{klasse}" href="{AUFRUF_LINK}" data-vorn="{e(vorn)}" data-vorn-link="{VORN_LINK}" '
+            f'data-nach-start="{e(NACH_START_TEXT)}" data-nach-start-link="{NACH_START_LINK}">{e(AUFRUF_TEXT)}</a>')
 
 
 # Suchfeld: auf der Gewässer-Übersicht und (von Hand eingefügt, gleicher Aufbau) auf der Startseite index.html.
@@ -397,7 +408,7 @@ MEHR_KASTEN = f'''    <section class="mehr" id="mehr">
             <li>Wasser vom Satelliten: Trübung und Algen</li>
             <li>Wetter für 14 Tage</li>
           </ul>
-          <p class="neben" data-nach-start="{e(APP_TEXT_NACH_START)}">{e(APP_TEXT)}</p>
+          <p class="neben" data-vorn="{e(APP_TEXT_VORN)}" data-nach-start="{e(APP_TEXT_NACH_START)}">{e(APP_TEXT)}</p>
           {knopf('knopf')}
         </div>
       </div>
@@ -414,12 +425,13 @@ FANGFOTO_KASTEN = '''    <section class="fangfoto-tipp">
     </section>'''
 
 
-def quellen(mit_wikidata=False, mit_wetter=True):
+def quellen(mit_wikidata=False, mit_wetter=True, mit_verein=False):
+    verein = f'\n        <p class="hinweis verein">{VEREIN_TEXT}</p>' if mit_verein else ''
     wetter = ' Wetter: <a href="https://open-meteo.com/">Open-Meteo.com</a>.' if mit_wetter else ''
     wiki = ' Weitere Angaben: <a href="https://www.wikidata.org/">Wikidata</a>.' if mit_wikidata else ''
     return f'''    <section class="quellen">
       <div class="breite schmal">
-        <p class="hinweis">Angaben ohne Gewähr – es gilt der Erlaubnisschein. Ob und wo du angeln darfst, regeln Verein, Pächter oder Behörde vor Ort.</p>
+        <p class="hinweis">Angaben ohne Gewähr – es gilt der Erlaubnisschein. Ob und wo du angeln darfst, regeln Verein, Pächter oder Behörde vor Ort.</p>{verein}
         <p class="klein">Gewässerdaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>.{wetter}{wiki}{' Sonne und Mond: berechnet.' if mit_wetter else ''}</p>
       </div>
     </section>'''
@@ -898,7 +910,7 @@ def seite(s, wd, nach_slug, online, teil_von=None, mehrdeutig=frozenset()):
 {MEHR_KASTEN}
 {FANGFOTO_KASTEN}
 {nachbarn_abschnitt}
-{quellen(mit_wikidata)}
+{quellen(mit_wikidata, mit_verein=True)}
   </main>'''
     return rahmen(titel, beschreibung, url, ld, hauptteil, f'{titel_name}: Luftdruck, Wind, Mond und Beißindex', True)
 
