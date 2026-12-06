@@ -467,7 +467,10 @@
   <a class="gewinnspiel" id="gewinnspiel" href="gewinnspiel.html">
     <span class="breite"><span class="marke-gs">Gewinnspiel</span><span>Teile deinen Jahresrückblick 2026 und gewinne CarpD Pro für immer<span class="lang"> – bis 5. Januar 2027</span></span><span class="mehr">Zu den Bedingungen</span></span>
   </a>
-  <script>if (Date.now() > Date.UTC(2027, 0, 5, 23, 0)) document.getElementById('gewinnspiel').remove();</script>
+  <script>/* Banner weg nach dem 05.01.2027 – und für Besucher aus bezahlter Werbung (utm_source=meta), außer sie kommen über die Gewinnspiel-Anzeige: dann steht das Anmeldeformular weiter oben */
+  (function () { var b = document.getElementById('gewinnspiel'), u = new URLSearchParams(location.search);
+    var werbung = (u.get('utm_source') || '').toLowerCase() === 'meta' && !/giveaway|gewinnspiel/i.test(u.get('utm_medium') || '');
+    if (Date.now() > Date.UTC(2027, 0, 5, 23, 0) || werbung) b.remove(); })();</script>
 
   <header class="kopf">
     <div class="breite">
