@@ -1,19 +1,19 @@
 {
   "land": "Thüringen",
-  "geprueft_am": "2026-12-05",
+  "geprueft_am": "2026-12-06",
   "freigegeben": true,
   "quellen": [
     {
       "kurz": "ThürFischG",
       "titel": "Thüringer Fischereigesetz",
       "url": "https://landesrecht.thueringen.de/bsth/document/jlr-FischGTH2008rahmen",
-      "fassung": "in der Neubekanntmachung vom 18. September 2008 (GVBl. S. 315), soweit bekannt zuletzt geändert durch Artikel 52 des Gesetzes vom 18. Dezember 2018 (GVBl. S. 731). Geprüft am 05.12.2026 an der Fassung von 2008 und an den Behördenseiten im Bundesportal; das Landesrecht-Portal war ausgefallen"
+      "fassung": "in der Neubekanntmachung vom 18. September 2008 (GVBl. S. 315), zuletzt geändert durch Artikel 52 des Gesetzes vom 18. Dezember 2018 (GVBl. S. 731). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft (§§ 26 bis 30, 35)"
     },
     {
       "kurz": "ThürFischAVO",
       "titel": "Ausführungsverordnung zum Thüringer Fischereigesetz",
       "url": "https://landesrecht.thueringen.de/bsth/document/jlr-FischGAVTHrahmen",
-      "fassung": "vom 11. August 2020 (GVBl. S. 457), geändert durch Artikel 55 des Gesetzes vom 2. Juli 2024 (GVBl. S. 277; nur ein Verweis in § 28). Geprüft am 05.12.2026 im amtlichen Gesetzblatt; Schonzeiten und Mindestmaße zusätzlich an der laufend gepflegten Fassung (umwelt-online, Stand 06.08.2026); das Landesrecht-Portal war ausgefallen"
+      "fassung": "vom 11. August 2020 (GVBl. S. 457), zuletzt geändert durch Artikel 55 des Gesetzes vom 2. Juli 2024 (GVBl. S. 277; nur ein Verweis in § 28). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft (§§ 15, 24, 35): Ruten, Senke, Setzkescher und Vierteljahresschein bestätigt"
     },
     {
       "kurz": "Bundesportal",
@@ -79,7 +79,7 @@
     },
     {
       "thema": "Besonderheiten",
-      "text": "Ganzjährig geschützt sind unter anderem Aland, Rapfen, Nase, Zährte, Bitterling, Moderlieschen, Schlammpeitzger, Lachs und Meerforelle sowie Edel- und Steinkrebs. Gefangene Fische nicht heimischer Arten ohne Schonzeit und Mindestmaß, zum Beispiel Graskarpfen, müssen angelandet werden. Aale: höchstens 2 pro Fangtag. Jeder Angeltag kommt mit Angelzeit und allen Fängen (Art, Anzahl, Länge) in die Fangkarte, auch ohne Fang; sie wird spätestens nach Ablauf des Erlaubnisscheins abgegeben. Wettfischen ist verboten; Hegefischen braucht die Zustimmung der Fischereibehörde. In den Verbundgewässern des Landesanglerverbands gelten zum Teil strengere Mindestmaße und Fanggrenzen.",
+      "text": "Ganzjährig geschützt sind unter anderem Aland, Rapfen, Nase, Zährte, Bitterling, Moderlieschen, Schlammpeitzger, Lachs und Meerforelle sowie Edel- und Steinkrebs. Gefangene Fische nicht heimischer Arten ohne Schonzeit und Mindestmaß, zum Beispiel Graskarpfen, müssen angelandet werden. Aale: höchstens 2 pro Fangtag. Jeder Angeltag kommt mit Angelzeit und allen Fängen (Art, Anzahl, Länge) in die Fangkarte, auch ohne Fang; sie wird spätestens nach Ablauf des Erlaubnisscheins abgegeben. Wettfischen ist verboten; Hegefischen und Gemeinschaftsfischen müssen spätestens 4 Wochen vorher bei der Fischereibehörde angezeigt werden. In den Verbundgewässern des Landesanglerverbands gelten zum Teil strengere Mindestmaße und Fanggrenzen.",
       "beleg": "§ 1 Abs. 1, § 3 Abs. 6, § 6 Abs. 2, § 9 Abs. 1 ThürFischAVO; § 35 Abs. 4 und 5 ThürFischG; Jahreskarte Gewässerverbund 2026",
       "quelle": "ThürFischAVO"
     }
@@ -144,9 +144,9 @@
     "extra": "Angeln ständig beaufsichtigen; Verbundgewässer: max. 1 kg Futter/Tag"
   },
   "unsicher": [
-    "Das Landesrecht-Portal landesrecht.thueringen.de war am 05.12.2026 ausgefallen. Die ThürFischAVO wurde deshalb im amtlichen Gesetz- und Verordnungsblatt gelesen (GVBl. 2020 Nr. 23, S. 457, über die Parlamentsdokumentation des Landtags), dazu ihre einzige spätere Änderung (Artikel 55 des Gesetzes vom 2. Juli 2024, GVBl. Nr. 9 S. 277: nur ein Verweis in § 28 zum Prüfungsausschuss, in Kraft 01.01.2025). Schonzeiten und Mindestmaße (§ 1) stimmen mit der laufend gepflegten Fassung bei umwelt-online (Stand 06.08.2026) überein. Bei Rückkehr des Portals §§ 14, 15, 24, 35, 37 kurz gegenlesen.",
-    "Das ThürFischG wurde nur in der Neubekanntmachung von 2008 gelesen (Gesetzblatt bei FAOLEX). Es wurde danach geändert (2014, 2018): § 26 hat inzwischen einen Absatz 4 (Gleichstellung fremder Scheine), § 28 eine neue Überschrift. Gebühren, Zuständigkeit, Vierteljahres- und Jugendschein sind deshalb mit den Behördenseiten im Bundesportal (Stand 2026) und mit der ThürFischAVO abgeglichen. Den aktuellen Wortlaut von §§ 26, 27 und 35 ThürFischG nachlesen, sobald das Portal wieder geht.",
-    "Helfer ohne Fischereischein: In der Fassung von 2008 galt die Ausnahme für Helfer nicht beim Angeln mit der Handangel (§ 26 Abs. 2). Ob das noch so gilt, ist nicht geprüft; deshalb steht dazu nichts auf der Seite.",
+    "ThürFischAVO und ThürFischG am 06.12.2026 im Portal landesrecht.thueringen.de gelesen (AVO Stand 02.07.2024, Gesetz Stand 18.12.2018): Angaben bestätigt.",
+    "ThürFischG im aktuellen Wortlaut: § 26 Abs. 4 stellt Scheine anderer Länder und europäischer Staaten gleich, wenn sie auf nachgewiesener Qualifikation beruhen; § 27 Jugendschein 8 bis 13 mit Begleitung; § 35 Abs. 4 Hegefischen und Gemeinschaftsfischen 4 Wochen vorher anzeigen (Behörde kann untersagen) – die Seite sagte bis 06.12.2026 fälschlich „Zustimmung“.",
+    "Helfer ohne Fischereischein: § 26 Abs. 3 ThürFischG gilt weiter nicht beim Angeln mit der Handangel; deshalb steht dazu nichts auf der Seite.",
     "§ 35 Abs. 1 ThürFischG (Fassung 2008) verbietet die Verwendung künstlichen Lichts beim Fischfang. Das Ministerium empfiehlt beim Nachtangeln trotzdem Leuchtposen; gemeint ist offenbar Licht als Fanghilfe. Bewusst nicht auf die Seite übernommen.",
     "Die Broschüre des Ministeriums stammt von 2015 (altes Recht) und wurde nur für allgemeine Hinweise genutzt. Ihre Setzkescher-Angaben (höchstens bis Ende des Fangtages, nicht vom fahrenden Boot, Forellen, Äschen und Maränen) stammen aus der alten ThürFischVO und wurden nicht übernommen; in der ThürFischAVO 2020 steht nur das Verbot für Salmoniden. Die Tagesgrenze steht auf der Seite nur für die Verbundgewässer (Jahreskarte 2026).",
     "Graskarpfen als „nicht heimische Art“ ist unsere Lesart von § 6 Abs. 2 ThürFischAVO mit Artikel 3 Nr. 6 der Verordnung (EG) Nr. 708/2007.",

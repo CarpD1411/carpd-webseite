@@ -1,25 +1,25 @@
 {
   "land": "Schleswig-Holstein",
-  "geprueft_am": "2026-12-05",
+  "geprueft_am": "2026-12-06",
   "freigegeben": true,
   "quellen": [
     {
       "kurz": "LFischG",
       "titel": "Fischereigesetz für das Land Schleswig-Holstein (Landesfischereigesetz)",
-      "url": "https://www.schleswig-holstein.de/DE/Fachinhalte/F/fischerei/gesetzeVerordnungen.html",
-      "fassung": "vom 10. Februar 1996 (GVOBl. S. 211), zuletzt geändert durch Gesetz vom 19. August 2025 (GVOBl. 2025 Nr. 132). Geprüft 05.12.2026 an der Gesamtausgabe Stand 17.07.2023 (juris-Ausdruck bei FAOLEX ger84746), am Wortlaut der Änderung 2025 zu § 26 (Wiedergabe umwelt-online) und an den Landesseiten zu den Änderungen (Stand 13.10.2025) und zur Angelfischerei"
+      "url": "https://www.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-NNLSH00002ACD",
+      "fassung": "vom 10. Februar 1996 (GVOBl. S. 211), zuletzt geändert durch Artikel 8 des Gesetzes vom 11. Dezember 2025 (GVOBl. 2025 Nr. 165; nur § 35). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft (§§ 26, 29, 31, 39): alle Angaben bestätigt"
     },
     {
       "kurz": "LFischG-DVO",
       "titel": "Landesverordnung zur Durchführung des Landesfischereigesetzes",
       "url": "https://www.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-FischGDVSH2018rahmen/part/X",
-      "fassung": "vom 1. Juni 2018; § 11 (Setzkescher) geprüft am Auszug im Merkblatt des Ministeriums (Stand Februar 2026)"
+      "fassung": "vom 1. Juni 2018, zuletzt geändert durch Landesverordnung vom 26. Juni 2026 (GVOBl. 2026 Nr. 58; Anlagen). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft (§§ 4, 5, 9, 11): digitaler Fischereischein, Urlauberschein, Abgabe 18 Euro und Setzkescher bestätigt"
     },
     {
       "kurz": "BiFVO",
       "titel": "Binnenfischereiverordnung",
       "url": "https://www.gesetze-rechtsprechung.sh.juris.de/bssh/document/jlr-BiFischVSH2016pELS/part/X",
-      "fassung": "vom 29. Juni 2016 (GVOBl. S. 557), geändert 26. Mai 2021 (GVOBl. S. 733); Mindestmaße und Schonzeiten geprüft am Anhang des Ministeriums-Merkblatts (Stand 01/2026)"
+      "fassung": "vom 29. Juni 2016 (GVOBl. S. 557), zuletzt geändert am 26. Mai 2021 (GVOBl. S. 733). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft (§ 8, Anlage 1): Mindestmaße, Schonzeiten und Köderregel bestätigt"
     },
     {
       "kurz": "Merkblatt",
@@ -158,8 +158,8 @@
     }
   },
   "unsicher": [
-    "BiFVO und LFischG-DVO: Volltext nur im Lexaris-Spiegel (Stand 2021/2023) gelesen; amtlich bestätigt über das Ministeriums-Merkblatt (Mindestmaße, Schonzeiten, Setzkescher, Köderfische) und die Landesseiten. Die BiFVO-Regeln zu Handangeln (§ 7: ständige Aufsicht, Einzelhaken) deshalb nicht auf der Seite.",
-    "Änderungsgesetz 2025: nur § 26 im Wortlaut gesehen (Wiedergabe umwelt-online); ob weitere Paragrafen (z. B. § 29 Abgabe, § 31, § 39) geändert wurden, nicht geprüft. Landesseiten bestätigen: Pflicht ab 14, Lichtbildausweis ab 16, Abgabe 18 Euro ab 2026.",
+    "BiFVO, LFischG-DVO und LFischG am 06.12.2026 im Portal gesetze-rechtsprechung.sh.juris.de gelesen: alle Angaben bestätigt. Die BiFVO-Regeln zu Handangeln (§ 7) stehen weiter nicht auf der Seite.",
+    "Änderungen 2025: §§ 14, 26 bis 29 und 46 LFischG (ab 01.10.2025) und § 35 (ab 01.01.2026); der aktuelle Wortlaut von §§ 26 und 29 ist auf der Seite richtig wiedergegeben.",
     "Befristete Allgemeinverfügungen für einzelne Fischarten (Landes-FAQ) nicht geprüft.",
     "Strandseen an der Küste (z. B. Großer Binnensee) nicht einzeln geprüft, ob sie rechtlich Küstengewässer sind; die Karpfen-Zeile nennt deshalb ausdrücklich 'offene Binnengewässer'. Breitling (Lübeck) ist Binnengewässer: Küste beginnt an der Trave erst an den Molen in Travemünde (Anlage zu § 2 Abs. 2 LFischG).",
     "Ob eine Stirnlampe als künstliches Licht nach § 31 Abs. 1 LFischG gilt, sagt der Gesetzestext nicht.",

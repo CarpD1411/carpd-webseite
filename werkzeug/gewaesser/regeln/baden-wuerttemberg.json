@@ -1,19 +1,19 @@
 {
   "land": "Baden-Württemberg",
-  "geprueft_am": "2026-12-05",
+  "geprueft_am": "2026-12-06",
   "freigegeben": true,
   "quellen": [
     {
       "kurz": "FischG",
       "titel": "Fischereigesetz für Baden-Württemberg",
       "url": "https://www.landesrecht-bw.de/perma?a=FischG_BW",
-      "fassung": "vom 14. November 1979 (GBl. 1979, 466, ber. 1980 S. 136), zuletzt geändert durch Artikel 1 des Gesetzes vom 15. Oktober 2024 (GBl. 2024 Nr. 85). Geprüft 05.12.2026 (Portal ausgefallen): Gesamtausgabe Stand 18.06.2016 (juris-Ausdruck bei FAOLEX ger83654), Änderung Jugendfischereischein 10 → 7 Jahre laut Landtag Drs. 17/7459, service-bw-Leistung Fischereischein (Freigabe 16.10.2026, MLR)"
+      "fassung": "vom 14. November 1979 (GBl. 1979, 466, ber. 1980 S. 136), zuletzt geändert durch Artikel 1 des Gesetzes vom 15. Oktober 2024 (GBl. 2024 Nr. 85). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft (§§ 31, 32, 36, 38): alle Angaben bestätigt"
     },
     {
       "kurz": "LFischVO",
       "titel": "Landesfischereiverordnung",
       "url": "https://www.landesrecht-bw.de/perma?a=FischV_BW",
-      "fassung": "vom 3. April 1998 (GBl. 1998, 252), zuletzt geändert durch Verordnung vom 24. Oktober 2023; §§ 1 und 3 gültig ab 04.02.2022 (Gesamtausgabe Stand 19.03.2024, juris-Ausdruck bei FAOLEX ger139890; §§ 1–3 vor dem Ausfall auch direkt im Portal gelesen). Nachtangelverbot zum 04.02.2022 aufgehoben (Pressemitteilung des Landes vom 03.02.2022)"
+      "fassung": "vom 3. April 1998 (GBl. 1998, 252), zuletzt geändert durch Artikel 32 des Gesetzes vom 10. Februar 2026 (GBl. 2026 Nr. 20; betrifft nur § 6 Elektrofischerei). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft (§§ 1, 3, 12, 14, 23): Mindestmaße, Schonzeiten, Ruten und Abgabe bestätigt; ein Nachtangelverbot enthält die Verordnung nicht"
     }
   ],
   "regeln": [
@@ -128,8 +128,8 @@
     }
   },
   "unsicher": [
-    "Bodenseefischereiverordnung und Unterseefischereiordnung: aktuelle Fassung nicht gelesen (Portal ausgefallen; FAOLEX-Kopie nur Stand 2011: Karpfen 25 cm, 2 Haken, Angeln 1 h vor Sonnenaufgang bis 1 h nach Sonnenuntergang). Deshalb auf der Bodensee-Seite keine Zahlen.",
-    "FischG: aktuelle Gesamtfassung wegen Portal-Ausfall nicht selbst gelesen. Geprüft an der Fassung 2016, Landtag Drs. 17/7459 und der service-bw-Leistung (Stand 16.10.2026); ein Helfer hatte §§ 31–47 vor dem Ausfall im Portal gelesen.",
+    "Bodenseefischereiverordnung und Unterseefischereiordnung: aktuelle Fassung nicht gelesen. Deshalb auf der Bodensee-Seite keine Zahlen.",
+    "FischG und LFischVO am 06.12.2026 im Portal landesrecht-bw.de gelesen (FischG Stand Änderung 15.10.2024, LFischVO Stand Änderung 10.02.2026 nur § 6): alle Angaben der Seite bestätigt.",
     "§ 1 Abs. 5 LFischVO: Die Fischereibehörde kann Schonzeiten und Mindestmaße durch befristete Allgemeinverfügung erweitern. Solche Verfügungen wurden nicht geprüft.",
     "§ 2 LFischVO (Anlandepflicht für nicht heimische Arten ohne Schonzeit und Mindestmaß, betrifft z. B. Graskarpfen) bewusst nicht auf der Seite: Thema Zurücksetzen.",
     "Setzkescher, Echolot und Futterboot: im FischG (Fassung 2016) und in der LFischVO nicht geregelt.",

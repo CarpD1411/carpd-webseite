@@ -1,19 +1,19 @@
 {
   "land": "Hessen",
-  "geprueft_am": "2026-12-05",
+  "geprueft_am": "2026-12-06",
   "freigegeben": true,
   "quellen": [
     {
       "kurz": "HFischG",
       "titel": "Hessisches Fischereigesetz",
-      "url": "https://rp-kassel.hessen.de/sites/rp-kassel.hessen.de/files/2023-05/hessisches_fischereigesetz_november_2022.pdf",
-      "fassung": "vom 17. November 2022 (GVBl. S. 576), geändert durch Art. 36 des Ersten Bürokratieabbaugesetzes vom 16. Dezember 2025 (GVBl. 2025 Nr. 110, nur § 7 Satz 3; ohne früheren Änderungsvermerk). Geprüft 05.12.2026 am Wortlaut GVBl. 2022 Nr. 36 (PDF beim RP Kassel) und GVBl. 2025 Nr. 110 (starweb.hessen.de)"
+      "url": "https://www.rv.hessenrecht.hessen.de/bshe/document/jlr-NNLHE000050C6",
+      "fassung": "vom 17. November 2022 (GVBl. S. 576), zuletzt geändert durch Artikel 36 des Gesetzes vom 16. Dezember 2025 (GVBl. 2025 Nr. 110; nur §§ 7 und 56). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft (§§ 29, 30, 33 bis 35): alle Angaben bestätigt"
     },
     {
       "kurz": "HFischV",
       "titel": "Hessische Fischereiverordnung",
-      "url": "https://starweb.hessen.de/cache/GVBL/2023/00015.pdf",
-      "fassung": "vom 14. April 2023 (GVBl. S. 318), geändert durch Art. 37 des Ersten Bürokratieabbaugesetzes vom 16. Dezember 2025 (GVBl. 2025 Nr. 110, nur § 18 Abs. 3 und § 34 Abs. 1; ohne früheren Änderungsvermerk). Geprüft am Wortlaut GVBl. 2023 Nr. 15"
+      "url": "https://www.rv.hessenrecht.hessen.de/bshe/document/jlr-NNLHE000050C5",
+      "fassung": "vom 14. April 2023 (GVBl. S. 318), zuletzt geändert durch Artikel 2 der Verordnung vom 23. November 2026 (GVBl. 2026 Nr. 88). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft (§§ 1, 2, 9, 10, 14, 16, 27): Fischtabelle, Setzkescher, Köder, Wettfischen und Abgabe bestätigt"
     }
   ],
   "regeln": [
@@ -133,7 +133,7 @@
     "Ob § 9 HFischV (kein künstliches Licht beim Fischfang) Stirnlampen oder Leuchtposen meint, ist aus dem Wortlaut allein nicht klar.",
     "Karpfen: § 2 nennt nur die Wildform. Wie Behörden Wild- und Teichform am Wasser unterscheiden, steht nicht im Text.",
     "Entnahmefenster mit Obergrenze (Karpfen-Wildform, Schleie, Hecht, Aal) sind Rechtsfakten und stehen in der Tabelle; § 2 Abs. 3, § 10 Abs. 1 Satz 2 und § 14 Abs. 2, 3 und 6 HFischV (Pflichten nach dem Fang) bewusst nicht auf der Seite.",
-    "Besucherfischereischein: Voraussetzungen in § 33 HFischG nicht selbst gelesen (laut Helfer: kein Wohnsitz im Inland); auf der Seite nur Geltungsdauer nach § 34.",
-    "Änderungen nach dem 22.12.2025 nicht prüfbar (Landesrechtsportal ausgefallen); Suche nach 2026er Änderungen ohne Treffer."
+    "Besucherfischereischein: § 33 HFischG nennt Personen ohne Wohnsitz im Inland mit Sachkunde-Nachweis (z. B. ausländischer Schein); auf der Seite nur die Geltungsdauer nach § 34.",
+    "Am 06.12.2026 im Portal hessenrecht gelesen: HFischV zuletzt geändert am 23.11.2026, HFischG am 16.12.2025; die Werte der Seite stehen so in der aktuellen Gesamtausgabe."
   ]
 }

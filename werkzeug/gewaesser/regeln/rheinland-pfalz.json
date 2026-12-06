@@ -1,13 +1,13 @@
 {
   "land": "Rheinland-Pfalz",
-  "geprueft_am": "2026-12-05",
+  "geprueft_am": "2026-12-06",
   "freigegeben": true,
   "quellen": [
     {
       "kurz": "LFischO",
-      "titel": "Landesfischereiordnung (Landesverordnung zur Durchführung des Landesfischereigesetzes), amtlicher Abdruck BS 793-1-1 beim Landesfischereiverband Pfalz",
-      "url": "https://www.lfv-pfalz.de/downloads/LFischO_Vs2022.pdf",
-      "fassung": "vom 14. Oktober 1985 (GVBl. S. 241), zuletzt geändert durch Artikel 2 des Gesetzes vom 11. Februar 2026 (GVBl. S. 44). Die Angelregeln (§§ 17 bis 34) gelten unverändert seit 13.05.2021. Geprüft 05.12.2026 (Landesrecht-Portal ausgefallen): amtlicher Abdruck Stand 1.7.2021, juris-Ausdruck mit Stand 2025 (Änderung 2024 nur § 4) und die Änderung 2026 im Gesetzblatt (nur Verwaltungsvorschriften)"
+      "titel": "Landesfischereiordnung (Landesverordnung zur Durchführung des Landesfischereigesetzes)",
+      "url": "https://landesrecht.rlp.de/bsrp/document/jlr-NNLRP00005A7E",
+      "fassung": "vom 14. Oktober 1985 (GVBl. S. 241), zuletzt geändert durch Artikel 2 des Gesetzes vom 11. Februar 2026 (GVBl. S. 44; nur §§ 1, 2, 5, 10, 11, 49 und Anlage 2). Die Angelregeln (§§ 17 bis 34) gelten unverändert seit 13.05.2021. Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft"
     },
     {
       "kurz": "GVBl. 2026 Nr. 2",
@@ -17,9 +17,9 @@
     },
     {
       "kurz": "LFischG",
-      "titel": "Landesfischereigesetz (juris-Ausdruck bei FAOLEX)",
-      "url": "https://faolex.fao.org/docs/pdf/ger75265.pdf",
-      "fassung": "vom 9. Dezember 1974 (GVBl. S. 601), zuletzt geändert durch Artikel 1 des Gesetzes vom 11. Februar 2026 (GVBl. S. 44). Daraus hier nur § 43 (Licht): Wortlaut im amtlichen Ausdruck Stand 2012 und in einer Kopie nach 2015 gleich, 2026 nicht geändert"
+      "titel": "Landesfischereigesetz",
+      "url": "https://landesrecht.rlp.de/bsrp/document/jlr-NNLRP00005A7F",
+      "fassung": "vom 9. Dezember 1974 (GVBl. S. 601), zuletzt geändert durch Artikel 1 des Gesetzes vom 11. Februar 2026 (GVBl. S. 44). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft (§§ 33, 34, 43): alle Angaben bestätigt"
     }
   ],
   "regeln": [
@@ -106,8 +106,8 @@
     "extra": "Graskarpfen und Wels müssen angelandet werden"
   },
   "unsicher": [
-    "landesrecht.rlp.de (juris) seit dem 05.12. ausgefallen. Geprüft: LFischO im amtlichen Abdruck (BS Stand 1.7.2021, beim Landesfischereiverband Pfalz) und im juris-Ausdruck (Gesamtausgabe Stand 15.06.2025, letzte Änderung 23.07.2024 nur § 4); dazu das amtliche Gesetzblatt 2026 Nr. 2 (Änderungsgesetz vom 11.02.2026; Artikel 2 ändert in der LFischO nur §§ 1, 2, 5, 10, 11, 49 und Anlage 2). Keine spätere Änderung gefunden (Suche auf gvbl.rlp.de; Gesetzblätter Nr. 20/2025, 28/2025 und 7/2026 ohne Fischereiregeln).",
-    "LFischG § 43 (Licht) und § 2 (geschlossene Gewässer): juris-Ausdruck Stand 2012 (FAOLEX) und nichtamtliche Kopie nach 2015 (Bezirksfischereiverband Westerwald-Sieg) gleich; vom Änderungsgesetz 2026 nicht betroffen. Links auf landesrecht.rlp.de nachtragen, sobald das Portal wieder läuft (Dokument-ID LFischG: jlr-FischGRPrahmen).",
+    "LFischO und LFischG am 06.12.2026 im Portal landesrecht.rlp.de gelesen (beide zuletzt geändert am 11.02.2026): Stand wie geprüft, Angaben bestätigt. Links zeigen jetzt auf das Portal.",
+    "LFischG § 43 Abs. 1 (kein künstliches Licht) und § 33 Abs. 4 (Kinder, Abködern) am 06.12.2026 im aktuellen Wortlaut bestätigt.",
     "Welche Seen zu den sommerwarmen Gewässern der Anlage 3 (Karte) gehören und ob ein See offen oder geschlossen ist, können wir nicht automatisch erkennen. Auf den Seen-Seiten steht deshalb die allgemeine Regel.",
     "Anlandepflicht für Wels und Graskarpfen = Schluss aus § 21 Satz 3 LFischO: beide stehen weder in § 17 noch in § 20 Abs. 2 noch in § 33 Abs. 1.",
     "Fischereiabgabe aus Artikel 3 des Änderungsgesetzes 2026; die Gebühren der Gemeinden für den Schein selbst nicht geprüft.",

@@ -1,19 +1,19 @@
 {
   "land": "Saarland",
-  "geprueft_am": "2026-12-05",
+  "geprueft_am": "2026-12-06",
   "freigegeben": true,
   "quellen": [
     {
       "kurz": "LFO",
-      "titel": "Landesfischereiordnung (Verordnung zur Durchführung des Saarländischen Fischereigesetzes), abgedruckt in der Broschüre „Saarländisches Fischereirecht“ des Umweltministeriums",
-      "url": "https://www.fischereiverband-saar.de/wp-content/uploads/2023/05/06-Landesfischereiordnung-fuer-das-Saarland-1.pdf",
-      "fassung": "vom 5. Februar 2020 (Amtsbl. I S. 132), geändert durch Artikel 167 des Gesetzes vom 8. Dezember 2021 (Amtsbl. I S. 2629; nur Formvorschriften). Geprüft 05.12.2026 (Landesrecht-Portal ausgefallen): Wortlaut in der Ministeriums-Broschüre (2020) und in der konsolidierten Fassung Stand 16.12.2021; ein Formular des Fischereiverbands Saar vom August 2025 nennt dieselbe Fassung"
+      "titel": "Landesfischereiordnung (Verordnung zur Durchführung des Saarländischen Fischereigesetzes)",
+      "url": "https://recht.saarland.de/bssl/document/jlr-NNLSL0000A137",
+      "fassung": "vom 5. Februar 2020 (Amtsbl. I S. 132), zuletzt geändert durch Artikel 167 des Gesetzes vom 8. Dezember 2021 (Amtsbl. I S. 2629; nur Formvorschriften). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft: keine spätere Änderung"
     },
     {
       "kurz": "SFischG",
-      "titel": "Saarländisches Fischereigesetz, abgedruckt in derselben Broschüre",
-      "url": "https://www.fischereiverband-saar.de/wp-content/uploads/2023/05/06-Landesfischereiordnung-fuer-das-Saarland-1.pdf",
-      "fassung": "in der Fassung der Bekanntmachung vom 16. Juli 1999 (Amtsbl. S. 1282), zuletzt geändert durch Artikel 166 des Gesetzes vom 8. Dezember 2021 (Amtsbl. I S. 2629; nur Formvorschriften). Geprüft am Wortlaut der Broschüre (2020) und der konsolidierten Fassung Stand 16.12.2021"
+      "titel": "Saarländisches Fischereigesetz",
+      "url": "https://recht.saarland.de/bssl/document/jlr-NNLSL0000A138",
+      "fassung": "in der Fassung der Bekanntmachung vom 16. Juli 1999 (Amtsbl. S. 1282), zuletzt geändert durch Artikel 166 des Gesetzes vom 8. Dezember 2021 (Amtsbl. I S. 2629; nur Formvorschriften). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft: keine spätere Änderung"
     },
     {
       "kurz": "Fischereiverband Saar",
@@ -100,7 +100,7 @@
     "extra": "Nachtverbot gilt in geschlossenen Gewässern erst ab 5 ha"
   },
   "unsicher": [
-    "recht.saarland.de (juris) seit dem 05.12. ausgefallen. Geprüft: LFO 2020 und SFischG im Wortlaut der Ministeriums-Broschüre „Saarländisches Fischereirecht“ (2020, als PDF beim Fischereiverband Saar) und der konsolidierten Fassung Stand 16.12.2021 (lexaris, nichtamtlich). umwelt-online nennt als letzte Änderung der LFO den 08.12.2021. Keine spätere Änderung gefunden (Websuche, Rundschreiben des Fischereiverbands 2025–2026; das Nachtfisch-Formular von 08/2025 nennt die LFO 2020).",
+    "Am 06.12.2026 im Portal recht.saarland.de bestätigt: LFO und SFischG zuletzt am 08.12.2021 geändert, also genau die geprüfte Fassung. Links zeigen jetzt auf das Portal.",
     "Die Änderung vom 08.12.2021 (Art. 166/167) betrifft laut Vergleich Broschüre 2020 ↔ Fassung 2021 nur Formvorschriften („schriftlich oder elektronisch“), keine Angelregeln.",
     "Die alte LFO vom 2. August 1999 (FAOLEX-Kopie) ist durch § 48 Abs. 2 LFO 2020 aufgehoben. Neu seit 2020 u. a.: Schonzeit Hecht und Zander 15.2.–31.5., kein Mindestmaß mehr für Wels, Nachtverbot in geschlossenen Gewässern erst ab 5 ha.",
     "Ob ein Gewässer geschlossen ist (§ 2 SFischG), können wir für die einzelnen Seen nicht erkennen; auf den Seen-Seiten steht deshalb die allgemeine Regel.",

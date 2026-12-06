@@ -1,19 +1,19 @@
 {
   "land": "Hamburg",
-  "geprueft_am": "2026-12-05",
+  "geprueft_am": "2026-12-06",
   "freigegeben": true,
   "quellen": [
     {
       "kurz": "HmbFAnG",
       "titel": "Hamburgisches Fischerei- und Angelgesetz",
-      "url": "https://dokumente.hamburg.de/resource/blob/179404/9cf58e1e665528939a543a9bc87529b6/hamburgisches-fischerei-und-angelgesetz-data.pdf",
-      "fassung": "vom 28. Mai 2019 (HmbGVBl. S. 142). Geprüft 05.12.2026 am Wortlaut HmbGVBl. 2019 Nr. 17 (PDF der Stadt Hamburg, BUKEA-Seite Fischerei); laut Gesamtausgabe (FAOLEX ger220745) Stand 11.09.2023 unverändert"
+      "url": "https://www.landesrecht-hamburg.de/bsha/document/jlr-NNLHH00006DC4",
+      "fassung": "vom 28. Mai 2019 (HmbGVBl. S. 142), seitdem unverändert. Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft"
     },
     {
       "kurz": "HmbFAnGDVO",
       "titel": "Verordnung zur Durchführung des Hamburgischen Fischerei- und Angelgesetzes",
-      "url": "https://dokumente.hamburg.de/resource/blob/179406/1c1045f6e901b54e7ffc68ecfc432444/verordnung-zur-durchfuehrung-des-hamburgischen-fischerei-und-angelgesetzes-data.pdf",
-      "fassung": "vom 4. Juni 2019 (HmbGVBl. S. 169), geändert durch Verordnung vom 1. Februar 2022 (HmbGVBl. S. 88). Geprüft am Ausdruck der Gesamtausgabe Stand 25.09.2023 (PDF der Stadt Hamburg)"
+      "url": "https://www.landesrecht-hamburg.de/bsha/document/jlr-NNLHH00006A25",
+      "fassung": "vom 4. Juni 2019 (HmbGVBl. S. 169), zuletzt geändert durch Verordnung vom 1. Februar 2022 (HmbGVBl. S. 88). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft: keine spätere Änderung"
     }
   ],
   "regeln": [
@@ -160,7 +160,7 @@
     }
   },
   "unsicher": [
-    "Änderungen nach September 2023 nicht prüfbar (Landesrechtsportal ausgefallen). Die Fischerei-Seiten der Stadt (Stand 2026) bieten weiter genau diese Fassungen an.",
+    "Am 06.12.2026 im Portal landesrecht-hamburg.de bestätigt: HmbFAnG seit 2019 und HmbFAnGDVO seit Februar 2022 unverändert.",
     "§ 4 Abs. 3 HmbFAnGDVO (Utensilien zum Abhaken und Zurücksetzen mitführen; Ausnahme Fliegenfischen) und § 6 Abs. 2/§ 7 Abs. 2 (Pflichten bei Fischen außerhalb des Entnahmefensters) bewusst nicht auf der Seite.",
     "Die Zahlen für Schleie, Hecht, Zander und Aal sind Entnahmefenster mit unterem und oberem Maß (Anlage 1).",
     "Ob eine Stirnlampe als künstliches Licht nach § 15 Abs. 1 HmbFAnG gilt, sagt der Gesetzestext nicht.",

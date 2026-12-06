@@ -1,25 +1,25 @@
 {
   "land": "Sachsen-Anhalt",
-  "geprueft_am": "2026-12-05",
+  "geprueft_am": "2026-12-06",
   "freigegeben": true,
   "quellen": [
     {
       "kurz": "FischG LSA",
       "titel": "Fischereigesetz des Landes Sachsen-Anhalt",
       "url": "https://www.landesrecht.sachsen-anhalt.de/bsst/document/jlr-FischGSTrahmen",
-      "fassung": "vom 31. August 1993 (GVBl. LSA S. 464), zuletzt geändert durch das Zweite Gesetz zur Änderung des Fischereigesetzes vom 21. März 2026 (GVBl. LSA S. 104), in Kraft seit 31.03.2026 (Jugendfischereischein abgeschafft, Friedfischfischereischein ab 8). Geprüft am 05.12.2026 am Änderungstext und an der Seite des Landesverwaltungsamts; das Landesrecht-Portal war ausgefallen"
+      "fassung": "vom 31. August 1993 (GVBl. LSA S. 464), zuletzt geändert durch das Zweite Gesetz zur Änderung des Fischereigesetzes vom 21. März 2026 (GVBl. LSA S. 104), in Kraft seit 31.03.2026 (Jugendfischereischein abgeschafft, Friedfischfischereischein ab 8). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft (§§ 28 bis 31)"
     },
     {
       "kurz": "FischO LSA",
       "titel": "Fischereiordnung des Landes Sachsen-Anhalt",
       "url": "https://www.landesrecht.sachsen-anhalt.de/bsst/document/jlr-FischOSTrahmen",
-      "fassung": "vom 11. Januar 1994 (GVBl. LSA S. 16), zuletzt geändert durch § 2 der Verordnung vom 6. März 2013 (GVBl. LSA S. 110). Geprüft am Wortlaut bis 2006 (FAOLEX) und an den Änderungen von 2013; Mindestmaße und Schonzeiten zusätzlich am Fragenkatalog des Ministeriums (Stand 2022)"
+      "fassung": "vom 11. Januar 1994 (GVBl. LSA S. 16), zuletzt geändert durch § 2 der Verordnung vom 6. März 2013 (GVBl. LSA S. 110). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft (§§ 1, 3, 4, 10): Mindestmaße, Schonzeiten und Ruten bestätigt"
     },
     {
       "kurz": "DVO-FischG",
       "titel": "Verordnung zur Durchführung des Fischereigesetzes (Anerkennung fremder Fischereischeine, Erlaubnisschein, Fischereiabgabe)",
-      "url": "https://lexaris.de/book/version/documentflat/head/1313891",
-      "fassung": "vom 11. Januar 1994 (GVBl. LSA S. 8), zuletzt geändert durch Verordnung vom 8. April 2026 (GVBl. LSA S. 126), in Kraft seit 14.04.2026. Geprüft an der Fassung von 2020 (lexaris, nichtamtlich) und am Änderungstext 2026"
+      "url": "https://www.landesrecht.sachsen-anhalt.de/bsst/document/jlr-NNLST00004122",
+      "fassung": "vom 11. Januar 1994 (GVBl. LSA S. 8), zuletzt geändert durch Verordnung vom 8. April 2026 (GVBl. LSA S. 126), in Kraft seit 14.04.2026; Stand im Landesrecht-Portal am 06.12.2026 bestätigt"
     },
     {
       "kurz": "Landesverwaltungsamt",
@@ -118,8 +118,8 @@
     "extra": "Ruten in Sichtweite; Verbandsgewässer: höchstens 3 Fische pro Tag"
   },
   "unsicher": [
-    "landesrecht.sachsen-anhalt.de (juris) seit dem 05.12. ausgefallen; die Links auf FischG und FischO zeigen auf die amtlichen Dokumente dort. Geprüft: FischO LSA im Wortlaut bis 2006 (FAOLEX ger75286) und die Änderungsverordnung vom 06.03.2013 (GVBl. LSA S. 110) für §§ 1, 1a und 2 (umwelt-online-Auszug). §§ 3 und 4 in der Fassung nach 2013 nicht im Wortlaut gelesen, sondern am amtlichen Fragenkatalog (Stand 28.04.2022) und an der Gewässerordnung des Landesanglerverbands (Stand 20.04.2024) geprüft – beide stimmen überein: Aal 50 cm (bis 2013: 45), Wels ohne Mindestmaß (bis 2013: 70 cm) und ohne Schonzeit (bis 2013: 15.2.–30.6.), Hecht 15.2.–30.4./50 cm, Zander 15.2.–31.5./50 cm, Karpfen 35 cm, Schleie 25 cm. Wenn das Portal wieder läuft: §§ 3, 4, 10 und 20a am Wortlaut nachprüfen und die Wels-Schonzeit bestätigen.",
-    "FischG LSA: Änderung vom 21.03.2026 (GVBl. LSA S. 104) im Änderungstext gelesen (umwelt-online, nichtamtlich); DVO-FischG-Änderung vom 08.04.2026 (GVBl. LSA S. 126, Fischereiabgabe) ebenso. Gebühren und Altersgrenzen von der Seite des Landesverwaltungsamts (nach der Reform aktualisiert). Den konsolidierten FischG-Text (§§ 28 bis 31) konnte ich nicht lesen.",
+    "Am 06.12.2026 im Portal gelesen: FischO LSA (Stand 2013) §§ 1, 3, 4 im Wortlaut – Aal 50 cm, Wels ohne Mindestmaß und ohne Schonzeit, Hecht 15.2.–30.4./50 cm, Zander 15.2.–31.5./50 cm, Karpfen 35 cm, Schleie 25 cm, Ruten 2 + 1 Kopfrute. Alles wie auf der Seite.",
+    "FischG LSA (Stand 21.03.2026) §§ 28 bis 31 am 06.12.2026 im Portal gelesen: Friedfischfischereischein ab 8, bis 12 nur dieser, Schein 1 bis 5 Jahre oder auf Lebenszeit, Lehrgang 30 Stunden – wie auf der Seite. Gebühren und Abgabe von der Seite des Landesverwaltungsamts.",
     "Mindestalter: Laut Gesetz (2026) und Landesverwaltungsamt gibt es den vollen Fischereischein ab 12. Die Fischerprüfungsordnung (Stand 2021) nannte noch 13 als Mindestalter für die Fischerprüfung; ob sie 2026 angepasst wurde, ist nicht geprüft (Presse: Prüfung ab 12).",
     "Nachtangeln: In der FischO LSA (Wortlaut 2006 und Änderungen 2013) kein Verbot. Den FischG-Volltext konnte ich nicht lesen; Fragenkatalog, Landesverwaltungsamt und Landesanglerverband enthalten keinen Hinweis auf ein Verbot.",
     "§ 1a FischO (Friedfischhandangel: Einzelhaken, keine Köderfische, keine Raubfisch-Kunstköder) steht auf der Seite nur beim Friedfischfischereischein. Ob er auch Inhaber des vollen Scheins beim Friedfischangeln bindet, ist unklar.",

@@ -1,13 +1,13 @@
 {
   "land": "Berlin",
-  "geprueft_am": "2026-12-05",
+  "geprueft_am": "2026-12-06",
   "freigegeben": true,
   "quellen": [
     {
       "kurz": "LFischO",
       "titel": "Berliner Landesfischereiordnung",
       "url": "https://gesetze.berlin.de/perma?j=FischO_BE",
-      "fassung": "vom 12. Dezember 2001 (GVBl. S. 700), geändert durch Verordnung vom 25. September 2012 (GVBl. S. 343) und die Zweite Verordnung zur Änderung vom 27. Oktober 2025 (GVBl. S. 551). Geprüft 05.12.2026 (Portal ausgefallen): amtliche Fassung Stand 2013 (juris-Ausdruck bei FAOLEX), Wortlaut der Änderung 2025 im GVBl. und die Auszüge des Fischereiamts in aktueller Fassung"
+      "fassung": "vom 12. Dezember 2001 (GVBl. S. 700), zuletzt geändert durch die Zweite Verordnung zur Änderung vom 27. Oktober 2025 (GVBl. S. 551). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft (§§ 8, 12, 14, 15, 18, 19, 23, 24, Anlage 1): alle Angaben bestätigt"
     },
     {
       "kurz": "GVBl. Berlin 2025 Nr. 33",
@@ -18,8 +18,8 @@
     {
       "kurz": "LFischScheinG",
       "titel": "Gesetz über den Fischereischein (Landesfischereischeingesetz)",
-      "url": "https://gesetze.berlin.de/perma?j=FischScheinG_BE_!_1",
-      "fassung": "in der Fassung vom 15. September 2000 (GVBl. S. 464), zuletzt geändert durch Nummer 79 der Anlage zum Siebten Aufhebungsgesetz vom 4. März 2005 (GVBl. S. 125). Geprüft am juris-Ausdruck (FAOLEX); laut Fischereiamt seitdem unverändert"
+      "url": "https://gesetze.berlin.de/bsbe/document/jlr-NNLBE00004E47",
+      "fassung": "in der Fassung vom 15. September 2000 (GVBl. S. 464), zuletzt geändert durch Artikel 6 des Gesetzes vom 27. September 2021 (GVBl. S. 1117; nur §§ 1 und 6, Kontrollbefugte). Am 06.12.2026 an der amtlichen Gesamtausgabe im Landesrecht-Portal nachgeprüft: alle Angaben bestätigt"
     },
     {
       "kurz": "Fischereiamt",
@@ -106,9 +106,9 @@
     "extra": "Lockfutter höchstens 500 g am Tag; Anfüttern am Vortag verboten"
   },
   "unsicher": [
-    "gesetze.berlin.de (juris) seit dem 05.12. ausgefallen. Geprüft: LFischO amtliche Fassung Stand 2013 (juris-Ausdruck bei FAOLEX) plus Wortlaut der Zweiten Änderungsverordnung vom 27.10.2025 (GVBl. 2025 Nr. 33); laut deren Eingangsformel gab es dazwischen keine weitere Änderung. Dazu die Auszüge des Fischereiamts (§§ 8, 9, 12, 14, 15, 18, 23 in aktueller Fassung).",
-    "Anlage 1: Fischwerte aus der Fassung 2012. Die Änderung 2025 betrifft nur Überschrift und die Zeilen für Krebse und Muscheln.",
-    "LFischScheinG: juris-Ausdruck bei FAOLEX (Stand 2005); laut Rechtsvorschriften-Seite des Fischereiamts seitdem nicht geändert. Gebühren und Abgabe 2026 von der Fischereiamt-Seite.",
+    "LFischO und LFischScheinG am 06.12.2026 im Portal gesetze.berlin.de gelesen (LFischO Stand 27.10.2025, LFischScheinG Stand 27.09.2021): alle Angaben bestätigt.",
+    "Anlage 1: Fischwerte am 06.12.2026 an der aktuellen Gesamtausgabe bestätigt.",
+    "LFischScheinG: 2021 nur in §§ 1 und 6 geändert (Kontrollbefugte), Inhalt der Seite unverändert. Gebühren und Abgabe 2026 von der Seite des Fischereiamts.",
     "LFischG (Gesetz) nur § 24 aus nichtamtlicher Kopie (umwelt-online, Demo) gelesen: lebende Köderfische verboten; künstliches Licht und Elektrizität nur mit Zulassung für Fischereiwirtschaft und Wissenschaft. Auf der Seite deshalb nur LFischO als Beleg (§ 24, § 28 Abs. 2, § 41 Nr. 51).",
     "Ob 'künstliches Licht als Fangmittel' auch Kopflampen oder Leuchtposen meint, sagt der Text nicht; dem Wortlaut nach geht es um Licht zum Fang (wie bei der Elektrofischerei).",
     "Kinder unter 12: nur Hinweis des Fischereiamts (Auslegung), kein eigener Gesetzestext.",
